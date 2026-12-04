@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script>
+            (function () {
+                var storageKey = "portfolio-theme";
+                var preference = "system";
+
+                try {
+                    var stored = window.localStorage.getItem(storageKey);
+                    if (stored === "light" || stored === "dark" || stored === "system") {
+                        preference = stored;
+                    }
+                } catch (error) {
+                    preference = "system";
+                }
+
+                var resolved = preference;
+                if (preference === "system") {
+                    resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                }
+
+                document.documentElement.setAttribute("data-theme", resolved);
+                document.documentElement.setAttribute("data-theme-preference", preference);
+                document.documentElement.style.colorScheme = resolved;
+            })();
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>
