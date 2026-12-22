@@ -15,6 +15,9 @@ export const projectDemos: Record<string, LazyExoticComponent<ComponentType> | u
     "reporting-engine": lazy(function loadReportBuilder() {
         return import("./ReportBuilderDemo.tsx");
     }),
+    "help-desk": lazy(function loadHelpDesk() {
+        return import("./HelpDeskDemo.tsx");
+    }),
     "storefront-builder": lazy(function loadStorefrontBuilder() {
         return import("./StorefrontBuilderDemo.tsx");
     }),

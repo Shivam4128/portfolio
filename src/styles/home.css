@@ -2,7 +2,7 @@
 @layer components {
     /* ---------- Hero ---------- */
 
-    /* The name scales with the width of its own column, so it fills it at every viewport. */
+    /* The name scales with the width of its own column: two lines on phones, one line from tablet up. */
     .hero-copy {
         container-type: inline-size;
         min-width: 0;
@@ -12,7 +12,7 @@
     .hero-name.font-display {
         position: relative;
         margin-top: 0.16em;
-        font-size: clamp(3.5rem, 29.5cqw, 15rem);
+        font-size: clamp(2.5rem, 14cqw, 15rem);
         line-height: 0.9;
         letter-spacing: -0.02em;
     }
@@ -22,6 +22,18 @@
         white-space: nowrap;
     }
 
+    /* From tablet width up the full name sits on one line, leaving room for the badge. */
+    @container (min-width: 40rem) {
+        .hero-name.font-display {
+            font-size: 7.9cqw;
+            line-height: 1;
+        }
+
+        .hero-name-line {
+            display: inline;
+        }
+    }
+
     .hero-name-line-indent {
         padding-left: 0.46em;
     }
@@ -29,15 +41,16 @@
     /* Round badge that overlaps the top of the name, as a stamp. */
     .hero-badge {
         position: absolute;
-        top: -0.22em;
-        right: 0.02em;
+        top: 0.9em;
+        right: 0;
+        rotate: 8deg;
         display: grid;
         place-items: center;
         width: 2.9em;
         height: 2.9em;
         border: 0.3em solid color-mix(in srgb, var(--color-ink) 82%, var(--color-accent));
-        border-radius: 999px;
-        background: var(--color-canvas-alt);
+        border-radius: 0.55em;
+        background: var(--color-accent);
         color: color-mix(in srgb, var(--color-ink) 82%, var(--color-accent));
         font-size: 0.19em;
         letter-spacing: 0;
@@ -639,5 +652,31 @@
             left: 3%;
             border-top: 2px dashed var(--color-rule);
         }
+    }
+
+    /* ---------- Selected work as a grid ---------- */
+    .work-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 3rem;
+    }
+
+    .work-grid-item {
+        display: flex;
+        min-width: 0;
+    }
+
+    .work-grid-item > * {
+        width: 100%;
+    }
+
+    @media (min-width: 48rem) {
+        .work-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .request-flow-node {
+        cursor: pointer;
     }
 }

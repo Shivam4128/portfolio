@@ -4,15 +4,40 @@
  */
 
 export const heroContent = {
-    metaRole: "Software Engineer — Growth Jockey",
+    metaRole: "Software Development Engineer — Growth Jockey",
     metaLocation: "Gurugram, India",
-    firstName: "Shivam",
-    lastName: "Gupta",
-    badge: "API",
+    firstName: "Sriman Kumar",
+    lastName: "Swarnkar",
+    badge: "AI",
+    /** Short rows under the introduction. Each restates the resume. */
+    facts: [
+        { id: "now", label: "Now", value: "Software Development Engineer at Growth Jockey" },
+        { id: "focus", label: "Focus", value: "AI-powered products: MCP, LangChain, LangGraph" },
+        { id: "stack", label: "Stack", value: "Java · Spring Boot · PostgreSQL · React" },
+    ],
     primaryAction: "View projects",
     secondaryAction: "About me",
-    stackHint: "Drag to rotate",
-    caseStudyLabel: "Case study",
+    intro: "I build Java, Spring Boot, PostgreSQL, and React applications in production, and I now specialise in AI-powered products built with MCP, LangChain, and LangGraph.",
+};
+
+/** Hero illustration. A generic request path, not a diagram of a real system. */
+export const requestFlowContent: {
+    label: string;
+    note: string;
+    groupLabel: string;
+    nodes: Array<{ id: string; name: string; statement: string }>;
+} = {
+    label: "One request, end to end",
+    note: "Illustration",
+    groupLabel: "Steps of the request",
+    nodes: [
+        { id: "client", name: "Client", statement: "A browser or app sends a request." },
+        { id: "api", name: "API", statement: "Validates the request, checks who is asking, and routes it." },
+        { id: "service", name: "Service", statement: "Business rules live here, behind ports and away from frameworks." },
+        { id: "database", name: "Postgres", statement: "The source of truth. Queries are indexed and measured." },
+        { id: "cache", name: "Cache", statement: "Repeated searches and filters are served without hitting the database." },
+        { id: "traces", name: "LLM", statement: "Plain-English requests go to a model, with the exact context it needs." },
+    ],
 };
 
 export type ManifestoTone = "lime" | "green" | "yellow";
@@ -28,9 +53,9 @@ export const manifestoContent: {
 } = {
     label: "What I do",
     lines: [
-        { id: "apis", lead: "I design", mark: "APIs.", tone: "lime" },
-        { id: "queries", lead: "I tune", mark: "queries.", tone: "green" },
-        { id: "everything", lead: "I trace", mark: "everything.", tone: "yellow" },
+        { id: "apis", lead: "I build", mark: "APIs.", tone: "lime" },
+        { id: "products", lead: "I ship", mark: "products.", tone: "green" },
+        { id: "ai", lead: "I wire in", mark: "AI.", tone: "yellow" },
     ],
 };
 
@@ -52,41 +77,30 @@ export const stackContent: {
 } = {
     index: "01",
     title: "What I work with",
-    note: "Backend first",
+    note: "Languages & tools",
     rows: [
         {
             id: "backend",
             title: "Backend",
-            description:
-                "Node.js services and REST APIs: OTP authentication with JWT, and a ticketing backend designed with Hexagonal Architecture.",
+            description: "Java and Spring Boot services behind a multi-tenant CRM, with policy-driven access control enforced at the API layer.",
             skillGroupId: "backend",
+        },
+        {
+            id: "ai",
+            title: "AI",
+            description: "An MCP server and Chrome extension for editing live pages in plain English, plus LLM and agent workflows.",
+            skillGroupId: "ai",
         },
         {
             id: "data",
             title: "Data",
-            description:
-                "PostgreSQL query work with EXPLAIN ANALYZE, indexing, CTEs, and query restructuring across business-critical APIs.",
+            description: "PostgreSQL queries tuned through indexing and caching for search and filtering on large datasets.",
             skillGroupId: "data",
-        },
-        {
-            id: "observability",
-            title: "Observability",
-            description:
-                "OpenTelemetry across 6 backend microservices, OpenObserve dashboards, PostHog, and Jenkins pipelines.",
-            skillGroupId: "observability",
-        },
-        {
-            id: "jvm",
-            title: "Java",
-            description:
-                "Spring Boot admin endpoints for bulk operations and resuming data pipelines. Used on the job; still building depth.",
-            skillGroupId: "learning",
         },
         {
             id: "frontend",
             title: "Frontend",
-            description:
-                "Config-driven React pages, widget dashboards, and multi-step forms, built on reusable components documented in Storybook.",
+            description: "Configuration-driven React, TypeScript, and Remix interfaces with tenant-specific templates.",
             skillGroupId: "frontend",
         },
     ],
@@ -115,25 +129,17 @@ export const beforeAfterContent: {
     note: "Figures as stated on my resume",
     rows: [
         {
-            id: "query-time",
-            label: "Average PostgreSQL query time",
-            note: "100+ queries optimized with EXPLAIN ANALYZE, indexing, CTEs, and query restructuring.",
-            before: "10 s",
-            value: "<200",
-            unit: "ms",
+            id: "stores-per-edit",
+            label: "Stores one prompt can update",
+            note: "The MCP-powered page editor applies an edit to one store or to all of them at once.",
+            before: "1",
+            value: "73+",
+            unit: "",
         },
         {
-            id: "debugging-time",
-            label: "Debugging time",
-            note: "OpenTelemetry on 6 backend microservices and 20+ OpenObserve dashboards.",
-            before: null,
-            value: "−50",
-            unit: "%",
-        },
-        {
-            id: "deployment-effort",
-            label: "Manual deployment effort",
-            note: "Jenkins pipelines for build, testing, and deployment across 6+ services.",
+            id: "tracking-effort",
+            label: "Manual tracking effort",
+            note: "Recurring tracking workflows in the CRM were automated.",
             before: null,
             value: "−40",
             unit: "%",
@@ -141,16 +147,17 @@ export const beforeAfterContent: {
     ],
 };
 
-/** Home shows backend and data work first. Ids from projects.ts; unknown ids are skipped. */
+/** Home shows the resume's projects first, then platform work. Ids from projects.ts; unknown ids are skipped. */
 export const selectedWorkOrder: Array<string> = [
-    "data-pipeline-and-dataset-platform",
-    "postgresql-query-optimization",
-    "frontend-observability",
-    "slack-automated-ticketing",
-    "otp-authentication",
-    "analytics-engine",
-    "ampere",
+    "mcp-page-editor",
+    "b2b-crm",
+    "help-desk",
+    "storefront-launcher",
+    "ecommerce-admin-and-storefront",
+    "wysiwyg-website-builder",
     "config-driven-frontend-platform",
+    "data-pipeline-and-dataset-platform",
+    "ampere",
 ];
 
 export const selectedWorkContent = {

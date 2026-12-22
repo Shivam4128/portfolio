@@ -10,11 +10,11 @@ export function HomePage() {
     return (
         <>
             <HeroSection />
-            <ManifestoSection />
             <ImpactStrip />
             <StackSection />
-            <BeforeAfterSection />
+            <ManifestoSection />
             <FeaturedProjectsSection />
+            <BeforeAfterSection />
             <ProcessSection />
         </>
     );

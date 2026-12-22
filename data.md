@@ -1,3 +1,5 @@
+> **Note for the `feature/layout-variant` branch:** this branch is a variant of the site for Sriman Kumar Swarnkar. Personal details, experience, skills, education, and the first six projects come from his resume (`sriman-resume-new.pdf`), not from this file. The remaining projects were kept from the original site at the owner's request. The rest of this file describes the original owner and is kept for reference only.
+
 # Portfolio content data
 
 This file is the content source of truth for the portfolio website. Build the site from this data rather than inventing copy, dates, metrics, project details, or links.

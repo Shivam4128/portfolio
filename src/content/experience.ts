@@ -1,26 +1,21 @@
 /**
- * Source: the December 2026 resume (sde_resume_fr.pdf / sde_resume_online.pdf), which the
- * site owner asked to be used. It settles the earlier date conflict recorded in data.md:
- * Associate Software Engineer, January 2024 – July 2024, then Software Developer 1 from July 2024.
- *
- * Every figure below is quoted from that resume. Do not round up, combine, or derive new ones.
- * Two highlights (pipeline console, storefront) come from commit history instead and carry no figures.
+ * Source: Sriman Kumar Swarnkar's resume (sriman-resume-new.pdf).
+ * Figures are quoted from that resume, except the CRM user count (2,000+), which the owner updated on
+ * 23 December 2026. The help desk highlight is as the owner described it on the same date; it is not on the resume.
  * The phone number on the resume is deliberately not used anywhere on the site.
- *
- * Still withheld: the VOS go-live account in data.md (client permission and counts unconfirmed).
  */
 
-export type ExperienceArea = "architecture" | "product" | "data" | "reliability" | "ownership";
+export type ExperienceArea = "ai" | "backend" | "product" | "frontend" | "delivery";
 
 export const experienceAreas: Array<{
     id: ExperienceArea;
     label: string;
 }> = [
-    { id: "architecture", label: "Frontend architecture" },
-    { id: "product", label: "Product workflows" },
-    { id: "data", label: "Data and performance" },
-    { id: "reliability", label: "Observability and delivery" },
-    { id: "ownership", label: "Ownership" },
+    { id: "ai", label: "AI products" },
+    { id: "backend", label: "Backend and APIs" },
+    { id: "product", label: "Product platforms" },
+    { id: "frontend", label: "Frontend" },
+    { id: "delivery", label: "Delivery" },
 ];
 
 export type ExperienceHighlight = {
@@ -45,163 +40,111 @@ export type ExperienceRole = {
 
 export const experienceRoles: Array<ExperienceRole> = [
     {
-        id: "software-developer-1",
-        title: "Software Developer 1",
+        id: "software-development-engineer",
+        title: "Software Development Engineer",
         employer: "Growth Jockey",
-        location: "Gurugram, Haryana",
-        period: "July 2024 – Present",
+        location: "Gurugram",
+        period: "October 2024 – Present",
         isCurrent: true,
         highlights: [
             {
-                id: "rendering-engine",
-                projectId: "config-driven-frontend-platform",
-                area: "architecture",
-                title: "Config-driven React rendering engine",
+                id: "mcp-browser-tool",
+                projectId: "mcp-page-editor",
+                area: "ai",
+                title: "MCP-powered browser tool",
                 description:
-                    "Architected a config-driven rendering engine powering 50+ pages across 10+ product modules, built on 100+ reusable components documented in Storybook, so new pages are developed through configuration.",
-                technologies: ["React", "TypeScript", "TanStack Router", "TanStack Query", "Storybook"],
+                    "Engineered an MCP-powered browser tool enabling authorized users to update live Dulux Bluestore pages and SEO metadata: select a section, type a natural-language prompt, and the exact location and context reach the AI. Edits apply to one store or all 73+ stores at once, with no developer involvement.",
+                technologies: ["MCP", "AI Agents", "Chrome Extension"],
             },
             {
-                id: "widget-dashboards",
-                projectId: "reporting-engine",
-                area: "architecture",
-                title: "Widget-based dashboards",
+                id: "b2b-crm",
+                projectId: "b2b-crm",
+                area: "product",
+                title: "Multi-tenant B2B CRM",
                 description:
-                    "Engineered a configurable dashboard of 30+ reusable React widgets for business metrics and operational data, with data-dense views and virtualized tables for large datasets.",
+                    "Designed and owned a B2B CRM for 2,000+ production users, from functional modeling and module decomposition to the Java and Spring Boot backend. Added journey analytics, call tracking, lifecycle dashboards, and leaderboards, tuned PostgreSQL search and filtering with indexing and caching, and automated recurring tracking workflows, cutting manual effort by 40%.",
+                technologies: ["Java", "Spring Boot", "PostgreSQL", "React"],
+            },
+            {
+                id: "rbac",
+                projectId: "b2b-crm",
+                area: "backend",
+                title: "Access control across tenants",
+                description:
+                    "Implemented RBAC inside the CRM backend with granular, policy-driven permissions enforced at the API layer, controlling access to 5 core modules (customers, journeys, contests, rewards, field operations) for 2,000+ users across tenants.",
+                technologies: ["Java", "Spring Boot", "RBAC"],
+            },
+            {
+                id: "help-desk",
+                projectId: "help-desk",
+                area: "product",
+                title: "Help desk and ticketing platform",
+                description:
+                    "Built a help desk product for the company in which each workspace defines its own review and approval hierarchy, team hierarchy, and settings. It carries tickets from internal review to client-side approval, with role-based access control at each step, and can onboard any number of workspaces.",
+                technologies: ["Next.js", "React", "RBAC"],
+            },
+            {
+                id: "config-driven-ui",
+                area: "frontend",
+                title: "Configuration-driven UI",
+                description:
+                    "Created a configuration-driven UI with configurable schemas and tenant-specific templates, so new pages, forms, and business workflows for the 2,000+ user CRM ship through configuration.",
+                technologies: ["React", "TypeScript", "Remix"],
+            },
+            {
+                id: "storefront-launcher",
+                projectId: "storefront-launcher",
+                area: "product",
+                title: "Configurable storefront launcher",
+                description:
+                    "Established a configurable storefront launcher linked to the CRM and admin panel, putting 70+ Bluestores into production for enterprise customers including Dulux.",
                 technologies: ["React", "TypeScript"],
-            },
-            {
-                id: "analytics-platform",
-                projectId: "analytics-engine",
-                area: "product",
-                title: "Analytics platform and access control",
-                description:
-                    "Built a configuration-driven analytics platform adopted by 8+ enterprise clients, with centralized, policy-driven role-based access control for 1,200+ users, and integrated an MCP server for AI-assisted analytics workflows.",
-                technologies: ["RBAC", "MCP"],
-            },
-            {
-                id: "business-applications",
-                projectId: "ampere",
-                area: "product",
-                title: "Sales and lead-management applications",
-                description:
-                    "Translated 50+ PRDs into data-intensive applications for sales, administration, and lead management, supporting 15 lakh+ leads, 1 lakh+ bookings, 2.5 lakh+ test rides, and 1.5 lakh+ sales for 1,000+ active users across 400+ showrooms.",
-                technologies: ["React", "Remix", "REST APIs"],
-            },
-            {
-                id: "workflows-forms",
-                area: "product",
-                title: "Multi-step workflows",
-                description:
-                    "Developed complex multi-step forms with dynamic validation and conditional workflows for enterprise operational processes across multiple business modules.",
-                technologies: ["React", "TypeScript"],
-            },
-            {
-                id: "query-optimization",
-                projectId: "postgresql-query-optimization",
-                area: "data",
-                title: "PostgreSQL query optimization",
-                description:
-                    "Optimized 100+ PostgreSQL queries using EXPLAIN ANALYZE, indexing, CTEs, and query restructuring, reducing average execution time from 10 seconds to under 200 ms across business-critical APIs and analytics workflows.",
-                technologies: ["PostgreSQL", "SQL"],
-            },
-            {
-                id: "pipeline-console",
-                projectId: "data-pipeline-and-dataset-platform",
-                area: "data",
-                title: "Data pipeline admin console",
-                description:
-                    "Built bulk operations across data clusters and the ability to resume pipelines, spanning the React admin interface and the Spring Boot endpoints behind it.",
-                technologies: ["React", "Spring Boot", "PostgreSQL"],
-            },
-            {
-                id: "storefront",
-                projectId: "storefront-builder",
-                area: "product",
-                title: "Custom storefront builder",
-                description:
-                    "Worked on a capability-based storefront platform, adding store owner and store manager roles with an invite flow on top of the reusable customer authentication.",
-                technologies: ["React", "TypeScript", "Node.js"],
-            },
-            {
-                id: "observability",
-                projectId: "frontend-observability",
-                area: "reliability",
-                title: "Frontend and service observability",
-                description:
-                    "Implemented frontend analytics with PostHog, instrumented 6 backend microservices with OpenTelemetry, and built 20+ OpenObserve dashboards for errors, system health, and P50/P95/P99 latency, reducing debugging time by 50%.",
-                technologies: ["PostHog", "OpenTelemetry", "OpenObserve"],
-            },
-            {
-                id: "ci-cd",
-                area: "reliability",
-                title: "CI/CD pipeline automation",
-                description:
-                    "Integrated Jenkins-based pipelines to automate build, testing, and deployment across 6+ services, reducing manual deployment effort by 40%.",
-                technologies: ["Jenkins"],
-            },
-            {
-                id: "ownership",
-                area: "ownership",
-                title: "Service ownership and mentoring",
-                description:
-                    "Owned the primary frontend service and 8 backend services: handled production incidents, conducted code reviews, mentored 10+ engineers, and contributed to 2 database migrations.",
-                technologies: [],
-            },
-            {
-                id: "migration-lead",
-                area: "ownership",
-                title: "Cross-functional migration lead",
-                description:
-                    "Led a 5-member engineering team, working with the product manager and 2 UI/UX designers, to migrate a critical enterprise project to a new interface.",
-                technologies: [],
             },
         ],
     },
     {
-        id: "associate-software-engineer",
-        title: "Associate Software Engineer",
+        id: "associate-software-development-engineer",
+        title: "Associate Software Development Engineer",
         employer: "Growth Jockey",
-        location: "Gurugram, Haryana",
-        period: "January 2024 – July 2024",
+        location: "Gurugram",
+        period: "April 2024 – October 2024",
         isCurrent: false,
         highlights: [
             {
-                id: "otp-authentication",
-                projectId: "otp-authentication",
-                area: "product",
-                title: "Reusable OTP authentication",
+                id: "client-products",
+                projectId: "client-products",
+                area: "delivery",
+                title: "Four client products",
                 description:
-                    "Designed reusable OTP-based authentication using JWT, customer IDs, and REST APIs for OTP generation, verification, and sign-in, enabling customer authentication across 50+ microsites.",
-                technologies: ["Node.js", "JWT", "REST APIs"],
+                    "Delivered 4 client products from first build to production release across healthcare, education, and consumer domains, covering UI work, REST API integrations, unit testing, and impact analysis.",
+                technologies: ["React", "REST APIs"],
             },
             {
-                id: "ticketing",
-                projectId: "slack-automated-ticketing",
-                area: "architecture",
-                title: "End-to-end ticketing application",
+                id: "agile-collaboration",
+                area: "delivery",
+                title: "Cross-team delivery",
                 description:
-                    "Designed backend services using Hexagonal Architecture, developed CRUD REST APIs, and integrated the Slack SDK for notifications and AWS S3 for image storage, enabling ticket management across 50+ workspaces.",
-                technologies: ["Node.js", "Slack SDK", "AWS S3", "Hexagonal Architecture"],
+                    "Collaborated with product managers, designers, and engineers in Agile sprints across 4 client products to define requirements, stabilize API contracts, resolve defects, and iterate on deployed features.",
+                technologies: [],
             },
         ],
     },
 ];
 
-/** Headline figures for the home page. Each is a resume figure with the wording it carries there. */
+/** Headline figures shown on the home page. Each is quoted from the resume. */
 export const impactFigures: Array<{
     id: string;
     value: string;
     label: string;
 }> = [
-    { id: "pages", value: "50+", label: "Pages on the config-driven rendering engine" },
-    { id: "components", value: "100+", label: "Reusable components documented in Storybook" },
-    { id: "users", value: "1,200+", label: "Users under policy-driven access control" },
-    { id: "queries", value: "100+", label: "PostgreSQL queries optimized" },
+    { id: "users", value: "2,000+", label: "Production users on the B2B CRM" },
+    { id: "effort", value: "40%", label: "Less manual tracking effort after automation" },
+    { id: "stores", value: "70+", label: "Bluestores put into production" },
+    { id: "products", value: "4", label: "Client products delivered to release" },
 ];
 
 export const experienceSummary =
-    "Two years at Growth Jockey building enterprise web applications: a config-driven rendering engine, data-dense dashboards, access control, and the observability and database work that keeps them fast.";
+    "Two-plus years at Growth Jockey building production Java, Spring Boot, PostgreSQL, and React applications: a multi-tenant CRM, storefronts, and an MCP-powered tool for editing live pages in plain English.";
 
 export const awards: Array<{
     id: string;
@@ -211,20 +154,24 @@ export const awards: Array<{
     {
         id: "rising-star",
         title: "Rising Star 2024",
-        description:
-            "Awarded at Growth Jockey for pioneering a client onboarding process that reduced average setup time by 40% and improved client satisfaction.",
+        description: "Awarded at Growth Jockey for high-impact delivery on client and product work.",
+    },
+    {
+        id: "codevita",
+        title: "TCS CodeVita 2024",
+        description: "Ranked 141 (Round 1) and 334 (Round 2) among nationwide participants.",
     },
 ];
 
 export const mentoring = {
-    statement: "Mentored 10+ engineers, alongside code reviews and production ownership of the primary frontend service and 8 backend services.",
+    statement: "Mentored 10+ students on academics and software projects, and solved 700+ DSA problems on LeetCode and Codeforces.",
 };
 
 export const education = {
-    institution: "National Institute of Technology Delhi",
-    degree: "Bachelor of Technology",
-    discipline: "Electrical and Electronics Engineering",
-    dates: "August 2020 – May 2024",
-    cgpa: "7.32/10",
-    location: "Delhi, India",
+    institution: "Indian Institute of Information Technology, Ranchi",
+    degree: "Bachelor of Technology (Hons.)",
+    discipline: "Computer Science and Engineering",
+    dates: "August 2020 – June 2024",
+    cgpa: "8.49",
+    location: "Ranchi, India",
 };

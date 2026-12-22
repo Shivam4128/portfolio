@@ -54,7 +54,15 @@ export function IntroductionSection() {
                 <h2 id="facts-heading" className="label-mono text-accent-ink">
                     At a glance
                 </h2>
-                <p className="mt-4 font-display text-4xl sm:text-5xl">{profile.name}</p>
+                <img
+                    src={profile.photo.src}
+                    alt={profile.photo.alt}
+                    width={600}
+                    height={800}
+                    loading="lazy"
+                    className="mt-5 aspect-[4/5] w-full rounded-xl border-2 border-accent-ink object-cover object-top"
+                />
+                <p className="mt-6 font-display text-4xl sm:text-5xl">{profile.name}</p>
                 <dl className="mt-6">
                     {facts.map(function renderFact(fact) {
                         return (
@@ -81,7 +89,7 @@ export function CredentialsSection() {
     return (
         <section className="mt-24 sm:mt-32" aria-labelledby="credentials-heading">
             <SectionHeading id="credentials-heading" index="02" eyebrow="Education · Awards · Mentoring" title="Credentials" />
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className={awards.length === 1 ? "mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" : "mt-10 grid gap-5 md:grid-cols-2"}>
                 <article className={`${cardClassName} bg-card-lime`} aria-labelledby="education-heading">
                     <p className="label-mono text-accent-ink">Education</p>
                     <h3 id="education-heading" className="mt-5 font-display text-3xl text-balance sm:text-4xl">
@@ -109,7 +117,7 @@ export function CredentialsSection() {
                     );
                 })}
                 <article className={`${cardClassName} bg-card-yellow`} aria-labelledby="mentoring-heading">
-                    <p className="label-mono text-accent-ink">Team</p>
+                    <p className="label-mono text-accent-ink">Beyond work</p>
                     <h3 id="mentoring-heading" className="mt-5 font-display text-3xl text-balance sm:text-4xl">
                         Mentoring
                     </h3>

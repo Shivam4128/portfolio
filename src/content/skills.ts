@@ -6,80 +6,50 @@ export type SkillGroup = {
 };
 
 /**
- * Sources: the December 2026 resume, plus libraries used daily in the codebases I work in.
- * A skill whose name matches a project's `technologies` entry links to that project.
+ * Source: Sriman Kumar Swarnkar's resume. Names follow the spellings used in projects.ts
+ * (React, Remix), because a skill whose name matches a project's `technologies` entry links to it.
  */
 export const skillGroups: Array<SkillGroup> = [
     {
         id: "backend",
-        title: "Backend",
+        title: "Backend and architecture",
         note: null,
-        skills: ["Node.js", "Express.js", "REST APIs", "JWT", "Puppeteer", "MCP", "Slack APIs", "Hexagonal Architecture"],
+        skills: ["Spring Boot", "Node.js", "Express.js", "FastAPI", "REST APIs", "Microservices", "System Design"],
     },
     {
-        id: "data",
-        title: "Databases and data",
+        id: "ai",
+        title: "AI and LLM development",
         note: null,
-        skills: ["PostgreSQL", "Redis", "MySQL", "MongoDB", "Query optimization", "Indexing", "CTEs and window functions", "JSONB"],
-    },
-    {
-        id: "observability",
-        title: "Observability and delivery",
-        note: null,
-        skills: ["OpenTelemetry", "OpenObserve", "PostHog", "Jenkins", "AWS S3"],
-    },
-    {
-        id: "learning",
-        title: "Java and Spring Boot",
-        note: "Used on the job for data-pipeline admin endpoints. Still building depth.",
-        skills: ["Java", "Spring Boot"],
+        skills: ["MCP", "LangChain", "LangGraph", "LangSmith", "RAG", "AI Agents", "Prompt Engineering"],
     },
     {
         id: "languages",
         title: "Languages",
         note: null,
-        skills: ["TypeScript", "JavaScript", "SQL", "C++", "Lua", "HTML", "CSS"],
+        skills: ["Java", "Python", "TypeScript", "JavaScript", "C++"],
+    },
+    {
+        id: "data",
+        title: "Databases",
+        note: null,
+        skills: ["PostgreSQL", "MongoDB"],
     },
     {
         id: "frontend",
         title: "Frontend",
         note: null,
-        skills: [
-            "React",
-            "Next.js",
-            "Remix",
-            "TanStack Router",
-            "TanStack Query",
-            "TanStack Table",
-            "Redux",
-            "Tailwind CSS",
-            "Mantine",
-            "Storybook",
-            "Zod",
-            "Three.js",
-            "React Three Fiber",
-            "Framer Motion",
-            "Liquid",
-        ],
+        skills: ["React", "Next.js", "Remix", "Redux Toolkit", "Tailwind CSS", "HTML", "CSS"],
     },
     {
         id: "tools",
-        title: "Tools and workflow",
+        title: "Tools",
         note: null,
-        skills: ["Git", "GitHub", "Postman", "DBeaver", "Cursor", "Codex"],
+        skills: ["Git", "GitHub", "Docker", "Postman", "Bruno"],
     },
     {
         id: "foundations",
-        title: "Engineering foundations",
+        title: "Core concepts",
         note: null,
-        skills: [
-            "Data structures and algorithms",
-            "System design",
-            "Frontend architecture",
-            "RBAC",
-            "Object-oriented programming",
-            "Database management systems",
-            "Operating systems",
-        ],
+        skills: ["Data Structures & Algorithms", "Object-Oriented Programming", "Design Patterns"],
     },
 ];

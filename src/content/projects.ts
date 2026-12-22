@@ -57,6 +57,187 @@ const resumeFiguresCaption = "Figures as stated on my resume.";
 
 export const projects: Array<Project> = [
     {
+        id: "mcp-page-editor",
+        title: "MCP-powered page editor",
+        kind: "AI product · MCP",
+        summary:
+            "A browser tool that lets authorized, non-technical users update live store pages and SEO metadata in plain English. They select a section and type a prompt; the exact location and context reach the AI, and the edit is applied.",
+        contribution:
+            "Engineered the MCP server and Chrome extension behind the tool, so an edit can apply to one store or all 73+ stores at once, with no developer involvement.",
+        technologies: ["MCP", "AI Agents", "Chrome Extension"],
+        sections: [
+            {
+                id: "how",
+                title: "How it works",
+                items: [
+                    "Select: the user picks a section on the live page.",
+                    "Prompt: they describe the change in natural language.",
+                    "Context: the exact location and its context are sent to the AI.",
+                    "Apply: the edit goes to one store, or to every store at once.",
+                ],
+            },
+            {
+                id: "scope",
+                title: "Scope",
+                items: ["Page content on live Dulux Bluestore pages", "SEO metadata", "Restricted to authorized users"],
+            },
+        ],
+        metrics: [{ id: "stores", value: "73+", label: "Stores one edit can reach", preview: true }],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "b2b-crm",
+        title: "Multi-tenant B2B CRM",
+        kind: "B2B SaaS · Backend and frontend",
+        summary:
+            "A multi-tenant CRM for field and customer operations, with journey analytics, call tracking, lifecycle dashboards, and access control enforced at the API layer.",
+        contribution:
+            "Designed and owned the CRM: led functional modeling and module decomposition, built the Java and Spring Boot backend, implemented policy-driven RBAC, and built a configuration-driven UI so new pages and workflows ship through configuration.",
+        technologies: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Remix", "RBAC", "REST APIs"],
+        sections: [
+            {
+                id: "backend",
+                title: "Backend",
+                items: [
+                    "RESTful APIs with clear technical contracts, strict separation of concerns, and unit tests.",
+                    "Role-based access control with granular, policy-driven permissions enforced at the API layer.",
+                    "Access controlled across 5 core modules: customers, journeys, contests, rewards, and field operations.",
+                    "PostgreSQL queries optimized through indexing and caching for search and filtering on large datasets.",
+                ],
+            },
+            {
+                id: "modules",
+                title: "What I built in it",
+                items: [
+                    "Leaderboards with achievements, multi-column ranking, product and period filters, and access control.",
+                    "Dashboards with persistent filters, date ranges, and a heatmap.",
+                    "Call disposition tracking, with two levels of disposition and priority handling.",
+                    "Field activity (BTL) tracking for teams working outside the office.",
+                    "A notifications module and user invites.",
+                    "Customer journeys, including de-duplication of repeated journeys.",
+                ],
+            },
+            {
+                id: "product",
+                title: "Product",
+                items: [
+                    "Journey analytics, call tracking, and lifecycle dashboards.",
+                    "Automated recurring tracking workflows.",
+                    "Configurable schemas and tenant-specific templates in React, TypeScript, and Remix.",
+                ],
+            },
+        ],
+        metrics: [
+            { id: "users", value: "2,000+", label: "Production users", preview: true },
+            { id: "modules", value: "5", label: "Core modules under access control", preview: true },
+            { id: "effort", value: "40%", label: "Reduction in manual tracking effort", preview: true },
+        ],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "help-desk",
+        title: "Help desk and ticketing platform",
+        kind: "Internal product · Workflow",
+        summary:
+            "A help desk product built for the company. Each workspace defines its own team hierarchy and its own review and approval chain, so a ticket moves through the right people from internal review to client-side approval.",
+        contribution:
+            "Built the ticketing system: configurable review and approval hierarchies, team hierarchies, workspace onboarding with per-workspace settings, and role-based access control over who can raise, review, and approve.",
+        technologies: ["Next.js", "React", "RBAC"],
+        sections: [
+            {
+                id: "what",
+                title: "What it does",
+                items: [
+                    "Review and approval hierarchy: each workspace defines who reviews and who approves, in what order.",
+                    "Team hierarchy: teams and reporting lines are modelled per workspace.",
+                    "Workspaces: any number can be onboarded, each with its own settings.",
+                    "Internal and client-side flows: the same ticket covers internal review and client approval.",
+                    "Role-based access control on every step.",
+                ],
+            },
+        ],
+        metrics: [],
+        metricsCaption: null,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "storefront-launcher",
+        title: "Configurable storefront launcher",
+        kind: "Commerce platform",
+        summary:
+            "A launcher that brings a new storefront into production from configuration, linked to the CRM and the admin panel.",
+        contribution:
+            "Established the configurable storefront launcher, putting 70+ Bluestores into production for enterprise customers including Dulux.",
+        technologies: ["React", "TypeScript"],
+        sections: [],
+        metrics: [{ id: "stores", value: "70+", label: "Bluestores in production", preview: true }],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "ecommerce-admin-and-storefront",
+        title: "E-commerce admin panel and storefront",
+        kind: "Commerce",
+        summary:
+            "A commerce admin panel and a customer-facing storefront that share one set of REST APIs, with online payments.",
+        contribution:
+            "Developed the admin panel with order management and a product and variant management system, built the storefront flows, and integrated Razorpay.",
+        technologies: ["React", "Remix", "TypeScript", "Redux Toolkit", "PostgreSQL", "Razorpay"],
+        sections: [
+            {
+                id: "work",
+                title: "Work",
+                items: [
+                    "Admin panel: order management, and product and variant management.",
+                    "Storefront: wishlist, cart, checkout, and authentication on shared REST APIs.",
+                    "Razorpay integration for online payment acceptance.",
+                ],
+            },
+        ],
+        metrics: [
+            { id: "reuse", value: "7+", label: "Client products reusing the admin panel", preview: true },
+            { id: "flows", value: "4", label: "Core storefront flows", preview: true },
+            { id: "launches", value: "3", label: "Store launches accepting payments", preview: true },
+        ],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "wysiwyg-website-builder",
+        title: "WYSIWYG website builder",
+        kind: "Builder · CMS",
+        summary: "A drag-and-drop builder where users compose website sections and pages from reusable blocks, without writing code.",
+        contribution:
+            "Created the drag-and-drop builder and its reusable building blocks, and engineered the CMS layout engine that stores and renders composed layouts for publishing.",
+        technologies: ["React", "Remix", "TypeScript", "Redux Toolkit", "PostgreSQL"],
+        sections: [],
+        metrics: [],
+        metricsCaption: null,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "client-products",
+        title: "Four client products",
+        kind: "Client delivery",
+        summary: "Client products across healthcare, education, and consumer domains, taken from first build to production release.",
+        contribution:
+            "Delivered UI work, REST API integrations, unit testing, and impact analysis, working with product managers, designers, and engineers in Agile sprints.",
+        technologies: ["React", "REST APIs"],
+        sections: [],
+        metrics: [{ id: "products", value: "4", label: "Client products delivered", preview: true }],
+        metricsCaption: resumeFiguresCaption,
+        featured: false,
+        group: "earlier",
+    },
+    {
         id: "ampere",
         title: "Ampere",
         kind: "Sales enablement platform",

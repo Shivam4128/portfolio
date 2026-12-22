@@ -1,21 +1,29 @@
+/**
+ * Personal details source: Sriman Kumar Swarnkar's resume (sriman-resume-new.pdf).
+ * The phone number on the resume is deliberately not used anywhere on the site.
+ */
 export const profile = {
-    name: "Shivam Gupta",
-    title: "Software Engineer",
+    name: "Sriman Kumar Swarnkar",
+    title: "Full-Stack Software Engineer",
     location: "India",
-    email: "shivam4128@gmail.com",
-    headline: "Building reliable services, fast queries, and the interfaces on top of them.",
+    email: "srimankumar45@gmail.com",
+    photo: {
+        src: "/images/sriman.jpg",
+        alt: "Portrait of Sriman Kumar Swarnkar",
+    },
+    headline: "Building production backends and the AI-powered products on top of them.",
     supportingLine:
-        "I build Node.js services and REST APIs, tune PostgreSQL, and trace microservices with OpenTelemetry, along with the React platforms that sit on top.",
+        "I build Java, Spring Boot, PostgreSQL, and React applications in production, and I now specialise in AI-powered products built with MCP, LangChain, and LangGraph.",
     shortIntroduction:
-        "I am a software engineer with two years of experience building and scaling enterprise web applications. On the backend I build Node.js services and REST APIs, optimize PostgreSQL queries, and run observability across microservices. On the frontend I design config-driven React and TypeScript platforms.",
-    about: "I own production applications serving 1,000+ users, across the primary frontend and 8 backend services. I have also worked in Java and Spring Boot, on admin endpoints for a data pipeline, and I am building depth there.",
+        "I am a full-stack software engineer with 2+ years of experience building production Java, Spring Boot, PostgreSQL, and React applications, now specialising in AI-powered products.",
+    about: "I built an MCP server and Chrome extension that lets non-technical users edit live web pages through plain-English prompts, and architected a multi-tenant CRM SaaS used by 2,000+ people. I turn LLM and agent workflows (LangChain, LangGraph, RAG) into reliable, user-facing features.",
 };
 
 export const profileLinks = {
-    email: "mailto:shivam4128@gmail.com",
-    linkedIn: "https://www.linkedin.com/in/shivam-gupta-9a6a762a8/",
-    github: "https://github.com/Shivam4128",
-    leetCode: "https://leetcode.com/u/shivam4128/",
+    email: "mailto:srimankumar45@gmail.com",
+    linkedIn: "https://www.linkedin.com/in/srimankumar",
+    github: "https://github.com/sriman01",
+    leetCode: "https://leetcode.com/u/sriman45",
 };
 
 export const navigationItems = [
@@ -34,13 +42,13 @@ export const navigationItems = [
 ] as const;
 
 export const engineeringInterests: Array<string> = [
-    "Frontend architecture and reusable component systems",
-    "React and TypeScript application development",
-    "TanStack Router and TanStack Query",
-    "Configuration-driven application experiences",
-    "Data-intensive interfaces and performance",
-    "API integration and backend collaboration",
-    "Observability, diagnostics, and reliability",
+    "AI-powered products: MCP, agents, and RAG",
+    "Java and Spring Boot backends",
+    "REST API design with clear contracts",
+    "PostgreSQL indexing and caching",
+    "Multi-tenant SaaS and role-based access control",
+    "Configuration-driven React interfaces",
+    "Data structures, algorithms, and system design",
 ];
 
 export const engineeringFocus: Array<{
@@ -75,22 +83,22 @@ export const engineeringFocus: Array<{
 
 export const pageMetadata = {
     home: {
-        title: "Shivam Gupta — Software Engineer",
+        title: "Sriman Kumar Swarnkar — Full-Stack Software Engineer",
         description:
-            "Software engineer building thoughtful web experiences, reusable frontend systems, and data-heavy product workflows.",
+            "Full-stack software engineer building Java, Spring Boot, PostgreSQL, and React applications, and AI-powered products with MCP, LangChain, and LangGraph.",
     },
     projects: {
-        title: "Projects — Shivam Gupta",
+        title: "Projects — Sriman Kumar Swarnkar",
         description:
-            "Selected engineering work across sales enablement, frontend architecture, business workflows, observability, and earlier product projects.",
+            "Selected engineering work: an MCP-powered page editor, a multi-tenant B2B CRM, storefronts, a website builder, and platform projects.",
     },
     about: {
-        title: "About — Shivam Gupta",
+        title: "About — Sriman Kumar Swarnkar",
         description:
-            "Background, education, mentoring, and skills for Shivam Gupta, a software engineer working with React, TypeScript, and data-heavy web applications.",
+            "Background, experience, education, and skills for Sriman Kumar Swarnkar, a full-stack software engineer working with Java, Spring Boot, React, and LLM tooling.",
     },
     notFound: {
-        title: "Page not found — Shivam Gupta",
+        title: "Page not found — Sriman Kumar Swarnkar",
         description: "The page you requested does not exist on this site.",
     },
 };

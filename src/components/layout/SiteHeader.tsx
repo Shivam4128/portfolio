@@ -2,11 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { profile } from "../../content/portfolio.ts";
 
-// Logo: a monogram badge plus the name written like a method call.
+// Logo: a monogram badge plus the first name written like a method call.
 const brandMark = {
-    monogram: "SG",
-    first: "Shivam",
-    last: "Gupta",
+    monogram: "S",
+    first: "Sriman",
 };
 import { joinClasses } from "../../lib/joinClasses.ts";
 import { Button } from "../ui/Button.tsx";
@@ -90,8 +89,6 @@ export function SiteHeader() {
                         </span>
                         <span className="truncate" aria-hidden="true">
                             {brandMark.first}
-                            <span className="text-accent-text">.</span>
-                            {brandMark.last}
                             <span className="hidden text-muted sm:inline">()</span>
                         </span>
                     </Link>
