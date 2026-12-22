@@ -29,7 +29,7 @@ const palettes: Record<ResolvedTheme, Palette> = {
         detail: "#f1f3f7",
     },
     light: {
-        accent: "#3a6500",
+        accent: "#7a3200",
         slab: "#5b6472",
         detail: "#0c0f12",
     },

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { selectedWorkContent } from "../../content/home.ts";
-import { getFeaturedProjects } from "../../content/projects.ts";
+import { selectedWorkContent, selectedWorkOrder } from "../../content/home.ts";
+import { projects } from "../../content/projects.ts";
+import type { Project } from "../../content/projects.ts";
 import { joinClasses } from "../../lib/joinClasses.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
 import { Button } from "../ui/Button.tsx";
@@ -14,6 +15,24 @@ const tones: Array<ProjectCardTone> = ["lime", "green", "yellow", "paper"];
 function getTone(index: number): ProjectCardTone {
     return tones[index % tones.length] ?? "lime";
 }
+
+function getSelectedProjects(): Array<Project> {
+    const selected: Array<Project> = [];
+
+    for (const projectId of selectedWorkOrder) {
+        const project = projects.find(function findProject(candidate) {
+            return candidate.id === projectId;
+        });
+
+        if (project !== undefined) {
+            selected.push(project);
+        }
+    }
+
+    return selected;
+}
+
+const selectedProjects = getSelectedProjects();
 
 /** Distance between the left edges of two neighbouring cards, or 0 when it cannot be measured. */
 function getCardStep(scroller: HTMLElement): number {
@@ -29,7 +48,7 @@ function getCardStep(scroller: HTMLElement): number {
 
 /** (02) Selected work: a horizontally scrolling row of coloured cards with prev/next controls. */
 export function FeaturedProjectsSection() {
-    const featuredProjects = getFeaturedProjects();
+    const featuredProjects = selectedProjects;
     const scrollerRef = useRef<HTMLUListElement | null>(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const lastIndex = featuredProjects.length - 1;

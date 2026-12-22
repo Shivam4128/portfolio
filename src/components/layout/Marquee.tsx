@@ -1,7 +1,7 @@
 import { skillGroups } from "../../content/skills.ts";
 
 // The ticker shows the first few skills of the core groups, so it always follows src/content/skills.ts.
-const tickerGroupIds: Array<string> = ["frontend", "languages", "backend", "data", "observability"];
+const tickerGroupIds: Array<string> = ["backend", "data", "observability", "learning", "languages", "frontend"];
 const skillsPerGroup = 2;
 // Each half of the track must be wider than the viewport, so the word list is repeated inside each half.
 const repeatsPerHalf = 3;

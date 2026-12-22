@@ -8,7 +8,7 @@ export const heroContent = {
     metaLocation: "Gurugram, India",
     firstName: "Shivam",
     lastName: "Gupta",
-    badge: "Dev",
+    badge: "API",
     primaryAction: "View projects",
     secondaryAction: "About me",
     stackHint: "Drag to rotate",
@@ -28,8 +28,8 @@ export const manifestoContent: {
 } = {
     label: "What I do",
     lines: [
-        { id: "interfaces", lead: "I build", mark: "interfaces.", tone: "lime" },
-        { id: "services", lead: "I ship", mark: "services.", tone: "green" },
+        { id: "apis", lead: "I design", mark: "APIs.", tone: "lime" },
+        { id: "queries", lead: "I tune", mark: "queries.", tone: "green" },
         { id: "everything", lead: "I trace", mark: "everything.", tone: "yellow" },
     ],
 };
@@ -52,20 +52,13 @@ export const stackContent: {
 } = {
     index: "01",
     title: "What I work with",
-    note: "Languages & tools",
+    note: "Backend first",
     rows: [
-        {
-            id: "frontend",
-            title: "Frontend",
-            description:
-                "Config-driven React pages, widget dashboards, and multi-step forms, built on reusable components documented in Storybook.",
-            skillGroupId: "frontend",
-        },
         {
             id: "backend",
             title: "Backend",
             description:
-                "Node.js services and REST APIs: OTP authentication with JWT, and a ticketing backend on Hexagonal Architecture.",
+                "Node.js services and REST APIs: OTP authentication with JWT, and a ticketing backend designed with Hexagonal Architecture.",
             skillGroupId: "backend",
         },
         {
@@ -79,8 +72,22 @@ export const stackContent: {
             id: "observability",
             title: "Observability",
             description:
-                "PostHog on the frontend, OpenTelemetry across 6 backend microservices, OpenObserve dashboards, and Jenkins pipelines.",
+                "OpenTelemetry across 6 backend microservices, OpenObserve dashboards, PostHog, and Jenkins pipelines.",
             skillGroupId: "observability",
+        },
+        {
+            id: "jvm",
+            title: "Java",
+            description:
+                "Spring Boot admin endpoints for bulk operations and resuming data pipelines. Used on the job; still building depth.",
+            skillGroupId: "learning",
+        },
+        {
+            id: "frontend",
+            title: "Frontend",
+            description:
+                "Config-driven React pages, widget dashboards, and multi-step forms, built on reusable components documented in Storybook.",
+            skillGroupId: "frontend",
         },
     ],
 };
@@ -134,12 +141,24 @@ export const beforeAfterContent: {
     ],
 };
 
+/** Home shows backend and data work first. Ids from projects.ts; unknown ids are skipped. */
+export const selectedWorkOrder: Array<string> = [
+    "data-pipeline-and-dataset-platform",
+    "postgresql-query-optimization",
+    "frontend-observability",
+    "slack-automated-ticketing",
+    "otp-authentication",
+    "analytics-engine",
+    "ampere",
+    "config-driven-frontend-platform",
+];
+
 export const selectedWorkContent = {
     index: "02",
     title: "Selected work",
     note: "Figures as on my resume",
     allProjectsAction: "All projects",
-    scrollerLabel: "Featured projects",
+    scrollerLabel: "Selected projects",
     previousLabel: "Previous project",
     nextLabel: "Next project",
     noTechnologiesLabel: "Read the write-up",

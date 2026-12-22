@@ -3,12 +3,12 @@ export const profile = {
     title: "Software Engineer",
     location: "India",
     email: "shivam4128@gmail.com",
-    headline: "Building thoughtful web experiences and scalable frontend systems.",
+    headline: "Building reliable services, fast queries, and the interfaces on top of them.",
     supportingLine:
-        "I build config-driven React platforms, data-dense dashboards, and the services, queries, and observability behind them.",
+        "I build Node.js services and REST APIs, tune PostgreSQL, and trace microservices with OpenTelemetry, along with the React platforms that sit on top.",
     shortIntroduction:
-        "I am a software engineer with two years of experience building and scaling enterprise web applications in React and TypeScript. I design reusable component architectures, data-intensive dashboards, complex business workflows, and role-based access control.",
-    about: "I own production applications serving 1,000+ users, and I work beyond the frontend when the problem needs it: Node.js services and REST APIs, PostgreSQL query optimization, and observability across the stack.",
+        "I am a software engineer with two years of experience building and scaling enterprise web applications. On the backend I build Node.js services and REST APIs, optimize PostgreSQL queries, and run observability across microservices. On the frontend I design config-driven React and TypeScript platforms.",
+    about: "I own production applications serving 1,000+ users, across the primary frontend and 8 backend services. I have also worked in Java and Spring Boot, on admin endpoints for a data pipeline, and I am building depth there.",
 };
 
 export const profileLinks = {

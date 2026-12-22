@@ -8,7 +8,8 @@
 
 /*
  * Design system: "editorial brutalist".
- * Cream paper, near-black ink, one lime accent, two supporting card colours.
+ * Cream paper, near-black ink, one orange accent, with blue and yellow as supporting card colours.
+ * (Token names card-lime / card-green are historical: they now hold orange and blue.)
  * Display type is condensed, heavy and uppercase; everything else is monospace.
  * Structure comes from 2px ink borders, pill controls, and dashed green rules.
  * Light is the primary look. Dark swaps paper and ink and keeps the same accents.
@@ -27,13 +28,13 @@
     --color-muted: #5f5c50;
     --color-line: #dccfc0;
     --color-line-strong: #14160d;
-    --color-rule: #9cc55f;
-    --color-accent: #d6e056;
-    --color-accent-strong: #c4cf3a;
+    --color-rule: #7fa6d6;
+    --color-accent: #ff9a3c;
+    --color-accent-strong: #f08624;
     --color-accent-ink: #14160d;
-    --color-accent-text: #4b5800;
-    --color-card-lime: #d6e056;
-    --color-card-green: #b2ee8c;
+    --color-accent-text: #9a4700;
+    --color-card-lime: #ff9a3c;
+    --color-card-green: #a9d2ff;
     --color-card-yellow: #f5d556;
     --color-inverse: #14160d;
     --color-inverse-ink: #fff4ec;
@@ -235,11 +236,11 @@
     --color-muted: #b3ae9e;
     --color-line: #34382a;
     --color-line-strong: #fff4ec;
-    --color-rule: #5f7c36;
-    --color-accent: #d6e056;
-    --color-accent-strong: #e3ec78;
+    --color-rule: #44628a;
+    --color-accent: #ff9a3c;
+    --color-accent-strong: #ffb060;
     --color-accent-ink: #14160d;
-    --color-accent-text: #d6e056;
+    --color-accent-text: #ffab5c;
     --color-inverse: #0b0c07;
     --color-inverse-ink: #fff4ec;
     --color-inverse-muted: #a9a595;

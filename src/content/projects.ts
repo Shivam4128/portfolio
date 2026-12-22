@@ -243,7 +243,7 @@ export const projects: Array<Project> = [
             "The ingestion side of the platform: an orchestrator schedules pulls from advertising and analytics platforms into datasets, grouped into data clusters per account, which reporting and analytics then read.",
         contribution:
             "Built the admin console for pipeline operations: bulk operations across data clusters and resuming pipelines, spanning the React interface and the Spring Boot admin endpoints behind it.",
-        technologies: ["React", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "SQL"],
+        technologies: ["Java", "Spring Boot", "PostgreSQL", "SQL", "React", "TypeScript"],
         sections: [
             {
                 id: "areas",

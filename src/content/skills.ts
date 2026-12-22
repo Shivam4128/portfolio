@@ -11,6 +11,30 @@ export type SkillGroup = {
  */
 export const skillGroups: Array<SkillGroup> = [
     {
+        id: "backend",
+        title: "Backend",
+        note: null,
+        skills: ["Node.js", "Express.js", "REST APIs", "JWT", "Puppeteer", "MCP", "Slack APIs", "Hexagonal Architecture"],
+    },
+    {
+        id: "data",
+        title: "Databases and data",
+        note: null,
+        skills: ["PostgreSQL", "Redis", "MySQL", "MongoDB", "Query optimization", "Indexing", "CTEs and window functions", "JSONB"],
+    },
+    {
+        id: "observability",
+        title: "Observability and delivery",
+        note: null,
+        skills: ["OpenTelemetry", "OpenObserve", "PostHog", "Jenkins", "AWS S3"],
+    },
+    {
+        id: "learning",
+        title: "Java and Spring Boot",
+        note: "Used on the job for data-pipeline admin endpoints. Still building depth.",
+        skills: ["Java", "Spring Boot"],
+    },
+    {
         id: "languages",
         title: "Languages",
         note: null,
@@ -39,24 +63,6 @@ export const skillGroups: Array<SkillGroup> = [
         ],
     },
     {
-        id: "backend",
-        title: "Backend",
-        note: null,
-        skills: ["Node.js", "Express.js", "REST APIs", "JWT", "Puppeteer", "MCP", "Slack APIs", "Hexagonal Architecture"],
-    },
-    {
-        id: "data",
-        title: "Databases and data",
-        note: null,
-        skills: ["PostgreSQL", "Redis", "MySQL", "MongoDB", "Query optimization", "Indexing", "CTEs and window functions", "JSONB"],
-    },
-    {
-        id: "observability",
-        title: "Observability and delivery",
-        note: null,
-        skills: ["OpenTelemetry", "OpenObserve", "PostHog", "Jenkins", "AWS S3"],
-    },
-    {
         id: "tools",
         title: "Tools and workflow",
         note: null,
@@ -75,11 +81,5 @@ export const skillGroups: Array<SkillGroup> = [
             "Database management systems",
             "Operating systems",
         ],
-    },
-    {
-        id: "learning",
-        title: "Currently deepening",
-        note: "Used on the job, still building depth.",
-        skills: ["Java", "Spring Boot"],
     },
 ];
