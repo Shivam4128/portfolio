@@ -1,16 +1,17 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { applyTheme, readThemePreference, storeThemePreference, themeOptions } from "../../lib/theme.ts";
+import { applyTheme, setThemePreference, themeOptions } from "../../lib/theme.ts";
 import type { ThemePreference } from "../../lib/theme.ts";
+import { useThemePreference } from "../../hooks/useThemePreference.ts";
 import { joinClasses } from "../../lib/joinClasses.ts";
 
 export function ThemeControl() {
     const menuId = useId();
     const buttonRef = useRef<HTMLButtonElement | null>(null);
     const containerRef = useRef<HTMLDivElement | null>(null);
-    const [preference, setPreference] = useState<ThemePreference>(readThemePreference);
+    const preference = useThemePreference();
     const [isOpen, setIsOpen] = useState(false);
 
-    let selectedLabel = "System";
+    let selectedLabel = "Dark";
 
     for (const option of themeOptions) {
         if (option.value === preference) {
@@ -92,8 +93,7 @@ export function ThemeControl() {
     }
 
     function chooseTheme(nextPreference: ThemePreference) {
-        storeThemePreference(nextPreference);
-        setPreference(nextPreference);
+        setThemePreference(nextPreference);
         setIsOpen(false);
         const button = buttonRef.current;
 

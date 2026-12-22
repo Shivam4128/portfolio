@@ -11,7 +11,7 @@ export function SiteFooter() {
             <PageContainer>
                 <div className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                        <p className="font-serif text-2xl">{profile.name}</p>
+                        <p className="font-display text-2xl">{profile.name}</p>
                         <p className="mt-2 text-sm text-inverse-muted">{profile.title}</p>
                     </div>
                     <div className="space-y-4">

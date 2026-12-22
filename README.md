@@ -19,7 +19,43 @@ The dev server prints a local URL, usually `http://localhost:5173`.
 
 ## Theme
 
-The header has a theme control with Light, Dark, and System. System follows the device appearance. The choice is stored in this browser only (`portfolio-theme`) and is applied before the page paints.
+Dark-first, with Light and System available from the header control. The choice is stored in this browser only (`portfolio-theme`) and applied before the page paints. All colours, fonts, and radii are tokens at the top of `src/styles/index.css`; change them there. Fonts: Bricolage Grotesque (display), Geist (text), Geist Mono (labels).
+
+## Interactive features
+
+- **Quick navigation.** `⌘K` / `Ctrl K` or `/` opens a command palette: jump to any page or project, copy the email address, open social profiles, or switch theme. Commands are built from `src/content`, so new projects appear automatically.
+- **Project filters.** `/projects` filters by type of work and technology, with free-text search. Type and technology live in the URL (`/projects?tech=Remix&group=earlier`) and are validated in `src/lib/projectsSearch.ts`, so a filtered view can be shared. `/projects#<project-id>` opens and scrolls to one project.
+- **Expandable case studies.** Each project shows its summary; details expand in place.
+- **3D hero.** `src/components/three` renders the Controller → Transformer → Builder → Wrapper stack with three.js and React Three Fiber. Visitors can drag to rotate and pick a layer. It is lazy-loaded, has a CSS fallback when WebGL is unavailable, and stays still under reduced motion. Its copy is in `src/content/architecture.ts`.
+- **Project demos.** `src/components/demos/projectDemos.ts` maps a project id to a demo, loaded when that project is opened. Each demo states how real its data is:
+  - Ampere: charts of the resume figures in `src/content/ampere.ts`, plus an illustrative Goal App flow with made-up sample leads.
+  - Config-driven platform: a working miniature of one route rendering different pages from config.
+  - Frontend observability: a latency (P50/P95/P99) and 5xx view on data simulated in the browser.
+  - Performance and data loading: a conceptual comparison of two loading shapes. Bar lengths are not measurements.
+- **Skills filter.** On `/about`, skills can be filtered by name or category. A skill that appears in a project's `technologies` links to the matching filtered project list.
+- **Motion.** Metrics count up and sections fade in on first view, and the header shows reading progress. All of it is disabled under `prefers-reduced-motion`, and screen readers always get the final figures.
+
+## Contact form
+
+Country codes are bundled in `src/content/countryCodes.ts` (generated from `supabase/phone_country_codes.sql`), so the form makes no network request to show them. A submission is stored in Supabase (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`) and emailed through EmailJS. It counts as delivered if either one reaches you.
+
+## Contact emails (EmailJS)
+
+After a note is saved, the form sends two emails through [EmailJS](https://www.emailjs.com) (free plan: 200 emails a month, so about 100 submissions): one to you with the enquiry, one to the visitor as confirmation. If the four variables below are missing, the form still saves the note and simply skips email.
+
+| Variable | Where to find it |
+| --- | --- |
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS dashboard → Email Services → Add New Service → Gmail → connect your account. The Service ID is shown on the service. |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS dashboard → Account → General → Public Key. Never use the Private Key here. |
+| `VITE_EMAILJS_NOTIFY_TEMPLATE_ID` | Email Templates → Create New Template (the email to you). Template ID is under the template's Settings tab. |
+| `VITE_EMAILJS_CONFIRM_TEMPLATE_ID` | Email Templates → Create New Template (the confirmation to the visitor). |
+
+Template variables available in both: `{{name}}`, `{{email}}`, `{{contact_number}}`, `{{note}}`, `{{submitted_at}}`, `{{page_url}}`.
+
+- Notify template: **To Email** = your own address, **Reply To** = `{{email}}`, subject e.g. `New portfolio enquiry from {{name}}`.
+- Confirm template: **To Email** = `{{email}}`, **Reply To** = your own address, subject e.g. `Thanks for reaching out, {{name}}`.
+
+Set the same four variables in Vercel → Project → Settings → Environment Variables, then redeploy.
 
 ## Scripts
 

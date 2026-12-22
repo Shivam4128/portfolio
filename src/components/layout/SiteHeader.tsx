@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { profile } from "../../content/portfolio.ts";
 import { Button } from "../ui/Button.tsx";
+import { CommandPaletteTrigger } from "../ui/CommandPaletteTrigger.tsx";
 import { ThemeControl } from "../ui/ThemeControl.tsx";
 import { MainNavigation } from "../navigation/MainNavigation.tsx";
 import { PageContainer } from "./PageContainer.tsx";
@@ -49,12 +50,13 @@ export function SiteHeader() {
                         activeOptions={{
                             exact: true,
                         }}
-                        className="min-w-0 truncate font-serif text-lg text-ink"
+                        className="min-w-0 truncate font-display text-lg text-ink"
                         onClick={closeMenu}
                     >
                         {profile.name}
                     </Link>
                     <div className="flex items-center gap-2 sm:gap-3">
+                        <CommandPaletteTrigger variant="header" />
                         <ThemeControl />
                         <div className="hidden items-center gap-8 md:flex">
                             <nav aria-label="Primary">
@@ -88,6 +90,7 @@ export function SiteHeader() {
                     </div>
                 ) : null}
             </PageContainer>
+            <div className="scroll-progress" aria-hidden="true" />
         </header>
     );
 }

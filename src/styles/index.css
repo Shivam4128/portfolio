@@ -1,28 +1,36 @@
-@import "@fontsource/source-sans-3/latin-400.css";
-@import "@fontsource/source-sans-3/latin-500.css";
-@import "@fontsource/source-sans-3/latin-600.css";
-@import "@fontsource/newsreader/latin-400.css";
-@import "@fontsource/newsreader/latin-500.css";
-@import "@fontsource/newsreader/latin-600.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
 @import "tailwindcss";
 
+/*
+ * Design tokens. Dark is the primary look; light is a full alternative, not an inversion.
+ * Accent is used for text, rules, and filled controls, so each theme picks a value that
+ * holds contrast both as text on the canvas and as a fill under canvas-coloured text.
+ */
 @theme {
-    --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-    --font-serif: Newsreader, Georgia, "Times New Roman", serif;
-    --color-canvas: #f7f6f3;
-    --color-canvas-raised: #fffcf8;
-    --color-ink: #1c1916;
-    --color-muted: #3f4651;
-    --color-line: #e4dfd6;
-    --color-line-strong: #b7b0a4;
-    --color-accent: #312e81;
-    --color-accent-strong: #1e1b4b;
-    --color-inverse: #1c1916;
-    --color-inverse-ink: #f7f6f3;
-    --color-inverse-muted: #d4cfc4;
-    --container-content: 72rem;
-    --radius-panel: 1rem;
-    --shadow-panel: 0 1px 2px rgb(28 25 22 / 0.04);
+    --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+    --color-canvas: #f4f5f0;
+    --color-canvas-raised: #ffffff;
+    --color-ink: #0c0f12;
+    --color-muted: #4d5561;
+    --color-line: #e0e3da;
+    --color-line-strong: #b9bfb1;
+    --color-accent: #3a6500;
+    --color-accent-strong: #2b4c00;
+    --color-inverse: #0c0f12;
+    --color-inverse-ink: #f1f3f7;
+    --color-inverse-muted: #a3aab8;
+    --color-viz-1: #257de0;
+    --color-viz-2: #f47230;
+    --color-viz-3: #00b894;
+    --color-viz-warn: #f2a600;
+    --color-viz-error: #ec4647;
+    --container-content: 76rem;
+    --radius-panel: 1.125rem;
+    --shadow-panel: 0 1px 2px rgb(12 15 18 / 0.05);
 }
 
 @layer base {
@@ -55,29 +63,143 @@
     }
 
     ::selection {
-        background-color: #d9d6f2;
+        background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
         color: var(--color-ink);
     }
+}
 
-    .eyebrow { display: flex; align-items: center; gap: 0.55rem; color: var(--color-accent); font-size: 0.875rem; font-weight: 600; }
-    .status-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--color-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 14%, transparent); }
-    .hero-section { isolation: isolate; background: linear-gradient(135deg, color-mix(in srgb, var(--color-canvas) 84%, var(--color-accent) 16%), var(--color-canvas) 55%); }
-    .hero-glow { position: absolute; z-index: -1; width: 28rem; height: 28rem; border-radius: 999px; filter: blur(4px); opacity: 0.26; pointer-events: none; }
-    .hero-glow-one { top: -16rem; right: -7rem; background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 68%); }
-    .hero-glow-two { bottom: -23rem; left: 20%; background: radial-gradient(circle, color-mix(in srgb, #d6a86a 22%, transparent), transparent 68%); }
-    .project-card, .focus-card, .experience-panel { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
-    .project-card:hover, .focus-card:hover { transform: translateY(-3px); border-color: var(--color-line-strong); box-shadow: 0 14px 30px rgb(28 25 22 / 0.08); }
-    .project-arrow { color: var(--color-accent); font-size: 1.25rem; line-height: 1; }
-    .form-control-error { border-color: #b91c1c; box-shadow: 0 0 0 3px color-mix(in srgb, #b91c1c 18%, transparent); }
-    .contact-form textarea { line-height: 1.5; }
+@layer components {
+    /* Display type: tight and heavy. Utilities can still override weight or tracking. */
+    .font-display {
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        font-variation-settings: "opsz" 48;
+    }
+
+    /* Small monospace label used for eyebrows, kinds, and figure captions. */
+    .label-mono {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--color-accent);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .label-mono::before {
+        content: "";
+        width: 1.25rem;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.7;
+    }
+
+    .status-dot {
+        display: inline-block;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 999px;
+        background: var(--color-accent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent);
+    }
+
+    /* Hero: a faint engineering grid that fades out, plus one accent glow behind the 3D scene. */
+    .hero-section {
+        isolation: isolate;
+    }
+
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image:
+            linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+        background-size: 4rem 4rem;
+        mask-image: radial-gradient(ellipse 80% 75% at 60% 30%, black 10%, transparent 75%);
+        opacity: 0.75;
+        pointer-events: none;
+    }
+
+    .hero-section::after {
+        content: "";
+        position: absolute;
+        top: 8%;
+        right: 2%;
+        z-index: -1;
+        width: 38rem;
+        max-width: 80vw;
+        aspect-ratio: 1;
+        border-radius: 999px;
+        background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 65%);
+        pointer-events: none;
+    }
+
+    /* Cards. `.spotlight` adds a soft highlight that follows the pointer inside the card. */
+    .project-card,
+    .focus-card,
+    .experience-panel {
+        transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .project-card:hover,
+    .focus-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line-strong));
+        box-shadow: 0 18px 40px rgb(0 0 0 / 0.14);
+    }
+
+    .spotlight {
+        position: relative;
+    }
+
+    .spotlight::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+            22rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+            color-mix(in srgb, var(--color-accent) 9%, transparent),
+            transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 250ms ease;
+        pointer-events: none;
+    }
+
+    .spotlight:hover::before {
+        opacity: 1;
+    }
+
+    .project-arrow {
+        color: var(--color-accent);
+        font-size: 1.25rem;
+        line-height: 1;
+        transition: transform 200ms ease;
+    }
+
+    .project-card:hover .project-arrow {
+        transform: translate(3px, -3px);
+    }
+
+    .form-control-error {
+        border-color: #dc2626;
+        box-shadow: 0 0 0 3px color-mix(in srgb, #dc2626 18%, transparent);
+    }
+
+    .contact-form textarea {
+        line-height: 1.5;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
-        transition:
-            background-color 180ms ease,
-            color 180ms ease;
     }
 }
 
@@ -88,23 +210,23 @@
 
 [data-theme="dark"] {
     color-scheme: dark;
-    --color-canvas: #141311;
-    --color-canvas-raised: #1e1c19;
-    --color-ink: #f3f0e8;
-    --color-muted: #c9c2b6;
-    --color-line: #3c3833;
-    --color-line-strong: #6e675e;
-    --color-accent: #c8c4f6;
-    --color-accent-strong: #b0aaef;
-    --color-inverse: #0c0b0a;
-    --color-inverse-ink: #f3f0e8;
-    --color-inverse-muted: #c9c2b6;
-    --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.45);
-}
-
-[data-theme="dark"] ::selection {
-    background-color: #3d3a66;
-    color: #f3f0e8;
+    --color-canvas: #08090c;
+    --color-canvas-raised: #0f1117;
+    --color-ink: #f1f3f7;
+    --color-muted: #979eae;
+    --color-line: #1c2029;
+    --color-line-strong: #343b4a;
+    --color-accent: #c4f24a;
+    --color-accent-strong: #d8fb7c;
+    --color-inverse: #040506;
+    --color-inverse-ink: #f1f3f7;
+    --color-inverse-muted: #979eae;
+    --color-viz-1: #338ced;
+    --color-viz-2: #e76624;
+    --color-viz-3: #00a888;
+    --color-viz-warn: #d28e05;
+    --color-viz-error: #eb6263;
+    --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -119,5 +241,149 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* Interactive components */
+@layer components {
+    .kbd {
+        display: inline-flex;
+        min-width: 1.5rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--color-line-strong);
+        border-bottom-width: 2px;
+        border-radius: 0.375rem;
+        background: var(--color-canvas);
+        padding: 0.05rem 0.4rem;
+        color: var(--color-muted);
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+
+    .scroll-progress {
+        display: none;
+        position: absolute;
+        inset-inline: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--color-accent);
+        transform-origin: left;
+        pointer-events: none;
+    }
+
+    .project-disclosure {
+        transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .project-disclosure:hover {
+        border-color: var(--color-line-strong);
+        box-shadow: 0 10px 24px rgb(28 25 22 / 0.06);
+    }
+
+    .disclosure-icon {
+        transition: transform 200ms ease, background-color 200ms ease;
+    }
+
+    .disclosure-icon.is-open {
+        transform: rotate(45deg);
+        background: var(--color-canvas);
+    }
+
+    /* CSS-only stand-in for the 3D stack: shown while it loads or when WebGL is unavailable. */
+    .stack-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        perspective: 60rem;
+    }
+
+    .stack-fallback span {
+        position: absolute;
+        width: min(15rem, 60%);
+        aspect-ratio: 1;
+        border: 1px solid var(--color-line-strong);
+        border-radius: 0.5rem;
+        background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+        transform: translateY(calc((var(--layer-index) - 1.5) * 3.4rem)) rotateX(62deg) rotateZ(45deg);
+    }
+
+    .stack-fallback span.is-active {
+        border-color: var(--color-accent);
+        background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    }
+
+    .chart-bar {
+        transition: width 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .chart-ring {
+        transition: stroke-dashoffset 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    /* Deferred requests: hatched, so the difference from blocking is not colour alone. */
+    .loading-deferred {
+        background: repeating-linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--color-accent) 75%, transparent) 0 4px,
+            color-mix(in srgb, var(--color-accent) 25%, transparent) 4px 8px
+        );
+    }
+
+    .skill-link {
+        transition: border-color 160ms ease, color 160ms ease;
+    }
+}
+
+@keyframes scroll-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .disclosure-panel,
+    .demo-block,
+    .command-palette[open] {
+        animation: rise-in 200ms ease both;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .scroll-progress {
+            display: block;
+            animation: scroll-progress linear both;
+            animation-timeline: scroll(root block);
+        }
     }
 }

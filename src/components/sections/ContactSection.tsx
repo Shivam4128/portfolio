@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { countryCodes } from "../../content/countryCodes.ts";
 import { profileLinks } from "../../content/portfolio.ts";
-import { fetchCountryCodes, getContactSubmissionSchema, getPhoneMaxLength, submitContactSubmission, type ContactSubmission, type CountryCode } from "../../lib/contact.ts";
+import { getContactSubmissionSchema, getPhoneMaxLength, sendContactEmails, submitContactSubmission, type ContactSubmission } from "../../lib/contact.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
 import { Button } from "../ui/Button.tsx";
+import { CopyEmailButton } from "../ui/CopyEmailButton.tsx";
 
 export function ContactSection(props: {
     variant: "invitation" | "form";
@@ -18,8 +20,8 @@ export function ContactSection(props: {
         >
             <PageContainer>
                 <div className="py-16 sm:py-24">
-                    <p className="text-sm font-semibold text-accent">Contact</p>
-                    <h2 id={headingId} className="mt-2 max-w-2xl font-serif text-3xl text-balance text-ink sm:text-4xl">
+                    <p className="label-mono">Contact</p>
+                    <h2 id={headingId} className="mt-2 max-w-2xl font-display text-3xl text-balance text-ink sm:text-4xl">
                         {isForm === true ? "Send a note" : "Get in touch"}
                     </h2>
                     <p className="mt-3 max-w-xl leading-relaxed text-muted">
@@ -35,6 +37,7 @@ export function ContactSection(props: {
                             <Button href={profileLinks.email} variant="secondary">
                                 Email
                             </Button>
+                            <CopyEmailButton />
                         </div>
                     )}
                 </div>
@@ -43,23 +46,15 @@ export function ContactSection(props: {
     );
 }
 
+const defaultCountryCode = countryCodes.some(function isIndia(country) { return country.code === "+91"; }) === true ? "+91" : countryCodes[0]?.code ?? "";
+
 function ContactForm() {
-    const [countryCodes, setCountryCodes] = useState<Array<CountryCode>>([]);
-    const [form, setForm] = useState<ContactSubmission>({ name: "", email: "", countryCode: "", contactNumber: "", note: "" });
+    const [form, setForm] = useState<ContactSubmission>({ name: "", email: "", countryCode: defaultCountryCode, contactNumber: "", note: "" });
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
     const [statusMessage, setStatusMessage] = useState("");
     const [isCountryMenuOpen, setIsCountryMenuOpen] = useState(false);
     const [countrySearch, setCountrySearch] = useState("");
-
-    useEffect(function loadCountryCodes() {
-        fetchCountryCodes().then(function setCountries(countries) {
-            setCountryCodes(countries);
-            const india = countries.find(function findIndia(country) { return country.code === "+91"; });
-            setForm(function selectDefaultCountry(current) { return { ...current, countryCode: current.countryCode || india?.code || countries[0]?.code || "" }; });
-            if (countries.length === 0) setStatusMessage("Country codes are unavailable. Please try again later.");
-        });
-    }, []);
 
     function updateField(field: keyof ContactSubmission, value: string) {
         setForm(function update(current) { return { ...current, [field]: value }; });
@@ -74,7 +69,7 @@ function ContactForm() {
         return countryCodes.filter(function matchCountry(country) {
             return country.name.toLowerCase().includes(query) || country.code.includes(query);
         });
-    }, [countryCodes, countrySearch]);
+    }, [countrySearch]);
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -86,10 +81,17 @@ function ContactForm() {
             return;
         }
         setStatus("sending");
-        const result = await submitContactSubmission(parsed.data);
-        setStatus(result.success ? "success" : "error");
-        setStatusMessage(result.success ? "Thanks — your note has been sent." : result.message);
-        if (result.success) setForm({ name: "", email: "", countryCode: countryCodes.find((country) => country.code === "+91")?.code ?? countryCodes[0]?.code ?? "", contactNumber: "", note: "" });
+        // Two independent channels: the note is stored, and it is emailed. The enquiry counts
+        // as delivered if either one reached the site owner, so one outage does not lose it.
+        const [saved, emails] = await Promise.all([submitContactSubmission(parsed.data), sendContactEmails(parsed.data)]);
+        if (saved.success === false && emails.ownerNotified === false) {
+            setStatus("error");
+            setStatusMessage(saved.message);
+            return;
+        }
+        setStatus("success");
+        setStatusMessage(emails.visitorConfirmed === true ? `Thanks — your note has been sent. A confirmation is on its way to ${parsed.data.email}.` : "Thanks — your note has been sent.");
+        setForm({ name: "", email: "", countryCode: defaultCountryCode, contactNumber: "", note: "" });
     }
 
     return (

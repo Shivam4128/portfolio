@@ -8,6 +8,10 @@ export type ThemePreference = z.infer<typeof themePreferenceSchema>;
 
 export type ResolvedTheme = "light" | "dark";
 
+// The site is designed dark-first. Visitors can still choose Light or System; the choice is stored.
+// Keep this in step with the inline script in index.html.
+const defaultThemePreference: ThemePreference = "dark";
+
 export const themeOptions: Array<{
     value: ThemePreference;
     label: string;
@@ -39,10 +43,10 @@ export function readThemePreference(): ThemePreference {
             return parsed.data;
         }
     } catch {
-        return "system";
+        return defaultThemePreference;
     }
 
-    return "system";
+    return defaultThemePreference;
 }
 
 export function resolveTheme(preference: ThemePreference): ResolvedTheme {
@@ -64,7 +68,7 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
     root.setAttribute("data-theme-preference", preference);
     root.style.colorScheme = resolvedTheme;
 
-    const themeColor = resolvedTheme === "dark" ? "#141311" : "#f7f6f3";
+    const themeColor = resolvedTheme === "dark" ? "#08090c" : "#f4f5f0";
     let themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
     if (themeColorMeta === null) {
@@ -87,4 +91,33 @@ export function storeThemePreference(preference: ThemePreference): void {
     }
 
     applyTheme(preference);
+}
+
+// Shared preference state, so the header control and the command palette stay in step.
+const preferenceListeners = new Set<() => void>();
+let currentPreference: ThemePreference | null = null;
+
+export function getThemePreference(): ThemePreference {
+    if (currentPreference === null) {
+        currentPreference = readThemePreference();
+    }
+
+    return currentPreference;
+}
+
+export function setThemePreference(preference: ThemePreference): void {
+    currentPreference = preference;
+    storeThemePreference(preference);
+
+    for (const listener of preferenceListeners) {
+        listener();
+    }
+}
+
+export function subscribeToThemePreference(listener: () => void): () => void {
+    preferenceListeners.add(listener);
+
+    return function unsubscribe() {
+        preferenceListeners.delete(listener);
+    };
 }

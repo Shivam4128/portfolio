@@ -8,8 +8,8 @@ export function AboutPage() {
         <>
             <PageContainer>
                 <div className="py-16 sm:py-24">
-                    <p className="text-sm font-semibold text-accent">Profile</p>
-                    <h1 className="mt-3 font-serif text-5xl text-balance text-ink">About</h1>
+                    <p className="label-mono">Profile</p>
+                    <h1 className="mt-3 font-display text-5xl text-balance text-ink">About</h1>
                     <BackgroundSection />
                     <SkillsSection />
                 </div>

@@ -82,16 +82,6 @@ export function getContactSubmissionSchema(countryCodes: Array<CountryCode>) {
     });
 }
 
-export async function fetchCountryCodes(): Promise<Array<CountryCode>> {
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
-    const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
-    if (!supabaseUrl || !key) return [];
-    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/phone_country_codes?select=code,name,placeholder,phone_regex,sort_order&active=eq.true&order=sort_order.asc`, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
-    if (!response.ok) return [];
-    const rows: Array<{ code: string; name: string; placeholder: string; phone_regex: string; sort_order: number }> = await response.json();
-    return rows.map(function mapCountry(row) { return { code: row.code, name: row.name, placeholder: row.placeholder, phoneRegex: row.phone_regex, sortOrder: row.sort_order }; });
-}
-
 type ContactResult = { success: true } | { success: false; message: string };
 
 export async function submitContactSubmission(value: ContactSubmission): Promise<ContactResult> {
@@ -102,4 +92,78 @@ export async function submitContactSubmission(value: ContactSubmission): Promise
         const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/contact_submissions`, { method: "POST", headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ name: value.name, email: value.email, contact_number: value.contactNumber ? `${value.countryCode} ${value.contactNumber}` : null, note: value.note }) });
         return response.ok ? { success: true } : { success: false, message: "Something went wrong while sending your note. Please try again." };
     } catch { return { success: false, message: "We could not reach the contact service. Please try again or email me directly." }; }
+}
+
+/**
+ * Email delivery through EmailJS (https://www.emailjs.com). Two templates:
+ * - notify: sent to the site owner with the visitor's enquiry.
+ * - confirm: sent to the visitor to confirm the note was received.
+ *
+ * Only the EmailJS public key is used here. It is designed to be shipped in client code;
+ * the private key must never be added to this project.
+ */
+const emailJsEndpoint = "https://api.emailjs.com/api/v1.0/email/send";
+
+export type ContactEmailResult = {
+    configured: boolean;
+    ownerNotified: boolean;
+    visitorConfirmed: boolean;
+};
+
+async function sendEmailJsTemplate(input: {
+    serviceId: string;
+    publicKey: string;
+    templateId: string;
+    params: Record<string, string>;
+}): Promise<boolean> {
+    try {
+        const response = await fetch(emailJsEndpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                service_id: input.serviceId,
+                template_id: input.templateId,
+                user_id: input.publicKey,
+                template_params: input.params,
+            }),
+        });
+
+        return response.ok;
+    } catch {
+        return false;
+    }
+}
+
+export async function sendContactEmails(value: ContactSubmission): Promise<ContactEmailResult> {
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+    const notifyTemplateId = import.meta.env.VITE_EMAILJS_NOTIFY_TEMPLATE_ID?.trim();
+    const confirmTemplateId = import.meta.env.VITE_EMAILJS_CONFIRM_TEMPLATE_ID?.trim();
+
+    if (!serviceId || !publicKey || !notifyTemplateId || !confirmTemplateId) {
+        return { configured: false, ownerNotified: false, visitorConfirmed: false };
+    }
+
+    // These names are the {{variables}} available inside both EmailJS templates.
+    const params: Record<string, string> = {
+        name: value.name,
+        email: value.email,
+        contact_number: value.contactNumber ? `${value.countryCode} ${value.contactNumber}` : "Not provided",
+        note: value.note,
+        submitted_at: new Date().toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short",
+            timeZone: "Asia/Kolkata",
+        }),
+        page_url: window.location.href,
+    };
+
+    const [notified, confirmed] = await Promise.all([
+        sendEmailJsTemplate({ serviceId: serviceId, publicKey: publicKey, templateId: notifyTemplateId, params: params }),
+        sendEmailJsTemplate({ serviceId: serviceId, publicKey: publicKey, templateId: confirmTemplateId, params: params }),
+    ]);
+
+    return { configured: true, ownerNotified: notified, visitorConfirmed: confirmed };
 }

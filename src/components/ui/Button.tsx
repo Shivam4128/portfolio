@@ -16,7 +16,7 @@ export function Button(props: {
     onClick?: () => void;
 }) {
     const className = joinClasses([
-        "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors",
+        "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors",
         props.variant === "primary"
             ? "bg-accent text-canvas hover:bg-accent-strong"
             : "border border-line-strong bg-canvas-raised text-ink hover:border-ink",

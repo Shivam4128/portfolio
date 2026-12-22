@@ -9,12 +9,12 @@ export function SectionHeading(props: {
     return (
         <div className="max-w-2xl">
             {props.eyebrow !== undefined ? (
-                <p className="text-sm font-semibold text-accent">{props.eyebrow}</p>
+                <p className="label-mono">{props.eyebrow}</p>
             ) : null}
             <h2
                 id={props.id}
                 className={joinClasses([
-                    "font-serif text-3xl text-balance text-ink sm:text-4xl",
+                    "font-display text-3xl text-balance text-ink sm:text-4xl",
                     props.eyebrow !== undefined ? "mt-2" : false,
                 ])}
             >
