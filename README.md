@@ -19,7 +19,7 @@ The dev server prints a local URL, usually `http://localhost:5173`.
 
 ## Theme
 
-Dark-first, with Light and System available from the header control. The choice is stored in this browser only (`portfolio-theme`) and applied before the page paints. All colours, fonts, and radii are tokens at the top of `src/styles/index.css`; change them there. Fonts: Bricolage Grotesque (display), Geist (text), Geist Mono (labels).
+Light-first "editorial" look: cream paper, near-black ink, a lime accent with green and yellow card colours, 2px ink borders, pill controls, and dashed green rules. Dark and System are available from the header control. The choice is stored in this browser only (`portfolio-theme`) and applied before the page paints. Tokens and shared classes (`.frame`, `.pill`, `.rule-dashed`, `.label-mono`, `.band-inverse`) are at the top of `src/styles/index.css`; each area has its own file (`layout.css`, `home.css`, `projects.css`, `about.css`). Lime is a fill: text on it uses `text-accent-ink`, and accent-coloured text on the canvas uses `text-accent-text`. Fonts: Oswald (display, uppercase) and JetBrains Mono (everything else).
 
 ## Interactive features
 

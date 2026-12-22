@@ -1,81 +1,56 @@
-import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { selectedWorkContent } from "../../content/home.ts";
 import type { Project } from "../../content/projects.ts";
-import { projectDemos } from "../demos/projectDemos.ts";
-import { ProjectMetrics } from "./ProjectDetails.tsx";
-import { TagList } from "./TagList.tsx";
+import { joinClasses } from "../../lib/joinClasses.ts";
 
-function getSummaryItems(project: Project): Array<string> {
-    for (const section of project.sections) {
-        if (section.items !== undefined && section.items.length > 0) {
-            return section.items.slice(0, 3);
-        }
-    }
+export type ProjectCardTone = "lime" | "green" | "yellow" | "paper";
 
-    return [];
+/** Fill and text colour per tone. Text on a coloured fill is always the dark accent ink. */
+const toneClasses: Record<ProjectCardTone, string> = {
+    lime: "bg-card-lime text-accent-ink",
+    green: "bg-card-green text-accent-ink",
+    yellow: "bg-card-yellow text-accent-ink",
+    paper: "bg-canvas-raised text-ink",
+};
+
+function formatNumber(position: number): string {
+    return position < 10 ? `0${position}` : `${position}`;
 }
 
 /** Homepage summary card. The whole card opens the full write-up on /projects. */
 export function ProjectCard(props: {
     project: Project;
-    /** Optional chart or figure. When given, it replaces the plain metric list and sits beside the text. */
-    visual?: ReactNode;
+    /** 1-based position in the row, shown as "Nº01". */
+    position: number;
+    tone: ProjectCardTone;
 }) {
-    const summaryItems = getSummaryItems(props.project);
-    const previewMetrics = props.project.metrics.filter(function keepPreview(metric) {
-        return metric.preview === true;
-    });
-
-    const hasVisual = props.visual !== undefined;
+    const technologies = props.project.technologies.slice(0, selectedWorkContent.technologyLimit);
 
     return (
-        <article
-            className={
-                hasVisual === true
-                    ? "project-card spotlight relative grid gap-8 rounded-panel border border-line bg-canvas-raised p-6 shadow-panel sm:p-8 lg:grid-cols-2 lg:gap-12"
-                    : "project-card spotlight relative flex h-full flex-col rounded-panel border border-line bg-canvas-raised p-6 shadow-panel"
-            }
-        >
-            <div className="flex flex-col">
-                {props.project.kind !== null ? <p className="label-mono">{props.project.kind}</p> : null}
-                <div className="flex items-start justify-between gap-4">
-                    <h3 className={hasVisual === true ? "mt-3 font-display text-4xl text-balance text-ink" : "mt-3 font-display text-2xl text-balance text-ink"}>
-                        <Link
-                            to="/projects"
-                            hash={props.project.id}
-                            className="rounded-sm after:absolute after:inset-0 after:rounded-panel"
-                        >
-                            {props.project.title}
-                        </Link>
-                    </h3>
-                    <span className="project-arrow" aria-hidden="true">
-                        ↗
+        <article className={joinClasses(["work-card frame", toneClasses[props.tone]])}>
+            <p className="label-plain work-card-meta">
+                <span aria-hidden="true">Nº</span>
+                <span className="sr-only">Number </span>
+                {formatNumber(props.position)}
+                {props.project.kind !== null ? <span> — {props.project.kind}</span> : null}
+            </p>
+            <h3 className="work-card-title font-display">
+                <Link to="/projects" hash={props.project.id} className="work-card-link">
+                    {props.project.title}
+                </Link>
+            </h3>
+            <p className="work-card-summary line-clamp-4 text-[0.9375rem] leading-relaxed">{props.project.summary}</p>
+            <div className="work-card-foot">
+                <hr className="work-card-rule" />
+                <div className="flex items-center justify-between gap-4 pt-4">
+                    <p className="label-plain work-card-tech">
+                        {technologies.length > 0 ? technologies.join(" · ") : selectedWorkContent.noTechnologiesLabel}
+                    </p>
+                    <span className="work-card-arrow" aria-hidden="true">
+                        →
                     </span>
                 </div>
-                <p className={hasVisual === true ? "mt-3 leading-relaxed text-muted" : "mt-3 line-clamp-4 leading-relaxed text-muted"}>{props.project.summary}</p>
-                {props.project.contribution !== null ? (
-                    <p className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink">{props.project.contribution}</p>
-                ) : summaryItems.length > 0 ? (
-                    <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-line-strong">
-                        {summaryItems.map(function renderSummaryItem(item, index) {
-                            return <li key={`${props.project.id}-summary-${index}`}>{item}</li>;
-                        })}
-                    </ul>
-                ) : null}
-                {hasVisual === false ? <ProjectMetrics project={props.project} metrics={previewMetrics} columns="two" /> : null}
-                {props.project.technologies.length > 0 ? (
-                    <div className="mt-6">
-                        <div className="mt-3">
-                            <TagList labels={props.project.technologies} />
-                        </div>
-                    </div>
-                ) : null}
-                <p className="mt-auto pt-6 text-sm font-semibold text-accent" aria-hidden="true">
-                    {projectDemos[props.project.id] !== undefined ? "Open the interactive demo →" : "Read the full write-up →"}
-                </p>
             </div>
-            {/* Above the stretched link, so the chart keeps its own hover and focus behaviour. */}
-            {hasVisual === true ? <div className="relative z-10 self-center">{props.visual}</div> : null}
         </article>
     );
 }

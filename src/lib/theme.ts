@@ -8,9 +8,9 @@ export type ThemePreference = z.infer<typeof themePreferenceSchema>;
 
 export type ResolvedTheme = "light" | "dark";
 
-// The site is designed dark-first. Visitors can still choose Light or System; the choice is stored.
+// The site is designed light-first (cream paper). Visitors can still choose Light or System; the choice is stored.
 // Keep this in step with the inline script in index.html.
-const defaultThemePreference: ThemePreference = "dark";
+const defaultThemePreference: ThemePreference = "light";
 
 export const themeOptions: Array<{
     value: ThemePreference;
@@ -68,7 +68,7 @@ export function applyTheme(preference: ThemePreference): ResolvedTheme {
     root.setAttribute("data-theme-preference", preference);
     root.style.colorScheme = resolvedTheme;
 
-    const themeColor = resolvedTheme === "dark" ? "#08090c" : "#f4f5f0";
+    const themeColor = resolvedTheme === "dark" ? "#14160d" : "#fff4ec";
     let themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
     if (themeColorMeta === null) {

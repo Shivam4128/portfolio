@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useElementWidth } from "../../hooks/useElementWidth.ts";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion.ts";
-import { joinClasses } from "../../lib/joinClasses.ts";
 import { DemoFrame } from "./DemoFrame.tsx";
 
 /**
@@ -189,12 +188,7 @@ export default function ObservabilityDemo() {
                                 key={candidate.id}
                                 type="button"
                                 aria-pressed={isActive}
-                                className={joinClasses([
-                                    "min-h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold transition-colors",
-                                    isActive === true
-                                        ? "border-accent bg-accent text-canvas"
-                                        : "border-line text-muted hover:border-line-strong hover:text-ink",
-                                ])}
+                                className="demo-pill"
                                 onClick={function onChoose() {
                                     chooseService(candidate.id);
                                 }}
@@ -204,10 +198,10 @@ export default function ObservabilityDemo() {
                         );
                     })}
                 </div>
-                <div className="ml-auto flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5 sm:ml-auto">
                     <button
                         type="button"
-                        className="min-h-9 cursor-pointer rounded-full border border-line-strong px-3 text-xs font-semibold text-ink"
+                        className="demo-pill"
                         onClick={function toggleRunning() {
                             setIsRunning(isRunning === false);
                         }}
@@ -216,7 +210,7 @@ export default function ObservabilityDemo() {
                     </button>
                     <button
                         type="button"
-                        className="min-h-9 cursor-pointer rounded-full border border-accent px-3 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-canvas"
+                        className="demo-pill demo-pill-primary"
                         onClick={injectIncident}
                     >
                         Simulate a slow dependency
@@ -226,24 +220,24 @@ export default function ObservabilityDemo() {
             <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {series.map(function renderStat(item) {
                     return (
-                        <li key={item.key} className="rounded-xl border border-line bg-canvas-raised p-3">
-                            <p className="flex items-center gap-2 text-xs text-muted">
-                                <span className="h-0.5 w-4 rounded-full" style={{ background: item.color }} aria-hidden="true" />
+                        <li key={item.key} className="demo-tile p-3">
+                            <p className="flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.04em] text-muted uppercase">
+                                <span className="h-1 w-4 shrink-0 rounded-full" style={{ background: item.color }} aria-hidden="true" />
                                 {item.label} latency
                             </p>
-                            <p className="mt-1 font-mono text-xl font-medium text-ink tabular-nums">
+                            <p className="mt-2 font-display text-3xl text-ink tabular-nums">
                                 {latest === undefined ? "–" : latest[item.key]}
-                                <span className="ml-1 text-xs text-muted">ms</span>
+                                <span className="ml-1 font-mono text-xs font-medium tracking-normal text-muted lowercase">ms</span>
                             </p>
                         </li>
                     );
                 })}
-                <li className="rounded-xl border border-line bg-canvas-raised p-3">
-                    <p className="flex items-center gap-2 text-xs text-muted">
-                        <span className="size-2 rounded-xs" style={{ background: "var(--color-viz-error)" }} aria-hidden="true" />
+                <li className="demo-tile p-3">
+                    <p className="flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.04em] text-muted uppercase">
+                        <span className="size-2.5 shrink-0 rounded-xs" style={{ background: "var(--color-viz-error)" }} aria-hidden="true" />
                         5xx this interval
                     </p>
-                    <p className="mt-1 font-mono text-xl font-medium text-ink tabular-nums">
+                    <p className="mt-2 font-display text-3xl text-ink tabular-nums">
                         {latest === undefined ? "–" : latest.serverErrors}
                     </p>
                 </li>
@@ -277,7 +271,7 @@ export default function ObservabilityDemo() {
                             return `${getX(index).toFixed(1)},${getY(sample[item.key]).toFixed(1)}`;
                         }).join(" ");
 
-                        return <polyline key={item.key} points={points} fill="none" stroke={item.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />;
+                        return <polyline key={item.key} points={points} fill="none" stroke={item.color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />;
                     })}
                     {endLabels.map(function renderEndLabel(item) {
                         return (
@@ -289,7 +283,7 @@ export default function ObservabilityDemo() {
                     <text x={plot.left} y={chartHeight + 16} fontSize="9" fill="var(--color-muted)" fontFamily="var(--font-mono)" letterSpacing="1">
                         5XX RESPONSES PER INTERVAL · SIMULATED
                     </text>
-                    <line x1={plot.left} x2={plot.left + plotWidth} y1={chartHeight + 24 + errorChartHeight} y2={chartHeight + 24 + errorChartHeight} stroke="var(--color-line-strong)" strokeWidth="1" />
+                    <line x1={plot.left} x2={plot.left + plotWidth} y1={chartHeight + 24 + errorChartHeight} y2={chartHeight + 24 + errorChartHeight} stroke="var(--color-line-strong)" strokeWidth="2" />
                     {samples.map(function renderErrorBar(sample, index) {
                         if (sample.serverErrors === 0) {
                             return null;
@@ -311,7 +305,7 @@ export default function ObservabilityDemo() {
                     })}
                     {hoverIndex !== null && hovered !== undefined ? (
                         <g>
-                            <line x1={getX(hoverIndex)} x2={getX(hoverIndex)} y1={plot.top} y2={chartHeight + 24 + errorChartHeight} stroke="var(--color-line-strong)" strokeWidth="1" />
+                            <line x1={getX(hoverIndex)} x2={getX(hoverIndex)} y1={plot.top} y2={chartHeight + 24 + errorChartHeight} stroke="var(--color-line-strong)" strokeWidth="1" strokeDasharray="3 3" />
                             {series.map(function renderMarker(item) {
                                 return <circle key={item.key} cx={getX(hoverIndex)} cy={getY(hovered[item.key])} r="4" fill={item.color} stroke="var(--color-canvas)" strokeWidth="2" />;
                             })}
@@ -320,7 +314,7 @@ export default function ObservabilityDemo() {
                 </svg>
                 {hoverIndex !== null && hovered !== undefined ? (
                     <div
-                        className="pointer-events-none absolute top-2 z-10 w-40 rounded-lg border border-line-strong bg-canvas-raised p-2.5 shadow-lg"
+                        className="pointer-events-none absolute top-2 z-10 w-40 rounded-xl border-2 border-line-strong bg-canvas-raised p-2.5"
                         style={hoverIndex > historyLength / 2 ? { left: `calc(${(getX(hoverIndex) / chartWidth) * 100}% - 10.75rem)` } : { left: `calc(${(getX(hoverIndex) / chartWidth) * 100}% + 0.75rem)` }}
                     >
                         <p className="font-mono text-[0.625rem] tracking-[0.06em] text-muted uppercase">
@@ -330,7 +324,7 @@ export default function ObservabilityDemo() {
                             return (
                                 <p key={item.key} className="mt-1 flex items-center justify-between gap-3 text-xs">
                                     <span className="flex items-center gap-2 text-muted">
-                                        <span className="h-0.5 w-3 rounded-full" style={{ background: item.color }} aria-hidden="true" />
+                                        <span className="h-1 w-3 rounded-full" style={{ background: item.color }} aria-hidden="true" />
                                         {item.label}
                                     </span>
                                     <span className="font-mono font-medium text-ink tabular-nums">{hovered[item.key]} ms</span>

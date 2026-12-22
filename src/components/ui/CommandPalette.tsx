@@ -306,11 +306,11 @@ export function CommandPalette() {
         <dialog
             ref={dialogRef}
             aria-label="Quick navigation"
-            className="command-palette m-0 mx-auto mt-[12vh] w-[calc(100vw-2rem)] max-w-xl overflow-hidden rounded-panel border border-line-strong bg-canvas-raised p-0 text-ink shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+            className="command-palette frame m-0 mx-auto mt-[12vh] w-[calc(100vw-2rem)] max-w-xl overflow-hidden bg-canvas p-0 text-ink"
             onClose={closeCommandPalette}
             onClick={onDialogClick}
         >
-            <div className="flex items-center gap-3 border-b border-line px-4">
+            <div className="flex items-center gap-3 border-b-2 border-line-strong px-5">
                 <SearchIcon />
                 <input
                     ref={inputRef}
@@ -321,7 +321,7 @@ export function CommandPalette() {
                     aria-autocomplete="list"
                     aria-activedescendant={activeCommand === undefined ? undefined : getOptionId(activeCommand)}
                     aria-label="Search pages, projects, and actions"
-                    className="h-14 w-full bg-transparent text-base text-ink placeholder:text-muted/80 focus:outline-none"
+                    className="h-16 w-full min-w-0 bg-transparent text-base text-ink placeholder:text-muted focus:outline-none"
                     placeholder="Search pages, projects, and actions…"
                     autoComplete="off"
                     spellCheck={false}
@@ -334,7 +334,7 @@ export function CommandPalette() {
                 />
                 <kbd className="kbd">Esc</kbd>
             </div>
-            <ul id={listId} role="listbox" aria-label="Results" className="max-h-[50vh] overflow-y-auto p-2">
+            <ul id={listId} role="listbox" aria-label="Results" className="max-h-[50vh] overflow-y-auto px-3 pb-3">
                 {results.map(function renderCommand(command, index) {
                     const showGroup = command.group !== previousGroup;
                     previousGroup = command.group;
@@ -343,7 +343,7 @@ export function CommandPalette() {
                     return (
                         <li key={command.id} role="presentation">
                             {showGroup === true ? (
-                                <p className="px-3 pt-3 pb-1 text-xs font-semibold tracking-[0.12em] text-muted uppercase">
+                                <p className="label-mono px-3 pt-5 pb-2">
                                     {command.group}
                                 </p>
                             ) : null}
@@ -352,8 +352,10 @@ export function CommandPalette() {
                                 role="option"
                                 aria-selected={isActive}
                                 className={joinClasses([
-                                    "flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2 text-sm",
-                                    isActive === true ? "bg-accent text-canvas" : "text-ink",
+                                    "palette-option flex min-h-11 cursor-pointer items-center justify-between gap-4 rounded-full border-2 px-4 py-2 text-sm",
+                                    isActive === true
+                                        ? "border-line-strong bg-accent text-accent-ink"
+                                        : "border-transparent text-ink",
                                 ])}
                                 onPointerMove={function onPointerMove() {
                                     if (isActive === false) {
@@ -364,9 +366,12 @@ export function CommandPalette() {
                                     runCommand(command);
                                 }}
                             >
-                                <span className="font-semibold">{command.label}</span>
+                                <span className="min-w-0 truncate font-semibold">{command.label}</span>
                                 {command.detail !== null ? (
-                                    <span className={joinClasses(["truncate text-xs", isActive === true ? "opacity-80" : "text-muted"])}>
+                                    <span className={joinClasses([
+                                            "max-w-[45%] flex-none truncate text-[0.6875rem] font-medium tracking-[0.1em] uppercase",
+                                            isActive === true ? "text-accent-ink" : "text-muted",
+                                        ])}>
                                         {command.detail}
                                     </span>
                                 ) : null}
@@ -375,12 +380,12 @@ export function CommandPalette() {
                     );
                 })}
                 {results.length === 0 ? (
-                    <li role="presentation" className="px-3 py-6 text-center text-sm text-muted">
+                    <li role="presentation" className="px-3 py-8 text-center text-sm text-muted">
                         Nothing matches “{query}”.
                     </li>
                 ) : null}
             </ul>
-            <div className="flex min-h-11 items-center justify-between gap-4 border-t border-line px-4 py-2 text-xs text-muted">
+            <div className="flex min-h-12 items-center justify-between gap-4 border-t-2 border-line-strong px-5 py-2 text-[0.6875rem] font-medium tracking-[0.1em] text-muted uppercase">
                 <p role="status">{notice}</p>
                 <p className="hidden shrink-0 items-center gap-2 sm:flex" aria-hidden="true">
                     <kbd className="kbd">↑</kbd>
@@ -396,9 +401,9 @@ export function CommandPalette() {
 
 export function SearchIcon() {
     return (
-        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0 text-muted">
-            <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            <path d="m10.5 10.5 3 3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 shrink-0">
+            <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="m10.5 10.5 3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
     );
 }

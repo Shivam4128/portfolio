@@ -106,7 +106,7 @@ export default function PipelineConsoleDemo() {
             <div className="flex flex-wrap items-center gap-2">
                 <button
                     type="button"
-                    className="min-h-9 cursor-pointer rounded-full bg-accent px-4 text-xs font-semibold text-canvas disabled:cursor-not-allowed disabled:opacity-40"
+                    className="demo-pill demo-pill-primary"
                     disabled={resumable.length === 0}
                     onClick={function resumeSelected() {
                         applyStatus(resumable, "resuming", "Resuming");
@@ -116,7 +116,7 @@ export default function PipelineConsoleDemo() {
                 </button>
                 <button
                     type="button"
-                    className="min-h-9 cursor-pointer rounded-full border border-line-strong px-4 text-xs font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-40"
+                    className="demo-pill"
                     disabled={pausable.length === 0}
                     onClick={function pauseSelected() {
                         applyStatus(pausable, "paused", "Paused");
@@ -126,7 +126,7 @@ export default function PipelineConsoleDemo() {
                 </button>
                 <button
                     type="button"
-                    className="min-h-9 cursor-pointer text-xs font-semibold text-accent underline underline-offset-4"
+                    className="text-action ml-1"
                     onClick={function reset() {
                         setClusters(initialClusters);
                         setSelectedIds([]);
@@ -135,18 +135,18 @@ export default function PipelineConsoleDemo() {
                 >
                     Reset
                 </button>
-                <p className="ml-auto text-xs text-muted" role="status">
+                <p className="text-xs text-muted sm:ml-auto" role="status">
                     {log}
                 </p>
             </div>
-            <div className="mt-4 overflow-x-auto rounded-xl border border-line">
-                <table className="w-full min-w-[28rem] text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-[0.875rem] border-2 border-line-strong">
+                <table className="w-full min-w-[30rem] text-left text-xs">
                     <thead>
-                        <tr className="border-b border-line bg-canvas-raised font-mono text-[0.6875rem] tracking-[0.06em] text-muted uppercase">
-                            <th className="w-10 px-3 py-2.5">
+                        <tr className="border-b-2 border-line-strong bg-canvas-alt font-mono text-[0.6875rem] tracking-[0.08em] text-ink uppercase">
+                            <th className="w-10 px-3 py-3">
                                 <input
                                     type="checkbox"
-                                    className="size-4 cursor-pointer accent-(--color-accent)"
+                                    className="demo-check block cursor-pointer"
                                     aria-label="Select all clusters"
                                     checked={allSelected}
                                     onChange={function toggleAll() {
@@ -156,9 +156,9 @@ export default function PipelineConsoleDemo() {
                                     }}
                                 />
                             </th>
-                            <th className="px-3 py-2.5 font-medium">Data cluster</th>
-                            <th className="px-3 py-2.5 font-medium">Source</th>
-                            <th className="px-3 py-2.5 font-medium">Status</th>
+                            <th className="px-3 py-3 font-bold">Data cluster</th>
+                            <th className="px-3 py-3 font-bold">Source</th>
+                            <th className="px-3 py-3 font-bold">Status</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -168,12 +168,12 @@ export default function PipelineConsoleDemo() {
                             return (
                                 <tr
                                     key={cluster.id}
-                                    className={joinClasses(["border-b border-line last:border-b-0", isSelected === true ? "bg-accent/8" : false])}
+                                    className={joinClasses(["border-b-2 border-dashed border-rule last:border-b-0", isSelected === true ? "bg-accent/25" : "bg-canvas-raised"])}
                                 >
-                                    <td className="px-3 py-2.5">
+                                    <td className="px-3 py-3">
                                         <input
                                             type="checkbox"
-                                            className="size-4 cursor-pointer accent-(--color-accent)"
+                                            className="demo-check block cursor-pointer"
                                             aria-label={`Select ${cluster.name}`}
                                             checked={isSelected}
                                             onChange={function onToggle() {
@@ -181,16 +181,16 @@ export default function PipelineConsoleDemo() {
                                             }}
                                         />
                                     </td>
-                                    <td className="px-3 py-2.5 font-semibold text-ink">{cluster.name}</td>
-                                    <td className="px-3 py-2.5 text-muted">{cluster.source}</td>
-                                    <td className="px-3 py-2.5">
+                                    <td className="px-3 py-3 font-bold text-ink">{cluster.name}</td>
+                                    <td className="px-3 py-3 text-muted">{cluster.source}</td>
+                                    <td className="px-3 py-3">
                                         <span
                                             className={joinClasses([
-                                                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[0.6875rem]",
-                                                cluster.status === "running" ? "border-accent text-accent" : false,
-                                                cluster.status === "resuming" ? "border-accent bg-accent text-canvas" : false,
-                                                cluster.status === "paused" ? "border-line-strong text-muted" : false,
-                                                cluster.status === "failed" ? "border-(--color-viz-error) text-ink" : false,
+                                                "demo-tag",
+                                                cluster.status === "running" ? "bg-canvas" : false,
+                                                cluster.status === "resuming" ? "demo-tag-on" : false,
+                                                cluster.status === "paused" ? "demo-tag-quiet" : false,
+                                                cluster.status === "failed" ? "border-(--color-viz-error) bg-canvas" : false,
                                             ])}
                                         >
                                             <span aria-hidden="true" className={cluster.status === "failed" ? "font-bold text-(--color-viz-error)" : undefined}>

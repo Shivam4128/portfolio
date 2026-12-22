@@ -33,21 +33,22 @@ export function SkillsSection() {
         });
 
     return (
-        <section className="mt-20" aria-labelledby="skills-heading">
+        <section className="mt-24 sm:mt-32" aria-labelledby="skills-heading">
             <SectionHeading
                 id="skills-heading"
+                index="03"
                 eyebrow="Skills"
                 title="Tools and foundations"
                 description="A working list, not a claim of equal depth in every technology. Skills marked with a count link to the projects that used them."
             />
-            <div className="mt-8 max-w-3xl">
+            <div className="mt-8">
                 <label className="sr-only" htmlFor="skill-search">
                     Filter skills
                 </label>
                 <input
                     id="skill-search"
                     type="search"
-                    className="h-12 w-full rounded-xl border border-line-strong bg-canvas-raised px-4 text-ink placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/10 focus:outline-none"
+                    className="field h-12 w-full max-w-xl px-4"
                     placeholder="Filter skills, e.g. “React” or “SQL”"
                     value={query}
                     onChange={function onChange(event) {
@@ -78,26 +79,38 @@ export function SkillsSection() {
                     })}
                 </div>
             </div>
+            <hr className="rule-dashed mt-10" />
             {visibleGroups.length === 0 ? (
-                <p className="mt-8 text-muted" role="status">
+                <p className="py-10 text-[0.9375rem] text-muted" role="status">
                     No listed skill matches “{query}”.
                 </p>
             ) : null}
-            <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <div>
                 {visibleGroups.map(function renderGroup(entry) {
                     return (
-                        <section key={entry.group.id} aria-labelledby={`${entry.group.id}-heading`}>
-                            <h3 id={`${entry.group.id}-heading`} className="text-base font-semibold text-ink">
-                                {entry.group.title}
-                            </h3>
-                            {entry.group.note !== null ? <p className="mt-1 text-sm text-muted">{entry.group.note}</p> : null}
-                            <ul className="mt-3 flex flex-wrap gap-2">
+                        <section
+                            key={entry.group.id}
+                            className="grid gap-x-10 gap-y-6 border-b-2 border-dashed border-rule py-10 sm:grid-cols-[4rem_minmax(0,1fr)] lg:grid-cols-[4rem_minmax(0,20rem)_minmax(0,1fr)] lg:items-center lg:py-12"
+                            aria-labelledby={`${entry.group.id}-heading`}
+                        >
+                            <span className="row-numeral hidden font-display text-5xl sm:block" aria-hidden="true">
+                                {String(skillGroups.indexOf(entry.group) + 1).padStart(2, "0")}
+                            </span>
+                            <div className="min-w-0">
+                                <h3 id={`${entry.group.id}-heading`} className="font-display text-3xl text-balance text-ink sm:text-4xl">
+                                    {entry.group.title}
+                                </h3>
+                                {entry.group.note !== null ? (
+                                    <p className="mt-3 text-sm leading-relaxed text-muted">{entry.group.note}</p>
+                                ) : null}
+                            </div>
+                            <ul className="flex min-w-0 flex-wrap gap-2 sm:col-start-2 lg:col-start-3 lg:justify-end">
                                 {entry.skills.map(function renderSkill(skill) {
                                     const projectCount = countProjectsUsing(skill);
 
                                     if (projectCount === 0) {
                                         return (
-                                            <li key={skill} className="rounded-full border border-line bg-canvas px-3 py-1 text-sm text-ink">
+                                            <li key={skill} className="pill bg-canvas text-ink">
                                                 {skill}
                                             </li>
                                         );
@@ -110,11 +123,11 @@ export function SkillsSection() {
                                                 search={{
                                                     tech: skill,
                                                 }}
-                                                className="skill-link inline-flex items-center gap-2 rounded-full border border-line-strong bg-canvas-raised px-3 py-1 text-sm font-semibold text-ink hover:border-accent hover:text-accent"
+                                                className="skill-link pill gap-2"
                                             >
                                                 {skill}
-                                                <span className="text-xs text-muted tabular-nums" aria-hidden="true">
-                                                    {projectCount}
+                                                <span className="tabular-nums opacity-70" aria-hidden="true">
+                                                    {projectCount} →
                                                 </span>
                                                 <span className="sr-only">
                                                     , used in {projectCount} {projectCount === 1 ? "project" : "projects"}

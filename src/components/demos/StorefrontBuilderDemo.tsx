@@ -56,28 +56,28 @@ export default function StorefrontBuilderDemo() {
         >
             <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
                 <div>
-                    <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">1 · Capabilities</p>
-                    <ul className="mt-2 space-y-1.5">
-                        <li className="flex min-h-11 items-center gap-2.5 rounded-lg border border-line bg-canvas-raised px-3 text-sm text-muted">
-                            <input type="checkbox" className="size-4 accent-(--color-accent)" checked disabled aria-label="Product catalogue, always on" />
+                    <p className="demo-step">1 · Capabilities</p>
+                    <ul className="mt-3 space-y-2">
+                        <li className="flex min-h-11 items-center gap-2.5 rounded-[0.875rem] border-2 border-dashed border-line-strong px-3 text-xs font-semibold text-muted">
+                            <input type="checkbox" className="demo-check" checked disabled aria-label="Product catalogue, always on" />
                             Product catalogue
-                            <span className="ml-auto font-mono text-[0.625rem] uppercase">Core</span>
+                            <span className="ml-auto font-mono text-[0.625rem] font-bold tracking-[0.08em] uppercase">Core</span>
                         </li>
                         {capabilities.map(function renderCapability(capability) {
                             return (
                                 <li key={capability.id}>
-                                    <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-canvas-raised px-3 py-1.5 transition-colors hover:border-line-strong">
+                                    <label className="demo-tile flex min-h-11 cursor-pointer items-center gap-2.5 px-3 py-2 transition-colors hover:bg-canvas-alt">
                                         <input
                                             type="checkbox"
-                                            className="size-4 shrink-0 accent-(--color-accent)"
+                                            className="demo-check"
                                             checked={has(capability.id)}
                                             onChange={function onToggle() {
                                                 toggle(capability.id);
                                             }}
                                         />
                                         <span>
-                                            <span className="block text-sm text-ink">{capability.label}</span>
-                                            <span className="block text-xs text-muted">{capability.hint}</span>
+                                            <span className="block text-xs font-bold text-ink">{capability.label}</span>
+                                            <span className="mt-0.5 block text-[0.6875rem] leading-snug text-muted">{capability.hint}</span>
                                         </span>
                                     </label>
                                 </li>
@@ -85,7 +85,7 @@ export default function StorefrontBuilderDemo() {
                         })}
                     </ul>
                     <p className="mt-5 font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">2 · Brand colour</p>
-                    <div className="mt-2 flex gap-2" role="group" aria-label="Brand colour">
+                    <div className="mt-3 flex gap-2.5" role="group" aria-label="Brand colour">
                         {accents.map(function renderAccent(candidate) {
                             return (
                                 <button
@@ -94,8 +94,8 @@ export default function StorefrontBuilderDemo() {
                                     aria-pressed={accent === candidate.value}
                                     aria-label={candidate.label}
                                     className={joinClasses([
-                                        "size-9 cursor-pointer rounded-full border-2",
-                                        accent === candidate.value ? "border-ink" : "border-transparent",
+                                        "size-10 cursor-pointer rounded-full border-2 border-line-strong outline-offset-2",
+                                        accent === candidate.value ? "outline-2 outline-line-strong" : false,
                                     ])}
                                     style={{
                                         background: candidate.value,
@@ -109,19 +109,16 @@ export default function StorefrontBuilderDemo() {
                     </div>
                 </div>
                 <div className="min-w-0">
-                    <div className="flex items-center justify-between gap-3">
-                        <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">3 · The storefront it composes</p>
-                        <div className="flex rounded-full border border-line p-0.5" role="group" aria-label="Preview size">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="demo-step">3 · The storefront it composes</p>
+                        <div className="flex gap-1.5" role="group" aria-label="Preview size">
                             {(["desktop", "mobile"] as const).map(function renderDevice(candidate) {
                                 return (
                                     <button
                                         key={candidate}
                                         type="button"
                                         aria-pressed={device === candidate}
-                                        className={joinClasses([
-                                            "min-h-8 cursor-pointer rounded-full px-3 text-xs font-semibold capitalize transition-colors",
-                                            device === candidate ? "bg-accent text-canvas" : "text-muted hover:text-ink",
-                                        ])}
+                                        className="demo-pill"
                                         onClick={function chooseDevice() {
                                             setDevice(candidate);
                                         }}
@@ -135,7 +132,7 @@ export default function StorefrontBuilderDemo() {
                     {/* The preview is a light-themed store on purpose: it is the customer's site, not this one. */}
                     <div
                         className={joinClasses([
-                            "storefront-preview mx-auto mt-2 overflow-hidden rounded-xl border border-line-strong bg-white text-[#14171c] transition-[max-width] duration-300",
+                            "storefront-preview mx-auto mt-3 overflow-hidden rounded-[0.875rem] border-2 border-line-strong bg-white font-[system-ui,sans-serif] text-[#14171c] transition-[max-width] duration-300",
                             isMobile === true ? "max-w-[19rem]" : "max-w-full",
                         ])}
                     >
@@ -145,11 +142,11 @@ export default function StorefrontBuilderDemo() {
                             </p>
                         ) : null}
                         <div className="flex items-center justify-between gap-3 border-b border-[#e6e8ec] px-4 py-3">
-                            <p className="text-sm font-bold">Sample Store</p>
-                            <div className="flex items-center gap-3 text-[0.6875rem] font-medium text-[#5a6270]">
-                                {has("collections") === true && isMobile === false ? <span className="demo-block">Collections</span> : null}
-                                {has("storeLocator") === true && isMobile === false ? <span className="demo-block">Find a store</span> : null}
-                                {has("blog") === true && isMobile === false ? <span className="demo-block">Guides</span> : null}
+                            <p className="text-sm font-bold whitespace-nowrap">Sample Store</p>
+                            <div className="flex items-center gap-3 text-[0.6875rem] font-medium whitespace-nowrap text-[#5a6270]">
+                                {has("collections") === true && isMobile === false ? <span className="demo-block hidden sm:inline">Collections</span> : null}
+                                {has("storeLocator") === true && isMobile === false ? <span className="demo-block hidden sm:inline">Find a store</span> : null}
+                                {has("blog") === true && isMobile === false ? <span className="demo-block hidden sm:inline">Guides</span> : null}
                                 {has("wishlist") === true ? <span className="demo-block">♡ 2</span> : null}
                                 {has("signIn") === true ? (
                                     <span className="demo-block rounded-full px-2.5 py-1 text-white" style={{ background: accent }}>

@@ -7,7 +7,7 @@
         <script>
             (function () {
                 var storageKey = "portfolio-theme";
-                var preference = "dark";
+                var preference = "light";
 
                 try {
                     var stored = window.localStorage.getItem(storageKey);
@@ -15,7 +15,7 @@
                         preference = stored;
                     }
                 } catch (error) {
-                    preference = "dark";
+                    preference = "light";
                 }
 
                 var resolved = preference;

@@ -1,52 +1,147 @@
+import { useRef, useState } from "react";
+import { selectedWorkContent } from "../../content/home.ts";
 import { getFeaturedProjects } from "../../content/projects.ts";
-import { ampereFiguresCaption } from "../../content/ampere.ts";
-import { AmpereVolumeChart } from "../demos/AmpereFigures.tsx";
+import { joinClasses } from "../../lib/joinClasses.ts";
 import { PageContainer } from "../layout/PageContainer.tsx";
 import { Button } from "../ui/Button.tsx";
 import { ProjectCard } from "../ui/ProjectCard.tsx";
+import type { ProjectCardTone } from "../ui/ProjectCard.tsx";
 import { Reveal } from "../ui/Reveal.tsx";
 import { SectionHeading } from "../ui/SectionHeading.tsx";
 
+const tones: Array<ProjectCardTone> = ["lime", "green", "yellow", "paper"];
+
+function getTone(index: number): ProjectCardTone {
+    return tones[index % tones.length] ?? "lime";
+}
+
+/** Distance between the left edges of two neighbouring cards, or 0 when it cannot be measured. */
+function getCardStep(scroller: HTMLElement): number {
+    const first = scroller.children[0];
+    const second = scroller.children[1];
+
+    if (first === undefined || second === undefined) {
+        return 0;
+    }
+
+    return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+}
+
+/** (02) Selected work: a horizontally scrolling row of coloured cards with prev/next controls. */
 export function FeaturedProjectsSection() {
     const featuredProjects = getFeaturedProjects();
+    const scrollerRef = useRef<HTMLUListElement | null>(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const lastIndex = featuredProjects.length - 1;
+
+    function onScroll() {
+        const scroller = scrollerRef.current;
+
+        if (scroller === null) {
+            return;
+        }
+
+        const step = getCardStep(scroller);
+
+        if (step <= 0) {
+            return;
+        }
+
+        const isAtEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+        const nextIndex = isAtEnd === true ? lastIndex : Math.round(scroller.scrollLeft / step);
+
+        setActiveIndex(Math.max(0, Math.min(lastIndex, nextIndex)));
+    }
+
+    function scrollByCards(direction: number) {
+        const scroller = scrollerRef.current;
+
+        if (scroller === null) {
+            return;
+        }
+
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches === true;
+
+        scroller.scrollBy({
+            left: getCardStep(scroller) * direction,
+            behavior: prefersReducedMotion === true ? "auto" : "smooth",
+        });
+    }
+
+    function scrollToPrevious() {
+        scrollByCards(-1);
+    }
+
+    function scrollToNext() {
+        scrollByCards(1);
+    }
 
     return (
-        <section className="border-t border-line" aria-labelledby="selected-work-heading">
-            <PageContainer>
-                <Reveal className="py-16 sm:py-24">
+        <section id="work" aria-labelledby="selected-work-heading">
+            <Reveal className="py-20 sm:py-24 lg:py-28">
+                <PageContainer>
                     <SectionHeading
                         id="selected-work-heading"
-                        eyebrow="Selected work"
-                        title="Product systems and frontend architecture"
-                        description="Ampere first, then the platform work behind Intellsys. Figures are as stated on my resume."
+                        index={selectedWorkContent.index}
+                        title={selectedWorkContent.title}
+                        eyebrow={selectedWorkContent.note}
                     />
-                    {featuredProjects[0] !== undefined ? (
-                        <div className="mt-10">
-                            <ProjectCard
-                                project={featuredProjects[0]}
-                                visual={
-                                    <div>
-                                        <p className="mb-3 px-2 font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">
-                                            {ampereFiguresCaption}
-                                        </p>
-                                        <AmpereVolumeChart />
-                                    </div>
-                                }
-                            />
+                </PageContainer>
+                <ul
+                    ref={scrollerRef}
+                    className="work-scroller"
+                    tabIndex={0}
+                    aria-label={selectedWorkContent.scrollerLabel}
+                    onScroll={onScroll}
+                >
+                    {featuredProjects.map(function renderProject(project, index) {
+                        return (
+                            <li key={project.id} className="work-slide">
+                                <ProjectCard project={project} position={index + 1} tone={getTone(index)} />
+                            </li>
+                        );
+                    })}
+                </ul>
+                <PageContainer>
+                    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
+                        <div className="flex items-center gap-5">
+                            <div className="flex gap-2">
+                                <button
+                                    type="button"
+                                    className="work-nav"
+                                    aria-label={selectedWorkContent.previousLabel}
+                                    disabled={activeIndex === 0}
+                                    onClick={scrollToPrevious}
+                                >
+                                    <span aria-hidden="true">←</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    className="work-nav"
+                                    aria-label={selectedWorkContent.nextLabel}
+                                    disabled={activeIndex === lastIndex}
+                                    onClick={scrollToNext}
+                                >
+                                    <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                            <div className="flex items-center gap-2" aria-hidden="true">
+                                {featuredProjects.map(function renderDot(project, index) {
+                                    return (
+                                        <span
+                                            key={project.id}
+                                            className={joinClasses(["work-dot", index === activeIndex ? "is-active" : false])}
+                                        />
+                                    );
+                                })}
+                            </div>
                         </div>
-                    ) : null}
-                    <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                        {featuredProjects.slice(1).map(function renderProject(project) {
-                            return <ProjectCard key={project.id} project={project} />;
-                        })}
-                    </div>
-                    <div className="mt-10">
-                        <Button to="/projects" variant="secondary">
-                            Browse and filter all projects
+                        <Button to="/projects" variant="primary">
+                            {selectedWorkContent.allProjectsAction} <span aria-hidden="true">→</span>
                         </Button>
                     </div>
-                </Reveal>
-            </PageContainer>
+                </PageContainer>
+            </Reveal>
         </section>
     );
 }

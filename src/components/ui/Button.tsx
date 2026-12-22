@@ -16,10 +16,10 @@ export function Button(props: {
     onClick?: () => void;
 }) {
     const className = joinClasses([
-        "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors",
+        "inline-flex min-h-12 shrink-0 cursor-pointer whitespace-nowrap items-center justify-center gap-3 rounded-full border-2 border-line-strong px-7 font-mono text-[0.8125rem] font-bold tracking-[0.1em] uppercase transition-colors",
         props.variant === "primary"
-            ? "bg-accent text-canvas hover:bg-accent-strong"
-            : "border border-line-strong bg-canvas-raised text-ink hover:border-ink",
+            ? "bg-accent text-accent-ink hover:bg-accent-strong"
+            : "bg-canvas text-ink hover:bg-canvas-alt",
         props.disabled === true ? "cursor-not-allowed opacity-60" : false,
     ]);
 

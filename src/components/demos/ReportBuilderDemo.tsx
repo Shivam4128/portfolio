@@ -67,20 +67,20 @@ function WidgetBody(props: {
     if (props.widget.type === "number") {
         return (
             <div className="flex h-full flex-col justify-center">
-                <p className="font-display text-4xl text-ink tabular-nums">{total.toLocaleString("en-US")}</p>
-                <p className="mt-1 text-xs text-muted">Sample total for the selected range</p>
+                <p className="font-display text-5xl text-ink tabular-nums">{total.toLocaleString("en-US")}</p>
+                <p className="mt-2 text-xs leading-relaxed text-muted">Sample total for the selected range</p>
             </div>
         );
     }
 
     if (props.widget.type === "bar") {
         return (
-            <div className="flex h-full items-end gap-1.5" aria-hidden="true">
+            <div className="flex h-full items-end gap-1 border-b-2 border-line-strong" aria-hidden="true">
                 {series.map(function renderBar(value, index) {
                     return (
                         <span
                             key={index}
-                            className="chart-column flex-1 rounded-t-sm bg-accent"
+                            className="chart-column flex-1 rounded-t-sm border-2 border-b-0 border-line-strong bg-accent"
                             style={{
                                 height: `${(value / highest) * 100}%`,
                             }}
@@ -98,7 +98,7 @@ function WidgetBody(props: {
 
         return (
             <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="h-full w-full" aria-hidden="true">
-                <polyline points={points} fill="none" stroke="var(--color-accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+                <polyline points={points} fill="none" stroke="var(--color-ink)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
             </svg>
         );
     }
@@ -110,26 +110,26 @@ function WidgetBody(props: {
         return (
             <div className="flex h-full items-center gap-4">
                 <svg viewBox="0 0 40 40" className="h-full max-h-24 -rotate-90" aria-hidden="true">
-                    <circle cx="20" cy="20" r="15" fill="none" stroke="var(--color-line-strong)" strokeWidth="6" />
+                    <circle cx="20" cy="20" r="15" fill="none" stroke="var(--color-viz-2)" strokeWidth="6" />
                     <circle
                         className="chart-ring"
                         cx="20"
                         cy="20"
                         r="15"
                         fill="none"
-                        stroke="var(--color-accent)"
+                        stroke="var(--color-viz-1)"
                         strokeWidth="6"
                         strokeDasharray={circumference}
                         strokeDashoffset={circumference * (1 - share)}
                     />
                 </svg>
-                <ul className="space-y-1 text-xs text-muted">
+                <ul className="space-y-1.5 text-xs font-semibold text-ink">
                     <li className="flex items-center gap-2">
-                        <span className="size-2 rounded-xs bg-accent" aria-hidden="true" />
+                        <span className="size-2.5 rounded-xs bg-(--color-viz-1)" aria-hidden="true" />
                         Segment A
                     </li>
                     <li className="flex items-center gap-2">
-                        <span className="size-2 rounded-xs bg-line-strong" aria-hidden="true" />
+                        <span className="size-2.5 rounded-xs bg-(--color-viz-2)" aria-hidden="true" />
                         Segment B
                     </li>
                 </ul>
@@ -140,17 +140,17 @@ function WidgetBody(props: {
     return (
         <table className="w-full text-left text-xs">
             <thead>
-                <tr className="font-mono text-[0.625rem] tracking-[0.06em] text-muted uppercase">
-                    <th className="pb-1.5 font-medium">Row</th>
-                    <th className="pb-1.5 text-right font-medium">Value</th>
+                <tr className="font-mono text-[0.625rem] tracking-[0.08em] text-ink uppercase">
+                    <th className="pb-1.5 font-bold">Row</th>
+                    <th className="pb-1.5 text-right font-bold">Value</th>
                 </tr>
             </thead>
             <tbody>
                 {series.slice(0, 4).map(function renderRow(value, index) {
                     return (
-                        <tr key={index} className="border-t border-line">
+                        <tr key={index} className="border-t border-dashed border-rule">
                             <td className="py-1.5 text-muted">Sample row {index + 1}</td>
-                            <td className="py-1.5 text-right font-mono text-ink tabular-nums">{value}</td>
+                            <td className="py-1.5 text-right font-mono font-bold text-ink tabular-nums">{value}</td>
                         </tr>
                     );
                 })}
@@ -206,17 +206,14 @@ export default function ReportBuilderDemo() {
             note="A miniature written for this site. Numbers are generated sample values, not a real report."
         >
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <div className="flex rounded-full border border-line p-0.5" role="group" aria-label="Mode">
+                <div className="flex gap-1.5" role="group" aria-label="Mode">
                     {[true, false].map(function renderMode(editing) {
                         return (
                             <button
                                 key={String(editing)}
                                 type="button"
                                 aria-pressed={isEditing === editing}
-                                className={joinClasses([
-                                    "min-h-8 cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-colors",
-                                    isEditing === editing ? "bg-accent text-canvas" : "text-muted hover:text-ink",
-                                ])}
+                                className="demo-pill"
                                 onClick={function chooseMode() {
                                     setIsEditing(editing);
                                 }}
@@ -226,10 +223,10 @@ export default function ReportBuilderDemo() {
                         );
                     })}
                 </div>
-                <label className="flex items-center gap-2 text-xs text-muted">
+                <label className="demo-step flex items-center gap-2">
                     Date range
                     <select
-                        className="h-8 cursor-pointer rounded-md border border-line-strong bg-canvas-raised px-2 text-xs text-ink"
+                        className="demo-select"
                         value={range}
                         onChange={function onRangeChange(event) {
                             setRange(Number(event.target.value));
@@ -244,10 +241,10 @@ export default function ReportBuilderDemo() {
                         })}
                     </select>
                 </label>
-                <label className="flex items-center gap-2 text-xs text-muted">
+                <label className="demo-step flex items-center gap-2">
                     Granularity
                     <select
-                        className="h-8 cursor-pointer rounded-md border border-line-strong bg-canvas-raised px-2 text-xs text-ink"
+                        className="demo-select"
                         value={granularityId}
                         onChange={function onGranularityChange(event) {
                             setGranularityId(event.target.value);
@@ -264,24 +261,24 @@ export default function ReportBuilderDemo() {
                 </label>
                 <p className="text-xs text-muted">Canvas controls apply to every widget.</p>
             </div>
-            <div className={joinClasses(["mt-5 grid gap-5", isEditing === true ? "lg:grid-cols-[11rem_minmax(0,1fr)]" : false])}>
+            <div className={joinClasses(["mt-5 grid gap-5", isEditing === true ? "lg:grid-cols-[12rem_minmax(0,1fr)]" : false])}>
                 {isEditing === true ? (
                     <div>
-                        <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">Widget library</p>
-                        <ul className="mt-2 grid grid-cols-2 gap-1.5 lg:grid-cols-1">
+                        <p className="demo-step">Widget library</p>
+                        <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">
                             {widgetLibrary.map(function renderLibraryItem(item) {
                                 return (
                                     <li key={item.type}>
                                         <button
                                             type="button"
-                                            className="flex min-h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-line bg-canvas-raised px-3 text-left text-xs font-semibold text-ink transition-colors hover:border-accent disabled:cursor-not-allowed disabled:opacity-40"
+                                            className="demo-pill w-full justify-between text-left"
                                             disabled={widgets.length >= maximumWidgets}
                                             onClick={function onAdd() {
                                                 addWidget(item.type);
                                             }}
                                         >
                                             {item.label}
-                                            <span className="text-accent" aria-hidden="true">
+                                            <span className="text-sm" aria-hidden="true">
                                                 +
                                             </span>
                                         </button>
@@ -289,26 +286,26 @@ export default function ReportBuilderDemo() {
                                 );
                             })}
                         </ul>
-                        <p className="mt-2 text-xs text-muted">
+                        <p className="mt-3 text-xs text-muted">
                             {widgets.length} of {maximumWidgets} widgets on the canvas
                         </p>
                     </div>
                 ) : null}
-                <ul className="grid auto-rows-[10.5rem] gap-3 sm:grid-cols-2">
+                <ul className="grid auto-rows-[11.5rem] gap-3 sm:grid-cols-2">
                     {widgets.map(function renderWidget(widget, index) {
                         const label = widgetLibrary.find(function findLabel(item) {
                             return item.type === widget.type;
                         })?.label ?? widget.type;
 
                         return (
-                            <li key={widget.id} className="demo-block flex flex-col rounded-xl border border-line bg-canvas-raised p-3">
+                            <li key={widget.id} className="demo-block demo-tile flex flex-col p-3.5">
                                 <div className="flex items-center justify-between gap-2">
-                                    <p className="font-mono text-[0.625rem] tracking-[0.08em] text-muted uppercase">{label}</p>
+                                    <p className="demo-step min-w-0 truncate">{label}</p>
                                     {isEditing === true ? (
                                         <div className="flex gap-1">
                                             <button
                                                 type="button"
-                                                className="size-6 cursor-pointer rounded border border-line text-xs text-ink disabled:cursor-not-allowed disabled:opacity-30"
+                                                className="demo-icon-button demo-icon-button-small"
                                                 aria-label={`Move ${label} earlier`}
                                                 disabled={index === 0}
                                                 onClick={function moveEarlier() {
@@ -319,7 +316,7 @@ export default function ReportBuilderDemo() {
                                             </button>
                                             <button
                                                 type="button"
-                                                className="size-6 cursor-pointer rounded border border-line text-xs text-ink disabled:cursor-not-allowed disabled:opacity-30"
+                                                className="demo-icon-button demo-icon-button-small"
                                                 aria-label={`Move ${label} later`}
                                                 disabled={index === widgets.length - 1}
                                                 onClick={function moveLater() {
@@ -330,7 +327,7 @@ export default function ReportBuilderDemo() {
                                             </button>
                                             <button
                                                 type="button"
-                                                className="size-6 cursor-pointer rounded border border-line text-xs text-ink"
+                                                className="demo-icon-button demo-icon-button-small"
                                                 aria-label={`Remove ${label}`}
                                                 onClick={function onRemove() {
                                                     removeWidget(widget.id);
@@ -348,7 +345,7 @@ export default function ReportBuilderDemo() {
                         );
                     })}
                     {widgets.length === 0 ? (
-                        <li className="flex items-center justify-center rounded-xl border border-dashed border-line-strong text-sm text-muted sm:col-span-2">
+                        <li className="flex items-center justify-center rounded-[0.875rem] border-2 border-dashed border-line-strong px-4 text-center text-xs text-muted sm:col-span-2">
                             The canvas is empty. Add a widget from the library.
                         </li>
                     ) : null}

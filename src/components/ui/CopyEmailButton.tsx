@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { profile } from "../../content/portfolio.ts";
+import { joinClasses } from "../../lib/joinClasses.ts";
 
 type CopyState = "idle" | "copied" | "failed";
 
@@ -47,10 +48,13 @@ export function CopyEmailButton() {
     return (
         <button
             type="button"
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-canvas-raised px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            className={joinClasses([
+                "inline-flex min-h-12 max-w-full cursor-pointer items-center justify-center rounded-full border-2 border-line-strong px-7 font-mono text-[0.8125rem] font-bold tracking-[0.1em] uppercase transition-colors",
+                state === "copied" ? "bg-accent text-accent-ink" : "bg-canvas text-ink hover:bg-canvas-alt",
+            ])}
             onClick={copyEmail}
         >
-            <span aria-live="polite">{label}</span>
+            <span aria-live="polite" className="wrap-anywhere">{label}</span>
         </button>
     );
 }

@@ -120,24 +120,24 @@ export default function DataLoadingDemo() {
             note="Bar lengths are arbitrary units that show structure, not measurements. No measured improvement is claimed."
         >
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+                <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
                     <li className="flex items-center gap-2">
-                        <span className="h-2.5 w-5 rounded-sm bg-accent" aria-hidden="true" />
+                        <span className="h-3.5 w-6 rounded-full border-2 border-line-strong bg-accent" aria-hidden="true" />
                         Blocks navigation
                     </li>
                     <li className="flex items-center gap-2">
-                        <span className="loading-deferred h-2.5 w-5 rounded-sm" aria-hidden="true" />
+                        <span className="demo-fill-hatched h-3.5 w-6 rounded-full border-2 border-line-strong" aria-hidden="true" />
                         Deferred
                     </li>
                     <li className="flex items-center gap-2">
-                        <span className="h-2.5 w-1.5 rounded-sm bg-ink" aria-hidden="true" />
+                        <span className="h-3.5 w-2 rounded-full bg-ink" aria-hidden="true" />
                         Cache hit
                     </li>
                 </ul>
                 {reducedMotion === false ? (
                     <button
                         type="button"
-                        className="min-h-9 cursor-pointer rounded-full bg-accent px-4 text-xs font-semibold text-canvas disabled:cursor-not-allowed disabled:opacity-60"
+                        className="demo-pill demo-pill-primary"
                         disabled={isPlaying}
                         onClick={play}
                     >
@@ -150,19 +150,19 @@ export default function DataLoadingDemo() {
                     const isVisible = playhead >= strategy.visibleAt;
 
                     return (
-                        <div key={strategy.id} className="rounded-xl border border-line bg-canvas-raised p-4">
+                        <div key={strategy.id} className="demo-tile p-3.5 sm:p-5">
                             <div className="flex flex-wrap items-start justify-between gap-2">
-                                <p className="font-display text-lg text-ink">{strategy.name}</p>
+                                <p className="min-w-0 flex-1 basis-48 font-display text-2xl text-ink">{strategy.name}</p>
                                 <p
                                     className={joinClasses([
-                                        "rounded-full px-2.5 py-0.5 font-mono text-[0.6875rem] tracking-[0.04em] uppercase",
-                                        isVisible === true ? "bg-accent text-canvas" : "border border-line-strong text-muted",
+                                        "demo-tag",
+                                        isVisible === true ? "demo-tag-on" : "demo-tag-quiet",
                                     ])}
                                 >
                                     {isVisible === true ? "Page visible" : "Waiting"}
                                 </p>
                             </div>
-                            <p className="mt-1 min-h-10 text-xs leading-relaxed text-muted">{strategy.description}</p>
+                            <p className="mt-3 min-h-10 text-xs leading-relaxed text-muted">{strategy.description}</p>
                             <div className="relative mt-4">
                                 <ul className="space-y-3">
                                     {strategy.requests.map(function renderRequest(request) {
@@ -171,17 +171,17 @@ export default function DataLoadingDemo() {
 
                                         return (
                                             <li key={request.id}>
-                                                <p className="flex justify-between gap-3 text-xs">
-                                                    <span className="text-ink">{request.label}</span>
-                                                    <span className="text-muted">{kindLabels[request.kind]}</span>
+                                                <p className="relative z-10 flex items-end justify-between gap-1 text-[0.6875rem] sm:text-xs">
+                                                    <span className="bg-canvas-raised pr-1 font-semibold text-ink">{request.label}</span>
+                                                    <span className="shrink-0 bg-canvas-raised pl-1 whitespace-nowrap text-muted">{kindLabels[request.kind]}</span>
                                                 </p>
-                                                <div className="relative mt-1.5 h-2.5 rounded-sm bg-line" aria-hidden="true">
+                                                <div className="relative mt-1.5 h-3.5 rounded-full bg-line" aria-hidden="true">
                                                     {hasStarted === true ? (
                                                         <div
                                                             className={joinClasses([
-                                                                "absolute inset-y-0 rounded-sm",
-                                                                request.kind === "blocking" ? "bg-accent" : false,
-                                                                request.kind === "deferred" ? "loading-deferred" : false,
+                                                                "absolute inset-y-0 rounded-full",
+                                                                request.kind === "blocking" ? "border-2 border-line-strong bg-accent" : false,
+                                                                request.kind === "deferred" ? "demo-fill-hatched border-2 border-line-strong bg-canvas-raised" : false,
                                                                 request.kind === "cached" ? "bg-ink" : false,
                                                             ])}
                                                             style={{
@@ -195,8 +195,9 @@ export default function DataLoadingDemo() {
                                         );
                                     })}
                                 </ul>
+                                {/* Over the bars, under the labels (the labels are raised with z-10). */}
                                 <div
-                                    className="pointer-events-none absolute -top-1 -bottom-1 border-l border-dashed border-ink"
+                                    className="pointer-events-none absolute -top-1 -bottom-1 border-l-2 border-dashed border-ink"
                                     style={{
                                         left: toPercent(strategy.visibleAt),
                                     }}
@@ -204,7 +205,7 @@ export default function DataLoadingDemo() {
                                 />
                             </div>
                             <p className="mt-3 text-xs text-muted">
-                                <span className="mr-2 inline-block h-3 border-l border-dashed border-ink align-middle" aria-hidden="true" />
+                                <span className="mr-2 inline-block h-3 border-l-2 border-dashed border-ink align-middle" aria-hidden="true" />
                                 Dashed line: the page becomes visible.
                             </p>
                         </div>

@@ -10,22 +10,23 @@ export function SocialLinks(props: {
     const tone = props.tone === "inverse" ? "inverse" : "default";
 
     return (
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
             {props.links.map(function renderLink(link) {
                 return (
                     <li key={link.href}>
                         <a
                             href={link.href}
                             className={joinClasses([
-                                "text-sm font-semibold underline decoration-line underline-offset-4",
+                                "label-plain inline-flex min-h-11 items-center gap-1.5 underline decoration-2 underline-offset-[6px]",
                                 tone === "inverse"
-                                    ? "text-inverse-ink decoration-white/30 hover:decoration-inverse-ink"
-                                    : "text-ink decoration-line hover:text-accent",
+                                    ? "text-inverse-ink decoration-inverse-muted hover:decoration-accent"
+                                    : "text-ink decoration-rule hover:decoration-line-strong",
                             ])}
                             target="_blank"
                             rel="noreferrer noopener"
                         >
                             {link.label}
+                            <span aria-hidden="true">↗</span>
                             <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                     </li>

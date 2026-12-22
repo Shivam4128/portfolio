@@ -1,6 +1,7 @@
 import type { Project, ProjectSection } from "../../content/projects.ts";
 import { CountUp } from "./CountUp.tsx";
 
+/** Metrics as big display numerals with mono labels. `four` is the wide layout used on /projects. */
 export function ProjectMetrics(props: {
     project: Project;
     metrics: Project["metrics"];
@@ -10,26 +11,32 @@ export function ProjectMetrics(props: {
         return null;
     }
 
+    const isWide = props.columns === "four";
+
     return (
         <div className="mt-6">
-            {props.project.metricsCaption !== null ? (
-                <p className="text-sm leading-relaxed text-muted">{props.project.metricsCaption}</p>
-            ) : null}
+            {props.project.metricsCaption !== null ? <p className="label-mono">{props.project.metricsCaption}</p> : null}
             <ul
                 className={
-                    props.columns === "four"
-                        ? "mt-3 grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4"
-                        : "mt-3 grid grid-cols-2 gap-4"
+                    isWide === true
+                        ? "mt-5 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4"
+                        : "mt-4 grid grid-cols-2 gap-x-4 gap-y-5"
                 }
                 aria-label={props.project.metricsCaption ?? undefined}
             >
                 {props.metrics.map(function renderMetric(metric) {
                     return (
-                        <li key={metric.id}>
-                            <p className="font-display text-2xl text-ink">
+                        <li key={metric.id} className="min-w-0">
+                            <p
+                                className={
+                                    isWide === true
+                                        ? "font-display text-4xl text-ink sm:text-5xl"
+                                        : "font-display text-3xl text-ink sm:text-4xl"
+                                }
+                            >
                                 <CountUp value={metric.value} />
                             </p>
-                            <p className="mt-1 text-sm leading-snug text-muted">{metric.label}</p>
+                            <p className="mt-2 text-xs leading-relaxed text-muted">{metric.label}</p>
                         </li>
                     );
                 })}
@@ -42,21 +49,32 @@ export function ProjectSectionBlock(props: {
     section: ProjectSection;
 }) {
     return (
-        <div className="mt-6">
-            <h4 className="text-sm font-semibold text-ink">{props.section.title}</h4>
+        <div className="pt-8">
+            <hr className="rule-dashed" />
+            <h4 className="mt-6 font-display text-2xl text-ink sm:text-3xl">{props.section.title}</h4>
             {props.section.paragraphs !== undefined
                 ? props.section.paragraphs.map(function renderParagraph(paragraph, index) {
                     return (
-                        <p key={`${props.section.id}-paragraph-${index}`} className="mt-2 leading-relaxed text-muted">
+                        <p
+                            key={`${props.section.id}-paragraph-${index}`}
+                            className="mt-4 max-w-3xl text-[0.9375rem] leading-relaxed text-muted"
+                        >
                             {paragraph}
                         </p>
                     );
                 })
                 : null}
             {props.section.items !== undefined ? (
-                <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+                <ul className="mt-4 max-w-3xl space-y-3 text-[0.9375rem] leading-relaxed text-muted">
                     {props.section.items.map(function renderItem(item, index) {
-                        return <li key={`${props.section.id}-item-${index}`}>{item}</li>;
+                        return (
+                            <li key={`${props.section.id}-item-${index}`} className="flex gap-3">
+                                <span className="shrink-0 font-bold text-ink" aria-hidden="true">
+                                    →
+                                </span>
+                                <span className="min-w-0">{item}</span>
+                            </li>
+                        );
                     })}
                 </ul>
             ) : null}

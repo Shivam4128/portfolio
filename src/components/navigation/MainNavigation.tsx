@@ -12,14 +12,44 @@ export function MainNavigation(props: {
         },
     });
 
+    if (props.direction === "column") {
+        return (
+            <ul className="border-t-2 border-dashed border-rule">
+                {navigationItems.map(function renderItem(item, index) {
+                    const isActive = pathname === item.to;
+
+                    return (
+                        <li key={item.to} className="border-b-2 border-dashed border-rule">
+                            <Link
+                                to={item.to}
+                                activeOptions={{
+                                    exact: true,
+                                }}
+                                className="flex min-h-16 items-center gap-4 py-3 text-ink"
+                                aria-current={isActive === true ? "page" : undefined}
+                                onClick={props.onNavigate}
+                            >
+                                <span aria-hidden="true" className="label-plain w-8 flex-none text-muted">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <span
+                                    className={joinClasses([
+                                        "font-display text-4xl",
+                                        isActive === true ? "mark-block bg-accent" : false,
+                                    ])}
+                                >
+                                    {item.label}
+                                </span>
+                            </Link>
+                        </li>
+                    );
+                })}
+            </ul>
+        );
+    }
+
     return (
-        <ul
-            className={
-                props.direction === "column"
-                    ? "flex flex-col gap-1"
-                    : "flex items-center gap-6"
-            }
-        >
+        <ul className="flex items-center gap-4">
             {navigationItems.map(function renderItem(item) {
                 const isActive = pathname === item.to;
 
@@ -30,19 +60,13 @@ export function MainNavigation(props: {
                             activeOptions={{
                                 exact: true,
                             }}
-                            className={joinClasses([
-                                "inline-flex min-h-11 items-center rounded-md text-sm font-semibold",
-                                isActive === true ? "text-ink" : "text-muted hover:text-ink",
-                            ])}
+                            className="inline-flex min-h-11 items-center rounded-full"
                             aria-current={isActive === true ? "page" : undefined}
                             onClick={props.onNavigate}
                         >
-                            {isActive === true ? (
-                                <span aria-hidden="true" className="mr-2 text-accent">
-                                    ·
-                                </span>
-                            ) : null}
-                            {item.label}
+                            <span className={joinClasses(["nav-pill", isActive === true ? "is-active" : false])}>
+                                {item.label}
+                            </span>
                         </Link>
                     </li>
                 );

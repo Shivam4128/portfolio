@@ -61,11 +61,11 @@ function GoalAppFlow() {
     }
 
     return (
-        <div className="mx-auto w-full max-w-[19rem] rounded-[2rem] border border-line-strong bg-canvas-raised p-3 shadow-panel">
-            <div className="rounded-[1.4rem] border border-line bg-canvas p-3">
+        <div className="mx-auto w-full max-w-[19rem] rounded-[2rem] border-2 border-line-strong bg-canvas-alt p-2.5">
+            <div className="rounded-[1.4rem] border-2 border-line-strong bg-canvas p-3">
                 <div className="flex items-center justify-between">
-                    <p className="font-display text-base text-ink">Today</p>
-                    <p className="font-mono text-[0.625rem] tracking-[0.08em] text-muted uppercase">Sample data</p>
+                    <p className="font-display text-2xl text-ink">Today</p>
+                    <p className="demo-step">Sample data</p>
                 </div>
                 <ul className="mt-3 grid grid-cols-4 gap-1.5" aria-label="Sample leads per stage">
                     {stages.map(function renderStage(stage, stageIndex) {
@@ -74,9 +74,9 @@ function GoalAppFlow() {
                         }).length;
 
                         return (
-                            <li key={stage} className="rounded-lg border border-line bg-canvas-raised px-1 py-2 text-center">
-                                <p className="font-mono text-lg font-medium text-ink tabular-nums">{count}</p>
-                                <p className="text-[0.625rem] leading-tight text-muted">{stage}</p>
+                            <li key={stage} className="rounded-lg border-2 border-line-strong bg-canvas-raised px-0.5 py-2 text-center">
+                                <p className="font-display text-2xl text-ink tabular-nums">{count}</p>
+                                <p className="mt-1 text-[0.5625rem] leading-tight font-semibold tracking-[0.04em] text-muted uppercase">{stage}</p>
                             </li>
                         );
                     })}
@@ -87,26 +87,26 @@ function GoalAppFlow() {
                         const nextStage = stages[lead.stage + 1];
 
                         return (
-                            <li key={lead.id} className="rounded-xl border border-line bg-canvas-raised p-2.5">
+                            <li key={lead.id} className="demo-tile p-2.5">
                                 <div className="flex items-center justify-between gap-2">
-                                    <p className="text-sm font-semibold text-ink">Sample lead {String(lead.id).padStart(2, "0")}</p>
+                                    <p className="text-xs font-bold text-ink">Sample lead {String(lead.id).padStart(2, "0")}</p>
                                     <span
                                         className={joinClasses([
-                                            "rounded-full px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.04em] uppercase",
-                                            isSold === true ? "bg-accent text-canvas" : "border border-line-strong text-muted",
+                                            "demo-tag",
+                                            isSold === true ? "demo-tag-on" : false,
                                         ])}
                                     >
                                         {stages[lead.stage]}
                                     </span>
                                 </div>
                                 <div className="mt-2 flex items-center justify-between gap-2">
-                                    <p className="min-w-0 text-xs text-muted">{lead.source}</p>
+                                    <p className="min-w-0 text-[0.6875rem] text-muted">{lead.source}</p>
                                     {isSold === true || nextStage === undefined ? (
-                                        <p className="text-xs font-semibold text-accent">Sale recorded ✓</p>
+                                        <p className="text-[0.6875rem] font-bold text-ink">Sale recorded ✓</p>
                                     ) : (
                                         <button
                                             type="button"
-                                            className="min-h-8 shrink-0 cursor-pointer rounded-full border border-accent px-3 text-xs whitespace-nowrap font-semibold text-accent transition-colors hover:bg-accent hover:text-canvas"
+                                            className="demo-pill min-h-8 shrink-0 px-2.5 text-[0.625rem]"
                                             onClick={function onAdvance() {
                                                 advance(lead.id);
                                             }}
@@ -122,7 +122,7 @@ function GoalAppFlow() {
                 <div className="mt-3 flex gap-2">
                     <button
                         type="button"
-                        className="min-h-9 flex-1 cursor-pointer rounded-full bg-accent px-3 text-xs font-semibold text-canvas disabled:cursor-not-allowed disabled:opacity-50"
+                        className="demo-pill demo-pill-primary flex-1"
                         disabled={leads.length >= maximumLeads}
                         onClick={addLead}
                     >
@@ -130,7 +130,7 @@ function GoalAppFlow() {
                     </button>
                     <button
                         type="button"
-                        className="min-h-9 cursor-pointer rounded-full border border-line-strong px-4 text-xs font-semibold text-ink"
+                        className="demo-pill"
                         onClick={reset}
                     >
                         Reset
@@ -146,7 +146,8 @@ export default function AmpereDemo() {
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_23rem]">
             <DemoFrame title="Platform figures" badge="Resume figures" note={ampereFiguresCaption}>
                 <AmpereVolumeChart />
-                <div className="mt-4 grid gap-6 border-t border-line pt-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
+                <hr className="rule-dashed mt-4" />
+                <div className="grid gap-6 pt-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center">
                     <AmpereAdoptionRing />
                     <AmpereReachTiles />
                 </div>

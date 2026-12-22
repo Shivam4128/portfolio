@@ -1,0 +1,643 @@
+/* Styles owned by the home area. Use tokens from index.css. */
+@layer components {
+    /* ---------- Hero ---------- */
+
+    /* The name scales with the width of its own column, so it fills it at every viewport. */
+    .hero-copy {
+        container-type: inline-size;
+        min-width: 0;
+    }
+
+    /* `.font-display` is repeated where its line-height or case is overridden: index.css defines it later. */
+    .hero-name.font-display {
+        position: relative;
+        margin-top: 0.16em;
+        font-size: clamp(3.5rem, 29.5cqw, 15rem);
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-name-line {
+        display: block;
+        white-space: nowrap;
+    }
+
+    .hero-name-line-indent {
+        padding-left: 0.46em;
+    }
+
+    /* Round badge that overlaps the top of the name, as a stamp. */
+    .hero-badge {
+        position: absolute;
+        top: -0.22em;
+        right: 0.02em;
+        display: grid;
+        place-items: center;
+        width: 2.9em;
+        height: 2.9em;
+        border: 0.3em solid color-mix(in srgb, var(--color-ink) 82%, var(--color-accent));
+        border-radius: 999px;
+        background: var(--color-canvas-alt);
+        color: color-mix(in srgb, var(--color-ink) 82%, var(--color-accent));
+        font-size: 0.19em;
+        letter-spacing: 0;
+        line-height: 1;
+    }
+
+    /* Framed lime card holding the 3D scene. Lime in both themes, so all text is accent ink. */
+    .hero-stack {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .hero-stack-scene {
+        position: relative;
+        flex: 1 1 auto;
+        height: 19rem;
+        min-height: 19rem;
+    }
+
+    .hero-stack-link {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+    }
+
+    .hero-stack :focus-visible {
+        outline-color: var(--color-accent-ink);
+    }
+
+    .hero-stack-pill {
+        display: inline-flex;
+        min-height: 2.5rem;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border: 2px solid var(--color-accent-ink);
+        border-radius: 999px;
+        padding: 0.3rem 0.6rem;
+        color: var(--color-accent-ink);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .hero-stack-pill:hover {
+        background: color-mix(in srgb, var(--color-accent-ink) 12%, transparent);
+    }
+
+    .hero-stack-pill.is-active {
+        background: var(--color-accent-ink);
+        color: var(--color-card-lime);
+    }
+
+    .hero-stack-caption {
+        margin-top: 0.5rem;
+        min-height: 4.25rem;
+        border: 2px solid var(--color-accent-ink);
+        border-radius: 1.25rem;
+        background: #fff4ec;
+        padding: 0.7rem 1rem;
+        color: var(--color-accent-ink);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.5;
+        text-transform: uppercase;
+    }
+
+    /* The CSS fallback stack sits on lime too: draw it in accent ink, not theme ink. */
+    .hero-stack .stack-fallback span {
+        border: 2px solid var(--color-accent-ink);
+        background: color-mix(in srgb, var(--color-accent-ink) 8%, transparent);
+    }
+
+    .hero-stack .stack-fallback span.is-active {
+        border-color: var(--color-accent-ink);
+        background: color-mix(in srgb, var(--color-accent-ink) 55%, transparent);
+    }
+
+    @media (min-width: 64rem) {
+        .hero-stack-scene {
+            height: 22rem;
+            min-height: 22rem;
+        }
+    }
+
+    /* ---------- Manifesto ---------- */
+
+    .band-inverse .manifesto-label {
+        color: var(--color-inverse-muted);
+    }
+
+    .manifesto-lines.font-display {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        color: var(--color-inverse-ink);
+        font-size: clamp(3rem, 10vw, 7.75rem);
+        line-height: 1;
+    }
+
+    .manifesto-line {
+        display: block;
+    }
+
+    .manifesto-lead {
+        white-space: nowrap;
+    }
+
+    /* Each block is taller than the line, so it overlaps the block of the next line slightly. */
+    .manifesto-mark {
+        position: relative;
+        margin-block: -0.06em;
+        padding: 0.1em 0.16em 0.16em;
+        white-space: nowrap;
+    }
+
+    .manifesto-line:nth-child(2) .manifesto-mark {
+        margin-left: 0.3em;
+    }
+
+    .manifesto-line:nth-child(3) .manifesto-mark {
+        margin-left: 0.04em;
+    }
+
+    @media (max-width: 47.99rem) {
+        .manifesto-lines.font-display {
+            font-size: clamp(2.75rem, 14.5vw, 5rem);
+            gap: 0.14em;
+        }
+
+        .manifesto-lead {
+            display: block;
+        }
+
+        .manifesto-line .manifesto-mark,
+        .manifesto-line:nth-child(2) .manifesto-mark,
+        .manifesto-line:nth-child(3) .manifesto-mark {
+            margin: 0.04em 0 0;
+        }
+    }
+
+    /* ---------- Numbers ---------- */
+
+    .numbers-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .numbers-cell {
+        min-width: 0;
+        padding: 2.25rem 1rem 2.25rem 0;
+    }
+
+    .numbers-cell:nth-child(even) {
+        border-left: 2px solid var(--color-line-strong);
+        padding-left: 1.25rem;
+        padding-right: 0;
+    }
+
+    .numbers-cell:nth-child(n + 3) {
+        border-top: 2px solid var(--color-line-strong);
+    }
+
+    @media (min-width: 64rem) {
+        .numbers-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .numbers-cell,
+        .numbers-cell:nth-child(even),
+        .numbers-cell:nth-child(n + 3) {
+            padding: 3.5rem 1.5rem 3.5rem 2rem;
+            border-top: 0;
+            border-left: 2px solid var(--color-line-strong);
+        }
+
+        .numbers-cell:first-child {
+            border-left: 0;
+            padding-left: 0;
+        }
+    }
+
+    /* ---------- (01) Stack rows ---------- */
+
+    .stack-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        border-bottom: 2px dashed var(--color-rule);
+        padding-block: 2.25rem;
+    }
+
+    .stack-numeral {
+        color: color-mix(in srgb, var(--color-muted) 55%, var(--color-canvas));
+        font-size: 2rem;
+    }
+
+    .stack-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    @media (min-width: 48rem) {
+        .stack-row {
+            grid-template-columns: 5.5rem minmax(0, 1fr);
+            column-gap: 1.5rem;
+            row-gap: 1.5rem;
+            align-items: center;
+            padding-block: 2.75rem;
+        }
+
+        .stack-numeral {
+            padding-left: 1rem;
+            font-size: 2.75rem;
+        }
+
+        .stack-pills {
+            grid-column: 2;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .stack-row {
+            grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 26rem);
+            column-gap: 2rem;
+        }
+
+        .stack-pills {
+            grid-column: auto;
+            justify-content: flex-end;
+            padding-right: 1rem;
+        }
+    }
+
+    /* ---------- Before & after ---------- */
+
+    .ba-heading-box {
+        container-type: inline-size;
+    }
+
+    .ba-heading.font-display {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: clamp(2.5rem, 14.6cqw, 12rem);
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+    }
+
+    .ba-amp {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 0.86em;
+        height: 0.86em;
+        border: 0.07em solid var(--color-accent);
+        border-radius: 999px;
+        background: var(--color-inverse);
+        color: var(--color-accent);
+    }
+
+    .ba-amp > span {
+        font-size: 0.42em;
+        line-height: 1;
+    }
+
+    .ba-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: center;
+        border-bottom: 2px dashed var(--color-rule);
+        padding-block: 2.25rem;
+    }
+
+    .ba-values {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.25rem;
+        min-width: 0;
+    }
+
+    .ba-before.font-display {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        color: color-mix(in srgb, var(--color-muted) 70%, var(--color-canvas-alt));
+        font-size: 2rem;
+        text-transform: none;
+        white-space: nowrap;
+    }
+
+    .ba-before s {
+        text-decoration-thickness: 0.09em;
+    }
+
+    .ba-arrow {
+        font-family: var(--font-mono);
+        font-size: 0.8em;
+        font-weight: 400;
+    }
+
+    .ba-box {
+        display: inline-flex;
+        align-items: baseline;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        min-width: 11rem;
+        border: 2px solid var(--color-line-strong);
+        padding: 0.75rem 1.1rem 0.9rem;
+        white-space: nowrap;
+    }
+
+    .ba-box-value {
+        font-size: 3.75rem;
+        line-height: 0.95;
+    }
+
+    .ba-box-unit {
+        text-transform: none;
+        font-size: 1.75rem;
+        line-height: 1;
+    }
+
+    @media (min-width: 48rem) {
+        .ba-row {
+            grid-template-columns: minmax(0, 1fr) auto;
+            column-gap: 2.5rem;
+            padding: 2.5rem 1rem;
+        }
+
+        .ba-values {
+            justify-content: flex-end;
+            gap: 2rem;
+        }
+
+        .ba-before.font-display {
+            gap: 1.5rem;
+            font-size: 3rem;
+        }
+
+        .ba-box {
+            min-width: 16rem;
+            padding: 0.75rem 1.25rem 1.1rem;
+        }
+
+        .ba-box-value {
+            font-size: 5.5rem;
+        }
+
+        .ba-box-unit {
+            font-size: 2.25rem;
+        }
+    }
+
+    /* ---------- (02) Selected work ---------- */
+
+    /*
+     * The row starts on the page container's left edge and bleeds off the right edge of the
+     * viewport. --work-edge mirrors PageContainer's side padding plus its centring margin.
+     */
+    .work-scroller {
+        --work-edge: 1.25rem;
+        display: flex;
+        gap: 1.25rem;
+        overflow-x: auto;
+        margin-top: 2.5rem;
+        padding: 0.5rem var(--work-edge) 2.5rem;
+        scroll-padding-inline: var(--work-edge);
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+    }
+
+    .work-scroller::-webkit-scrollbar {
+        display: none;
+    }
+
+    .work-scroller:focus-visible {
+        outline-offset: -4px;
+    }
+
+    @media (min-width: 40rem) {
+        .work-scroller {
+            --work-edge: max(2rem, calc((100% - var(--container-content)) / 2 + 2rem));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+    }
+
+    .work-slide {
+        display: flex;
+        flex: none;
+        width: min(30rem, 84vw);
+        scroll-snap-align: start;
+    }
+
+    .work-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: 27rem;
+        padding: 1.5rem;
+        transition: transform 200ms ease;
+    }
+
+    .work-card:hover {
+        transform: translateY(-4px);
+    }
+
+    /* Two lines are reserved for the label and the technologies, so titles and rules line up across cards. */
+    .work-card-meta {
+        min-height: 2.25rem;
+        font-weight: 600;
+        line-height: 1.125rem;
+        opacity: 0.8;
+    }
+
+    .work-card-tech {
+        display: flex;
+        min-width: 0;
+        min-height: 2.25rem;
+        align-items: center;
+        line-height: 1.125rem;
+    }
+
+    .work-card-title {
+        margin-top: 2.5rem;
+        min-height: 2.94em;
+        font-size: clamp(2.25rem, 9vw, 3.5rem);
+        overflow-wrap: break-word;
+    }
+
+    /* Stretched link: the whole card is the target. */
+    .work-card-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    .work-card-link:focus-visible {
+        outline: none;
+    }
+
+    .work-card-link:focus-visible::after {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .work-card-summary {
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        max-width: 24rem;
+    }
+
+    .work-card-foot {
+        margin-top: auto;
+    }
+
+    .work-card-rule {
+        border: 0;
+        border-top: 2px dashed currentColor;
+    }
+
+    .work-card-arrow {
+        flex: none;
+        font-size: 1.25rem;
+        line-height: 1;
+        transition: transform 200ms ease;
+    }
+
+    .work-card:hover .work-card-arrow {
+        transform: translateX(4px);
+    }
+
+    @media (min-width: 40rem) {
+        .work-card {
+            min-height: 30rem;
+            padding: 2.25rem;
+        }
+
+        .work-card-title {
+            margin-top: 3rem;
+        }
+    }
+
+    .work-nav {
+        display: inline-grid;
+        width: 3rem;
+        height: 3rem;
+        cursor: pointer;
+        place-items: center;
+        border: 2px solid var(--color-line-strong);
+        border-radius: 999px;
+        background: var(--color-canvas);
+        color: var(--color-ink);
+        font-size: 1.125rem;
+        line-height: 1;
+        transition: background-color 160ms ease, opacity 160ms ease;
+    }
+
+    .work-nav:hover:not(:disabled) {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+    }
+
+    .work-nav:disabled {
+        cursor: not-allowed;
+        opacity: 0.35;
+    }
+
+    .work-dot {
+        width: 0.75rem;
+        height: 0.75rem;
+        border: 2px solid var(--color-line-strong);
+        border-radius: 999px;
+    }
+
+    .work-dot.is-active {
+        background: var(--color-line-strong);
+    }
+
+    /* ---------- (03) Process ---------- */
+
+    .process-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+    }
+
+    .process-step {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: center;
+    }
+
+    .process-circle.font-display {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 6rem;
+        height: 6rem;
+        border: 5px solid var(--color-line-strong);
+        border-radius: 999px;
+        font-size: 2.25rem;
+        line-height: 1;
+    }
+
+    @media (min-width: 40rem) {
+        .process-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3.5rem 2rem;
+        }
+
+        .process-step {
+            grid-template-columns: minmax(0, 1fr);
+            justify-items: center;
+            gap: 1.75rem;
+            text-align: center;
+        }
+
+        .process-circle.font-display {
+            width: 9.5rem;
+            height: 9.5rem;
+            border-width: 7px;
+            font-size: 3.75rem;
+        }
+
+        .process-text {
+            max-width: 15rem;
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .process-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        /* One dashed line through the centres of the four circles. */
+        .process-grid::before {
+            content: "";
+            position: absolute;
+            top: calc(4.75rem - 1px);
+            right: 3%;
+            left: 3%;
+            border-top: 2px dashed var(--color-rule);
+        }
+    }
+}

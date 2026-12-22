@@ -66,7 +66,7 @@ const defaultConfigs: Array<PageConfig> = [
 function Placeholder(props: {
     className: string;
 }) {
-    return <span className={joinClasses(["block rounded-sm bg-line-strong/60", props.className])} aria-hidden="true" />;
+    return <span className={joinClasses(["block rounded-sm bg-ink/35", props.className])} aria-hidden="true" />;
 }
 
 /** The registry: block type → renderer. Adding a block type means adding one entry here. */
@@ -76,9 +76,9 @@ const blockRegistry: Record<BlockType, (config: PageConfig) => ReactNode> = {
             <div className="grid grid-cols-3 gap-2">
                 {[0, 1, 2].map(function renderTile(tile) {
                     return (
-                        <div key={tile} className="rounded-lg border border-line bg-canvas-raised p-3">
+                        <div key={tile} className="rounded-lg border-2 border-line-strong bg-canvas-raised p-3">
                             <Placeholder className="h-2 w-10" />
-                            <Placeholder className="mt-2.5 h-4 w-14 bg-accent/70" />
+                            <span className="mt-2.5 block h-4 w-14 max-w-full rounded-sm border-2 border-line-strong bg-accent" aria-hidden="true" />
                         </div>
                     );
                 })}
@@ -88,19 +88,19 @@ const blockRegistry: Record<BlockType, (config: PageConfig) => ReactNode> = {
     filters: function renderFilters() {
         return (
             <div className="flex flex-wrap items-center gap-2">
-                <span className="h-7 w-32 rounded-md border border-line bg-canvas-raised" aria-hidden="true" />
-                <span className="h-7 w-16 rounded-full border border-line bg-canvas-raised" aria-hidden="true" />
-                <span className="h-7 w-20 rounded-full border border-line bg-canvas-raised" aria-hidden="true" />
+                <span className="h-7 w-32 rounded-full border-2 border-line-strong bg-canvas-raised" aria-hidden="true" />
+                <span className="h-7 w-16 rounded-full border-2 border-line-strong bg-accent" aria-hidden="true" />
+                <span className="h-7 w-20 rounded-full border-2 border-line-strong bg-canvas-raised" aria-hidden="true" />
             </div>
         );
     },
     table: function renderTable(config) {
         return (
-            <div className="overflow-hidden rounded-lg border border-line bg-canvas-raised">
-                <div className="flex gap-3 border-b border-line px-3 py-2">
+            <div className="overflow-hidden rounded-lg border-2 border-line-strong bg-canvas-raised">
+                <div className="flex gap-3 border-b-2 border-line-strong bg-canvas-alt px-3 py-2">
                     {config.columns.map(function renderColumn(column) {
                         return (
-                            <span key={column} className="flex-1 font-mono text-[0.625rem] tracking-[0.06em] text-muted uppercase">
+                            <span key={column} className="min-w-0 flex-1 truncate font-mono text-[0.625rem] font-bold tracking-[0.06em] text-ink uppercase">
                                 {column}
                             </span>
                         );
@@ -124,8 +124,8 @@ const blockRegistry: Record<BlockType, (config: PageConfig) => ReactNode> = {
     },
     panel: function renderPanel() {
         return (
-            <div className="rounded-lg border border-dashed border-line-strong bg-canvas-raised p-3">
-                <Placeholder className="h-2 w-16 bg-accent/70" />
+            <div className="rounded-lg border-2 border-dashed border-line-strong bg-canvas-raised p-3">
+                <span className="block h-3 w-16 rounded-sm border-2 border-line-strong bg-accent" aria-hidden="true" />
                 <Placeholder className="mt-3 h-2 w-full" />
                 <Placeholder className="mt-2 h-2 w-4/5" />
                 <Placeholder className="mt-2 h-2 w-2/3" />
@@ -190,9 +190,9 @@ export default function ConfigDrivenDemo() {
             note="A miniature written for this site to show the idea. Generic page names and placeholder content only."
         >
             <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
-                <div>
-                    <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">1 · Pick a pageId</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Page">
+                <div className="min-w-0">
+                    <p className="demo-step">1 · Pick a pageId</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Page">
                         {configs.map(function renderPageButton(candidate) {
                             const isActive = candidate.pageId === pageId;
 
@@ -201,12 +201,7 @@ export default function ConfigDrivenDemo() {
                                     key={candidate.pageId}
                                     type="button"
                                     aria-pressed={isActive}
-                                    className={joinClasses([
-                                        "min-h-9 cursor-pointer rounded-full border px-3 font-mono text-xs transition-colors",
-                                        isActive === true
-                                            ? "border-accent bg-accent text-canvas"
-                                            : "border-line text-muted hover:border-line-strong hover:text-ink",
-                                    ])}
+                                    className="demo-pill normal-case"
                                     onClick={function choosePage() {
                                         setPageId(candidate.pageId);
                                     }}
@@ -217,17 +212,17 @@ export default function ConfigDrivenDemo() {
                         })}
                     </div>
                     <p className="mt-6 font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">2 · Edit its config</p>
-                    <ul className="mt-2 space-y-1.5">
+                    <ul className="mt-3 space-y-2">
                         {config.blocks.map(function renderBlockControl(block, index) {
                             return (
                                 <li
                                     key={block.type}
-                                    className="flex items-center gap-2 rounded-lg border border-line bg-canvas-raised py-1.5 pr-1.5 pl-3"
+                                    className="demo-tile flex items-center gap-2 py-1.5 pr-2 pl-3"
                                 >
-                                    <label className="flex min-h-8 flex-1 cursor-pointer items-center gap-2.5 text-sm text-ink">
+                                    <label className="flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-xs font-semibold text-ink">
                                         <input
                                             type="checkbox"
-                                            className="size-4 accent-(--color-accent)"
+                                            className="demo-check"
                                             checked={block.enabled}
                                             onChange={function onToggle() {
                                                 toggleBlock(block.type);
@@ -237,7 +232,7 @@ export default function ConfigDrivenDemo() {
                                     </label>
                                     <button
                                         type="button"
-                                        className="size-8 cursor-pointer rounded-md border border-line text-ink disabled:cursor-not-allowed disabled:opacity-30"
+                                        className="demo-icon-button"
                                         aria-label={`Move ${blockLabels[block.type]} up`}
                                         disabled={index === 0}
                                         onClick={function moveUp() {
@@ -248,7 +243,7 @@ export default function ConfigDrivenDemo() {
                                     </button>
                                     <button
                                         type="button"
-                                        className="size-8 cursor-pointer rounded-md border border-line text-ink disabled:cursor-not-allowed disabled:opacity-30"
+                                        className="demo-icon-button"
                                         aria-label={`Move ${blockLabels[block.type]} down`}
                                         disabled={index === config.blocks.length - 1}
                                         onClick={function moveDown() {
@@ -263,7 +258,7 @@ export default function ConfigDrivenDemo() {
                     </ul>
                     <button
                         type="button"
-                        className="mt-3 min-h-9 cursor-pointer text-xs font-semibold text-accent underline underline-offset-4"
+                        className="text-action mt-3"
                         onClick={function resetConfigs() {
                             setConfigs(defaultConfigs);
                         }}
@@ -271,20 +266,20 @@ export default function ConfigDrivenDemo() {
                         Reset all pages
                     </button>
                 </div>
-                <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_15rem]">
-                    <div>
-                        <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">3 · The same route renders it</p>
-                        <div className="mt-2 overflow-hidden rounded-xl border border-line-strong">
-                            <div className="flex items-center gap-2 border-b border-line bg-canvas-raised px-3 py-2">
-                                <span className="size-2 rounded-full bg-line-strong" aria-hidden="true" />
-                                <span className="size-2 rounded-full bg-line-strong" aria-hidden="true" />
+                <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_15rem]">
+                    <div className="min-w-0">
+                        <p className="demo-step">3 · The same route renders it</p>
+                        <div className="mt-3 overflow-hidden rounded-[0.875rem] border-2 border-line-strong">
+                            <div className="flex items-center gap-2 border-b-2 border-line-strong bg-canvas-alt px-3 py-2">
+                                <span className="size-2.5 shrink-0 rounded-full border-2 border-line-strong bg-accent" aria-hidden="true" />
+                                <span className="size-2.5 shrink-0 rounded-full border-2 border-line-strong" aria-hidden="true" />
                                 <p className="ml-2 truncate font-mono text-xs text-muted">
-                                    /workspace/<span className="text-accent">{config.pageId}</span>
+                                    /workspace/<span className="font-bold text-ink">{config.pageId}</span>
                                     <span className="ml-3 opacity-70">route: /workspace/$pageId</span>
                                 </p>
                             </div>
                             <div className="min-h-64 space-y-3 p-3 sm:p-4">
-                                <p className="font-display text-xl text-ink">{config.title}</p>
+                                <p className="font-display text-3xl text-ink">{config.title}</p>
                                 {enabledBlocks.map(function renderBlock(block) {
                                     return (
                                         <div key={`${config.pageId}-${block.type}`} className="demo-block">
@@ -299,8 +294,8 @@ export default function ConfigDrivenDemo() {
                         </div>
                     </div>
                     <div className="min-w-0">
-                        <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted uppercase">Config</p>
-                        <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-line bg-canvas-raised p-3 font-mono text-[0.6875rem] leading-relaxed text-muted">
+                        <p className="demo-step">Config</p>
+                        <pre className="demo-tile mt-3 max-h-80 overflow-auto p-3 font-mono text-[0.6875rem] leading-relaxed text-ink">
                             {JSON.stringify(
                                 {
                                     pageId: config.pageId,

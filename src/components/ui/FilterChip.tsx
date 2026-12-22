@@ -12,16 +12,16 @@ export function FilterChip(props: {
             type="button"
             aria-pressed={props.isActive}
             className={joinClasses([
-                "inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors",
+                "inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border-2 border-line-strong px-4 font-mono text-xs font-bold tracking-[0.08em] uppercase transition-colors",
                 props.isActive === true
-                    ? "border-accent bg-accent text-canvas"
-                    : "border-line bg-canvas-raised text-ink hover:border-line-strong",
+                    ? "bg-accent text-accent-ink"
+                    : "bg-canvas text-ink hover:bg-canvas-alt",
             ])}
             onClick={props.onClick}
         >
             {props.children}
             {props.count !== undefined ? (
-                <span className={joinClasses(["text-xs tabular-nums", props.isActive === true ? "opacity-80" : "text-muted"])}>
+                <span className={joinClasses(["text-xs tabular-nums", props.isActive === true ? "opacity-70" : "text-muted"])}>
                     {props.count}
                 </span>
             ) : null}

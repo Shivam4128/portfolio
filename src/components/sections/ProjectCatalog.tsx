@@ -4,6 +4,7 @@ import { projectGroups, projects } from "../../content/projects.ts";
 import type { Project, ProjectGroupId } from "../../content/projects.ts";
 import { FilterChip } from "../ui/FilterChip.tsx";
 import { ProjectDisclosure } from "../ui/ProjectDisclosure.tsx";
+import type { ProjectTone } from "../ui/ProjectDisclosure.tsx";
 import { SectionHeading } from "../ui/SectionHeading.tsx";
 
 const routeApi = getRouteApi("/projects");
@@ -17,6 +18,9 @@ for (const project of projects) {
 }
 
 const technologies = Array.from(technologyCounts.keys());
+
+/** Header-strip colours that featured projects cycle through, for rhythm down the page. */
+const featuredTones: Array<ProjectTone> = ["lime", "green", "yellow"];
 
 function getSearchText(project: Project): string {
     const parts: Array<string> = [project.title, project.kind ?? "", project.summary];
@@ -79,15 +83,38 @@ export function ProjectCatalog() {
                 return;
             }
 
-            // The router has already tried to scroll; repeat once the panel has its full height.
-            const frame = window.requestAnimationFrame(function scrollToProject() {
+            function scrollToProject() {
+                // Instant: a smooth scroll restarted on every layout change never arrives.
                 document.getElementById(hash)?.scrollIntoView({
                     block: "start",
+                    behavior: "instant",
                 });
-            });
+            }
+
+            // The router has already tried to scroll; repeat once the panel has its full height.
+            const frame = window.requestAnimationFrame(scrollToProject);
+
+            // Demos above the target load lazily and push it down afterwards. Follow the target
+            // while the page is still settling, and stop as soon as the visitor takes over.
+            const observer = new ResizeObserver(scrollToProject);
+            observer.observe(document.body);
+
+            function stopFollowing() {
+                observer.disconnect();
+            }
+
+            const timeout = window.setTimeout(stopFollowing, 3000);
+            window.addEventListener("wheel", stopFollowing, { passive: true });
+            window.addEventListener("touchstart", stopFollowing, { passive: true });
+            window.addEventListener("keydown", stopFollowing);
 
             return function cancel() {
                 window.cancelAnimationFrame(frame);
+                window.clearTimeout(timeout);
+                stopFollowing();
+                window.removeEventListener("wheel", stopFollowing);
+                window.removeEventListener("touchstart", stopFollowing);
+                window.removeEventListener("keydown", stopFollowing);
             };
         },
         [hash],
@@ -161,25 +188,26 @@ export function ProjectCatalog() {
     }
 
     return (
-        <div className="mt-12">
-            <div className="rounded-panel border border-line bg-canvas-raised p-5 shadow-panel sm:p-6" role="search" aria-label="Filter projects">
-                <label className="block text-sm font-semibold text-ink" htmlFor="project-search">
+        <div className="mt-12 sm:mt-16">
+            <div className="frame bg-canvas-raised p-5 sm:p-8" role="search" aria-label="Filter projects">
+                <label className="label-mono block" htmlFor="project-search">
                     Search projects
                 </label>
                 <input
                     id="project-search"
                     type="search"
-                    className="mt-2 h-12 w-full rounded-xl border border-line-strong bg-canvas px-4 text-ink placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/10 focus:outline-none"
+                    className="project-search mt-3"
                     placeholder="Try “dashboards”, “Remix”, or “latency”"
                     value={query}
                     onChange={function onChange(event) {
                         setQuery(event.target.value);
                     }}
                 />
-                <div className="mt-5 grid gap-5 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10">
-                    <fieldset>
-                        <legend className="text-sm font-semibold text-ink">Type of work</legend>
-                        <div className="mt-2 flex flex-wrap gap-2">
+                <hr className="rule-dashed mt-7" />
+                <div className="mt-6 grid gap-7 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
+                    <fieldset className="min-w-0">
+                        <legend className="label-mono">Type of work</legend>
+                        <div className="mt-3 flex flex-wrap gap-2 lg:max-w-xs">
                             <FilterChip
                                 isActive={search.group === undefined}
                                 count={projects.length}
@@ -207,9 +235,9 @@ export function ProjectCatalog() {
                             })}
                         </div>
                     </fieldset>
-                    <fieldset>
-                        <legend className="text-sm font-semibold text-ink">Technology</legend>
-                        <div className="mt-2 flex flex-wrap gap-2">
+                    <fieldset className="min-w-0">
+                        <legend className="label-mono">Technology</legend>
+                        <div className="mt-3 flex flex-wrap gap-2">
                             {technologies.map(function renderTechnologyChip(technology) {
                                 return (
                                     <FilterChip
@@ -228,40 +256,31 @@ export function ProjectCatalog() {
                     </fieldset>
                 </div>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-muted" role="status">
-                    Showing {visibleProjects.length} of {projects.length} projects
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <p className="label-plain flex flex-wrap items-center gap-x-3 gap-y-1 text-muted" role="status">
+                    <span>
+                        Showing {visibleProjects.length} of {projects.length} projects
+                    </span>
                     {hasFilters === true ? (
-                        <>
-                            {" · "}
-                            <button
-                                type="button"
-                                className="cursor-pointer font-semibold text-accent underline underline-offset-4"
-                                onClick={clearFilters}
-                            >
-                                Clear filters
-                            </button>
-                        </>
+                        <button type="button" className="text-action" onClick={clearFilters}>
+                            Clear filters
+                        </button>
                     ) : null}
                 </p>
                 {visibleProjects.length > 0 ? (
-                    <button
-                        type="button"
-                        className="min-h-9 cursor-pointer text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-accent"
-                        onClick={toggleAll}
-                    >
+                    <button type="button" className="text-action" onClick={toggleAll}>
                         {allVisibleExpanded === true ? "Collapse all" : "Expand all"}
                     </button>
                 ) : null}
             </div>
             {visibleProjects.length === 0 ? (
-                <div className="mt-8 rounded-panel border border-dashed border-line-strong p-10 text-center">
-                    <p className="font-display text-2xl text-ink">No projects match those filters.</p>
-                    <p className="mt-2 text-muted">Try a broader search, or clear the filters to see everything.</p>
+                <div className="mt-8 rounded-panel border-2 border-dashed border-line-strong px-6 py-14 text-center">
+                    <p className="font-display text-3xl text-ink sm:text-4xl">No projects match those filters.</p>
+                    <p className="mt-4 text-[0.9375rem] text-muted">Try a broader search, or clear the filters to see everything.</p>
                 </div>
             ) : null}
-            <div className="mt-10 space-y-14">
-                {projectGroups.map(function renderGroup(group) {
+            <div className="mt-16 space-y-20 sm:mt-20 sm:space-y-28">
+                {projectGroups.map(function renderGroup(group, groupIndex) {
                     const groupProjects = visibleProjects.filter(function inGroup(project) {
                         return project.group === group.id;
                     });
@@ -274,15 +293,21 @@ export function ProjectCatalog() {
                         <section key={group.id} aria-labelledby={`${group.id}-work-heading`}>
                             <SectionHeading
                                 id={`${group.id}-work-heading`}
+                                index={String(groupIndex + 1).padStart(2, "0")}
                                 title={group.title}
+                                eyebrow={`${groupProjects.length} ${groupProjects.length === 1 ? "project" : "projects"}`}
                                 description={group.description}
                             />
-                            <div className="mt-6 grid gap-4">
+                            <div className="mt-10 grid gap-6">
                                 {groupProjects.map(function renderProject(project) {
+                                    const position = projects.indexOf(project);
+
                                     return (
                                         <ProjectDisclosure
                                             key={project.id}
                                             project={project}
+                                            index={position + 1}
+                                            tone={project.featured === true ? featuredTones[position % featuredTones.length] ?? "plain" : "plain"}
                                             isExpanded={expandedIds.includes(project.id)}
                                             onToggle={toggleProject}
                                         />

@@ -1,0 +1,183 @@
+/* Styles owned by the layout area. Use tokens from index.css. */
+@layer components {
+    /* Ticker contents. `.marquee` and `.marquee-track` themselves live in index.css. */
+    .marquee-half {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+    }
+
+    .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        padding-block: 0.6rem;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        line-height: 1.25rem;
+        text-transform: uppercase;
+    }
+
+    .marquee-glyph {
+        padding-inline: 1.75rem;
+        font-weight: 400;
+        opacity: 0.7;
+    }
+
+    /* Header: the ink rule appears once the page has scrolled under it. */
+    .site-header {
+        border-bottom: 2px solid transparent;
+        background: var(--color-canvas);
+        transition: border-color 160ms ease;
+    }
+
+    .site-header.is-scrolled,
+    .site-header.is-menu-open {
+        border-bottom-color: var(--color-line-strong);
+    }
+
+    /* The progress bar sits on top of the header's ink rule. */
+    .site-header .scroll-progress {
+        bottom: 0;
+        height: 3px;
+    }
+
+    /* Navigation label. The active route becomes a lime pill. */
+    .nav-pill {
+        display: inline-flex;
+        align-items: center;
+        border: 2px solid transparent;
+        border-radius: 999px;
+        padding: 0.3rem 0.9rem;
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        line-height: 1.25rem;
+        text-transform: uppercase;
+        transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    a:hover > .nav-pill {
+        color: var(--color-ink);
+    }
+
+    .nav-pill.is-active,
+    a:hover > .nav-pill.is-active {
+        border-color: var(--color-line-strong);
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        font-weight: 700;
+    }
+
+    /* Compact header controls: search, theme, menu. */
+    .header-control {
+        display: inline-flex;
+        min-height: 2.75rem;
+        flex: none;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 2px solid var(--color-line-strong);
+        border-radius: 999px;
+        background: var(--color-canvas);
+        padding-inline: 0.9rem;
+        color: var(--color-ink);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        line-height: 1;
+        text-transform: uppercase;
+        transition: background-color 160ms ease;
+    }
+
+    .header-control:hover {
+        background: var(--color-canvas-alt);
+    }
+
+    .header-control.is-icon {
+        width: 2.75rem;
+        padding-inline: 0;
+    }
+
+    .header-control[aria-expanded="true"] {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+    }
+
+    /* Key caps inside the shell take the structural 2px border. */
+    .command-palette .kbd,
+    .palette-hint .kbd {
+        border: 2px solid var(--color-line-strong);
+        border-radius: 0.5rem;
+        background: transparent;
+        color: var(--color-ink);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .command-palette::backdrop {
+        background: color-mix(in srgb, #14160d 62%, transparent);
+    }
+
+    .palette-option[aria-selected="true"] .kbd {
+        border-color: var(--color-accent-ink);
+        color: var(--color-accent-ink);
+    }
+
+    /* Footer call to action: one giant lime line on the dark band. */
+    .footer-cta {
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        gap: 0.22em;
+        color: var(--color-accent);
+        font-size: clamp(3.75rem, 15vw, 11rem);
+        line-height: 0.9;
+    }
+
+    .footer-cta-arrow {
+        width: 0.95em;
+        height: 0.62em;
+        flex: none;
+        transition: transform 220ms ease;
+    }
+
+    .footer-cta:hover .footer-cta-arrow {
+        transform: translateX(0.08em);
+    }
+
+    .footer-rule {
+        border: 0;
+        border-top: 2px dashed color-mix(in srgb, var(--color-inverse-ink) 22%, transparent);
+    }
+
+    .footer-item {
+        color: var(--color-inverse-muted);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        line-height: 1.5rem;
+        text-transform: uppercase;
+    }
+
+    a.footer-item {
+        transition: color 160ms ease;
+    }
+
+    a.footer-item:hover {
+        color: var(--color-accent);
+    }
+
+    /* 404 numeral. */
+    .not-found-numeral {
+        font-size: clamp(7rem, 30vw, 20rem);
+        line-height: 0.82;
+    }
+}

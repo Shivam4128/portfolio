@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { profile } from "../../content/portfolio.ts";
+import { joinClasses } from "../../lib/joinClasses.ts";
 import { Button } from "../ui/Button.tsx";
 import { CommandPaletteTrigger } from "../ui/CommandPaletteTrigger.tsx";
 import { ThemeControl } from "../ui/ThemeControl.tsx";
@@ -9,6 +10,7 @@ import { PageContainer } from "./PageContainer.tsx";
 
 export function SiteHeader() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(
         function closeMenuOnEscape() {
@@ -31,6 +33,22 @@ export function SiteHeader() {
         [isMenuOpen],
     );
 
+    useEffect(function trackScroll() {
+        // The ticker above the header is about 40px tall; past it the header is stuck and gets its rule.
+        function onScroll() {
+            setIsScrolled(window.scrollY > 44);
+        }
+
+        onScroll();
+        window.addEventListener("scroll", onScroll, {
+            passive: true,
+        });
+
+        return function removeListener() {
+            window.removeEventListener("scroll", onScroll);
+        };
+    }, []);
+
     function closeMenu() {
         setIsMenuOpen(false);
     }
@@ -42,33 +60,40 @@ export function SiteHeader() {
     }
 
     return (
-        <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
+        <header
+            className={joinClasses([
+                "site-header sticky top-0 z-40",
+                isScrolled === true ? "is-scrolled" : false,
+                isMenuOpen === true ? "is-menu-open" : false,
+            ])}
+        >
             <PageContainer>
-                <div className="flex h-16 items-center justify-between gap-4">
+                <div className="flex h-16 items-center justify-between gap-3 lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
                     <Link
                         to="/"
                         activeOptions={{
                             exact: true,
                         }}
-                        className="min-w-0 truncate font-display text-lg text-ink"
+                        className="min-w-0 truncate py-1 font-display text-2xl text-ink lg:justify-self-start lg:text-[1.75rem]"
                         onClick={closeMenu}
                     >
                         {profile.name}
                     </Link>
-                    <div className="flex items-center gap-2 sm:gap-3">
+                    <nav aria-label="Primary" className="hidden lg:block">
+                        <MainNavigation direction="row" />
+                    </nav>
+                    <div className="flex flex-none items-center gap-2 lg:justify-self-end">
                         <CommandPaletteTrigger variant="header" />
                         <ThemeControl />
-                        <div className="hidden items-center gap-8 md:flex">
-                            <nav aria-label="Primary">
-                                <MainNavigation direction="row" />
-                            </nav>
+                        <div className="hidden lg:ml-1 lg:block">
                             <Button to="/about" hash="contact" variant="primary">
-                                Contact
+                                Get in touch
+                                <span aria-hidden="true">→</span>
                             </Button>
                         </div>
                         <button
                             type="button"
-                            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink md:hidden"
+                            className="header-control lg:hidden"
                             aria-expanded={isMenuOpen}
                             aria-controls="mobile-navigation"
                             onClick={toggleMenu}
@@ -78,13 +103,14 @@ export function SiteHeader() {
                     </div>
                 </div>
                 {isMenuOpen === true ? (
-                    <div id="mobile-navigation" className="border-t border-line py-4 md:hidden">
+                    <div id="mobile-navigation" className="pb-6 lg:hidden">
                         <nav aria-label="Mobile">
                             <MainNavigation direction="column" onNavigate={closeMenu} />
                         </nav>
-                        <div className="mt-4">
+                        <div className="mt-6 flex">
                             <Button to="/about" hash="contact" variant="primary" onClick={closeMenu}>
-                                Contact
+                                Get in touch
+                                <span aria-hidden="true">→</span>
                             </Button>
                         </div>
                     </div>

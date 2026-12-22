@@ -11,7 +11,7 @@ export function TagList(props: {
                 return (
                     <li
                         key={label}
-                        className="rounded-full border border-line bg-canvas px-3 py-1 text-sm text-ink"
+                        className="pill bg-canvas text-ink"
                     >
                         {label}
                     </li>

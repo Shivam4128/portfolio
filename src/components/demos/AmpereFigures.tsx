@@ -8,7 +8,7 @@ const largestVolume = Math.max(...ampereVolumes.map(function getValue(volume) {
     return volume.value;
 }));
 
-/** Horizontal bars for the four volume figures. One series, so one colour and no legend. */
+/** Horizontal bars for the four volume figures. One series, so one fill (lime inside an ink outline) and no legend. */
 export function AmpereVolumeChart() {
     const ref = useRef<HTMLDivElement | null>(null);
     const isInView = useInView(ref);
@@ -34,7 +34,7 @@ export function AmpereVolumeChart() {
                             key={volume.id}
                             tabIndex={0}
                             className={joinClasses([
-                                "cursor-default rounded-lg px-2 py-2 transition-opacity",
+                                "cursor-default rounded-lg py-2 transition-opacity",
                                 isDimmed === true ? "opacity-45" : false,
                             ])}
                             onPointerEnter={function activate() {
@@ -48,14 +48,14 @@ export function AmpereVolumeChart() {
                             }}
                         >
                             <div className="flex items-baseline justify-between gap-4">
-                                <span className="text-sm text-muted">{volume.label}</span>
-                                <span className="font-mono text-sm font-medium text-ink">
+                                <span className="label-plain text-ink">{volume.label}</span>
+                                <span className="font-display text-2xl text-ink">
                                     <CountUp value={volume.display} />
                                 </span>
                             </div>
-                            <div className="mt-2 h-2.5 rounded-r-sm bg-line" aria-hidden="true">
+                            <div className="demo-track mt-2 h-4" aria-hidden="true">
                                 <div
-                                    className="chart-bar h-full rounded-r-sm bg-accent"
+                                    className="chart-bar demo-fill"
                                     style={{
                                         width: isInView === true ? `${(volume.value / largestVolume) * 100}%` : "0%",
                                     }}
@@ -65,7 +65,7 @@ export function AmpereVolumeChart() {
                     );
                 })}
             </ul>
-            <p className="mt-3 min-h-10 px-2 text-xs leading-relaxed text-muted" aria-live="polite">
+            <p className="mt-3 min-h-10 text-xs leading-relaxed text-muted" aria-live="polite">
                 {activeVolume !== undefined
                     ? activeVolume.context
                     : "Each bar is a separate count, not a funnel stage. Hover or focus a bar for context."}
@@ -93,18 +93,17 @@ export function AmpereAdoptionRing() {
                     cy="50"
                     r={ringRadius}
                     fill="none"
-                    stroke="var(--color-accent)"
+                    stroke="var(--color-ink)"
                     strokeWidth="8"
-                    strokeLinecap="round"
                     strokeDasharray={ringCircumference}
                     strokeDashoffset={isInView === true ? ringCircumference * (1 - share) : ringCircumference}
                 />
             </svg>
             <div>
-                <p className="font-display text-4xl text-ink">
+                <p className="font-display text-5xl text-ink">
                     <CountUp value={ampereAdoption.display} />
                 </p>
-                <p className="mt-1 text-sm leading-snug text-muted">
+                <p className="mt-2 text-xs leading-relaxed text-muted">
                     {ampereAdoption.label}, {ampereAdoption.totalLabel}
                 </p>
             </div>
@@ -117,11 +116,11 @@ export function AmpereReachTiles() {
         <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 2xl:grid-cols-3">
             {ampereReach.map(function renderTile(tile) {
                 return (
-                    <li key={tile.id} className="rounded-xl border border-line bg-canvas-raised p-4">
-                        <p className="font-display text-2xl text-ink">
+                    <li key={tile.id} className="demo-tile p-4">
+                        <p className="font-display text-3xl text-ink">
                             <CountUp value={tile.display} />
                         </p>
-                        <p className="mt-1 text-xs leading-snug text-muted">{tile.label}</p>
+                        <p className="mt-2 text-xs leading-relaxed text-muted">{tile.label}</p>
                     </li>
                 );
             })}

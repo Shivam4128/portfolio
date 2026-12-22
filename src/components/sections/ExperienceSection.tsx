@@ -4,12 +4,21 @@ import { Reveal } from "../ui/Reveal.tsx";
 import { SectionHeading } from "../ui/SectionHeading.tsx";
 import { ExperienceTimeline } from "./ExperienceTimeline.tsx";
 
-export function ExperienceSection() {
+export function ExperienceSection(props: {
+    /** Section number shown as "(03)" before the title. Omit for no number. */
+    index?: string;
+}) {
     return (
-        <section className="border-t border-line" aria-labelledby="experience-heading">
+        <section className="border-t-2 border-line-strong" aria-labelledby="experience-heading">
             <PageContainer>
-                <Reveal className="py-16 sm:py-24">
-                    <SectionHeading id="experience-heading" eyebrow="Experience" title="Where I have worked" description={experienceSummary} />
+                <Reveal className="py-20 sm:py-28">
+                    <SectionHeading
+                        id="experience-heading"
+                        index={props.index}
+                        eyebrow="Experience"
+                        title="Where I have worked"
+                        description={experienceSummary}
+                    />
                     <div className="mt-10">
                         <ExperienceTimeline />
                     </div>

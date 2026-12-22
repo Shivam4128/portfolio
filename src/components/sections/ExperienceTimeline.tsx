@@ -12,7 +12,7 @@ function getAreaLabel(area: ExperienceArea): string {
     })?.label ?? area;
 }
 
-/** Role-by-role experience. Pick a role on the left, narrow its work by area on the right. */
+/** Role-by-role experience. Pick a role row, then narrow its work by area. */
 export function ExperienceTimeline() {
     const [roleId, setRoleId] = useState(experienceRoles[0]?.id ?? "");
     const [area, setArea] = useState<ExperienceArea | null>(null);
@@ -38,51 +38,47 @@ export function ExperienceTimeline() {
     });
 
     return (
-        <div className="grid gap-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-12">
-            <ol className="timeline relative space-y-2" aria-label="Roles">
-                {experienceRoles.map(function renderRole(candidate) {
+        <div>
+            <ol className="grid gap-4" aria-label="Roles">
+                {experienceRoles.map(function renderRole(candidate, position) {
                     const isActive = candidate.id === roleId;
 
                     return (
-                        <li key={candidate.id} className="relative pl-7">
-                            <span
-                                aria-hidden="true"
-                                className={joinClasses([
-                                    "timeline-dot absolute top-6 left-0 size-2.5 rounded-full border-2",
-                                    isActive === true ? "border-accent bg-accent" : "border-line-strong bg-canvas",
-                                ])}
-                            />
+                        <li key={candidate.id}>
                             <button
                                 type="button"
                                 aria-pressed={isActive}
-                                className={joinClasses([
-                                    "w-full cursor-pointer rounded-panel border p-4 text-left transition-colors",
-                                    isActive === true
-                                        ? "border-line-strong bg-canvas-raised"
-                                        : "border-transparent hover:border-line hover:bg-canvas-raised/60",
-                                ])}
+                                className="role-row grid w-full cursor-pointer gap-x-8 gap-y-4 px-5 py-5 text-left sm:grid-cols-[4rem_minmax(0,1fr)] sm:items-center sm:px-8 sm:py-7 lg:grid-cols-[4rem_minmax(0,1fr)_auto]"
                                 onClick={function chooseRole() {
                                     setRoleId(candidate.id);
                                 }}
                             >
-                                <span className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.06em] text-muted uppercase">
-                                    {candidate.period}
-                                    {candidate.isCurrent === true ? (
-                                        <span className="rounded-full bg-accent px-1.5 py-px text-[0.625rem] text-canvas">Now</span>
-                                    ) : null}
+                                <span className="row-numeral hidden font-display text-5xl sm:block" aria-hidden="true">
+                                    {String(position + 1).padStart(2, "0")}
                                 </span>
-                                <span className="mt-2 block font-display text-xl text-ink">{candidate.title}</span>
-                                <span className="mt-1 block text-sm text-muted">
-                                    {candidate.employer} · {candidate.location}
+                                <span className="block min-w-0">
+                                    <span className="block font-display text-3xl text-balance text-ink sm:text-5xl">{candidate.title}</span>
+                                    <span className="mt-3 block text-[0.9375rem] leading-relaxed text-muted">
+                                        {candidate.employer} · {candidate.location}
+                                    </span>
+                                </span>
+                                <span className="flex flex-wrap items-center gap-3 sm:col-start-2 lg:col-start-3 lg:justify-end">
+                                    <span className="label-plain text-ink">{candidate.period}</span>
+                                    {candidate.isCurrent === true ? (
+                                        <span className="pill bg-accent py-1 text-accent-ink">Now</span>
+                                    ) : null}
                                 </span>
                             </button>
                         </li>
                     );
                 })}
             </ol>
-            <div>
+            <div className="mt-10">
+                <p className="label-mono">
+                    {role.title} · {highlights.length} of {role.highlights.length} shown
+                </p>
                 {areasInRole.length > 1 ? (
-                    <div className="flex flex-wrap gap-2" role="group" aria-label="Area of work">
+                    <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Area of work">
                         <FilterChip
                             isActive={activeArea === null}
                             count={role.highlights.length}
@@ -110,22 +106,20 @@ export function ExperienceTimeline() {
                         })}
                     </div>
                 ) : null}
-                <ul key={`${role.id}-${activeArea ?? "all"}`} className="demo-block mt-5 grid gap-3 md:grid-cols-2">
+                <ul key={`${role.id}-${activeArea ?? "all"}`} className="demo-block mt-6 grid gap-5 md:grid-cols-2">
                     {highlights.map(function renderHighlight(highlight) {
                         return (
-                            <li key={highlight.id} className="spotlight flex flex-col rounded-panel border border-line bg-canvas-raised p-5">
-                                <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-accent uppercase">
-                                    {getAreaLabel(highlight.area)}
-                                </p>
-                                <h3 className="mt-2 font-display text-lg text-ink">{highlight.title}</h3>
-                                <p className="mt-2 text-sm leading-relaxed text-muted">{highlight.description}</p>
-                                <div className="mt-auto pt-4">
+                            <li key={highlight.id} className="frame flex min-w-0 flex-col bg-canvas-raised p-6 sm:p-8">
+                                <p className="label-mono">{getAreaLabel(highlight.area)}</p>
+                                <h3 className="mt-4 font-display text-2xl text-balance text-ink sm:text-3xl">{highlight.title}</h3>
+                                <p className="mt-4 text-sm leading-relaxed text-muted">{highlight.description}</p>
+                                <div className="mt-auto pt-6">
                                     <TagList labels={highlight.technologies} />
                                     {highlight.projectId !== undefined ? (
                                         <Link
                                             to="/projects"
                                             hash={highlight.projectId}
-                                            className="mt-3 inline-flex min-h-8 items-center text-sm font-semibold text-accent underline-offset-4 hover:underline"
+                                            className={joinClasses(["link-mono text-ink", highlight.technologies.length > 0 ? "mt-5" : false])}
                                         >
                                             See the project <span aria-hidden="true">&nbsp;→</span>
                                         </Link>

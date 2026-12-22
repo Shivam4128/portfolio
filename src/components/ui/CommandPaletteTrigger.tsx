@@ -10,7 +10,7 @@ export function CommandPaletteTrigger(props: {
         return (
             <button
                 type="button"
-                className="group inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-full text-sm text-muted hover:text-ink"
+                className="palette-hint group inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-full text-left text-sm text-muted hover:text-ink"
                 onClick={openCommandPalette}
             >
                 <kbd className="kbd">{shortcut}</kbd>
@@ -24,14 +24,13 @@ export function CommandPaletteTrigger(props: {
     return (
         <button
             type="button"
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-canvas-raised px-3 text-sm text-muted hover:border-line-strong hover:text-ink"
+            className="header-control is-icon"
             aria-label="Open quick navigation"
             aria-keyshortcuts="Meta+K Control+K"
+            title={`Search (${shortcut})`}
             onClick={openCommandPalette}
         >
             <SearchIcon />
-            <span className="hidden lg:inline">Search</span>
-            <kbd className="kbd hidden lg:inline-flex">{shortcut}</kbd>
         </button>
     );
 }
