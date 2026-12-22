@@ -101,16 +101,22 @@ function ContactForm() {
             return;
         }
         setStatus("sending");
-        // Two independent channels: the note is stored, and it is emailed. The enquiry counts
-        // as delivered if either one reached the site owner, so one outage does not lose it.
-        const [saved, emails] = await Promise.all([submitContactSubmission(parsed.data), sendContactEmails(parsed.data)]);
-        if (saved.success === false && emails.ownerNotified === false) {
-            setStatus("error");
-            setStatusMessage(saved.message);
-            return;
+        // The database save decides the outcome. Emails are optional: they are started at the
+        // same time but never awaited on the happy path, so a slow or failing email service
+        // cannot delay or fail the submission. `sendContactEmails` never rejects.
+        const emailsPromise = sendContactEmails(parsed.data);
+        const saved = await submitContactSubmission(parsed.data);
+        if (saved.success === false) {
+            // Last resort: the save failed, so the note only counts if the email reached me.
+            const emails = await emailsPromise;
+            if (emails.ownerNotified === false) {
+                setStatus("error");
+                setStatusMessage(saved.message);
+                return;
+            }
         }
         setStatus("success");
-        setStatusMessage(emails.visitorConfirmed === true ? `Thanks — your note has been sent. A confirmation is on its way to ${parsed.data.email}.` : "Thanks — your note has been sent.");
+        setStatusMessage("Thanks — your note has been sent.");
         setForm({ name: "", email: "", countryCode: defaultCountryCode, contactNumber: "", note: "" });
     }
 

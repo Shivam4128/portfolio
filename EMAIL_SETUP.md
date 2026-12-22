@@ -59,7 +59,7 @@ Both templates receive the same variables:
 
 ## How the form decides success
 
-The form saves the submission to Supabase and sends the emails in parallel. It shows success if either the Supabase save or the notification email to the owner goes through. If the EmailJS variables are missing, the email step is skipped.
+Email is optional. The Supabase save decides the outcome: as soon as the note is saved the visitor sees success, and the emails are sent in the background without being waited on. A slow, failing or unconfigured email service never delays or fails a submission. Only if the save itself fails does the form wait for the email result, and it still shows success if the notification email reached the owner.
 
 ## Troubleshooting
 
