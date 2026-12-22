@@ -19,6 +19,8 @@ export type Project = {
     title: string;
     kind: string | null;
     summary: string;
+    /** What I did on it, in one or two sentences. Kept separate from the description of the system. */
+    contribution: string | null;
     technologies: Array<string>;
     sections: Array<ProjectSection>;
     metrics: Array<ProjectMetric>;
@@ -35,22 +37,23 @@ export const projectGroups: Array<{
     {
         id: "featured",
         title: "Featured work",
-        description: "The records with the strongest product and engineering detail.",
+        description: "The systems I have spent the most time on. Each one opens with a demo you can use.",
     },
     {
         id: "further",
         title: "Further engineering work",
-        description: "Investigations and areas of work, not presented as shipped public products.",
+        description: "Performance, data, and application work behind those systems.",
     },
     {
         id: "earlier",
         title: "Earlier work",
-        description: "Earlier product engineering recorded in the resume.",
+        description: "Earlier product engineering.",
     },
 ];
 
 const historicalResumeFiguresCaption = "Historical resume figures, not current or live metrics.";
 const historicalResumeFigureCaption = "Historical resume figure.";
+const resumeFiguresCaption = "Figures as stated on my resume.";
 
 export const projects: Array<Project> = [
     {
@@ -59,6 +62,7 @@ export const projects: Array<Project> = [
         kind: "Sales enablement platform",
         summary:
             "A suite of applications supporting sales operations for Ampere, spanning field sales, administration, showroom operations, and performance reporting.",
+        contribution: null,
         technologies: [],
         sections: [
             {
@@ -129,27 +133,30 @@ export const projects: Array<Project> = [
     },
     {
         id: "config-driven-frontend-platform",
-        title: "Config-driven frontend platform",
-        kind: "Architectural case study",
+        title: "Config-driven rendering engine",
+        kind: "Intellsys platform · Frontend architecture",
         summary:
-            "A high-level architectural case study. Workspace-specific pages with substantial structural overlap were moving toward one configuration-driven page experience. This is not presented as a separately shipped public product.",
-        technologies: ["TanStack Query"],
+            "Intellsys is a multi-tenant platform of configurable workspaces. Instead of hand-writing a route per page, each page is an entry in a workspace's configuration, and one dynamic route renders it: lists, forms, dashboards, profiles, leaderboards, and agent home screens.",
+        contribution:
+            "Architected the rendering engine and its scaffold: navigation, header, sidebar, and bottom navigation generated from configuration, with resolvers that evaluate conditions and priorities to decide what a page shows.",
+        technologies: ["React", "TypeScript", "TanStack Router", "TanStack Query", "TanStack Table", "Storybook", "Zod"],
         sections: [
             {
                 id: "problem",
                 title: "Problem",
                 paragraphs: [
-                    "A product had multiple workspace-specific pages with substantial structural overlap. Maintaining many similar route implementations created duplication and made it harder to evolve experiences consistently.",
+                    "The product had many workspace-specific pages with substantial structural overlap. Maintaining many similar route implementations created duplication and made it harder to evolve experiences consistently.",
                 ],
             },
             {
                 id: "direction",
-                title: "Engineering direction",
+                title: "What I built",
                 items: [
-                    "Move toward a configuration-driven page experience.",
-                    "Use a dynamic pageId route for pages whose structures are sufficiently similar.",
-                    "Build reusable engines around component registration, data resolution, actions, panels, and page experiences.",
-                    "Separate business logic, data transformation, and rendering responsibilities.",
+                    "A dynamic page route: the page key in the URL selects a config entry, and the entry's type selects the renderer.",
+                    "A scaffold generated from configuration: sidebar, header, and mobile bottom navigation.",
+                    "Condition and priority resolvers that evaluate rules from configuration to control visibility, actions, and forms.",
+                    "Config-driven forms and new page types, including leaderboard and dashboard pages with filters authored in configuration.",
+                    "Reusable engines around component registration, data resolution, actions, and panels.",
                 ],
             },
             {
@@ -164,8 +171,152 @@ export const projects: Array<Project> = [
                 ],
             },
         ],
+        metrics: [
+            { id: "pages", value: "50+", label: "Pages rendered by the engine", preview: true },
+            { id: "modules", value: "10+", label: "Product modules", preview: true },
+            { id: "components", value: "100+", label: "Reusable components documented in Storybook", preview: false },
+        ],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "reporting-engine",
+        title: "Reporting engine",
+        kind: "Intellsys platform · Reporting",
+        summary:
+            "An end-to-end reporting solution used across workspaces. Reports are built on a canvas from widgets such as number tiles, bar, line, area, combo, donut, and gauge charts, tables, and maps. Canvas controls for date range, granularity, and filters drive every widget at once, and reports can be saved as templates and shared.",
+        contribution:
+            "Widget architecture: engineered a configurable, widget-based dashboard of 30+ reusable React widgets for business metrics and operational data, with data-dense views and virtualized tables for large datasets.",
+        technologies: ["React", "TypeScript", "TanStack Query", "TanStack Table"],
+        sections: [
+            {
+                id: "how",
+                title: "How it works",
+                items: [
+                    "A report is stored as validated JSON: its widgets, their layout, and the query each widget resolves.",
+                    "Edit mode offers a widget library, drag-and-drop placement, and per-widget settings; view mode renders the same definition read-only.",
+                    "Canvas controls (date range, granularity, select, and multi-select) are shared inputs that every widget's query reads.",
+                    "Templates let a report built once be reused in other workspaces.",
+                ],
+            },
+        ],
+        metrics: [{ id: "widgets", value: "30+", label: "Reusable React widgets", preview: true }],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "analytics-engine",
+        title: "Analytics engine",
+        kind: "Intellsys platform · Analytics",
+        summary:
+            "A configuration-driven analytics platform that gives each client one place for business insight, with centralized, policy-driven access control deciding who sees which data, and an MCP server that lets AI assistants work with the same analytics.",
+        contribution:
+            "Built the configuration-driven analytics platform and its role-based access control, and integrated an MCP server to enable AI-assisted analytics workflows.",
+        technologies: ["React", "TypeScript", "PostgreSQL", "RBAC", "MCP"],
+        sections: [
+            {
+                id: "scope",
+                title: "Scope",
+                items: [
+                    "Dashboards and analytical views defined through configuration, not per-client code.",
+                    "Granular, policy-driven permissions applied centrally.",
+                    "A north-star metrics dashboard tracking targets against achievement.",
+                    "An MCP server exposing analytics to AI-assisted workflows.",
+                ],
+            },
+        ],
+        metrics: [
+            { id: "clients", value: "8+", label: "Enterprise clients on the platform", preview: true },
+            { id: "users", value: "1,200+", label: "Users under policy-driven access control", preview: true },
+        ],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "data-pipeline-and-dataset-platform",
+        title: "Data pipeline platform",
+        kind: "Intellsys platform · Data",
+        summary:
+            "The ingestion side of the platform: an orchestrator schedules pulls from advertising and analytics platforms into datasets, grouped into data clusters per account, which reporting and analytics then read.",
+        contribution:
+            "Built the admin console for pipeline operations: bulk operations across data clusters and resuming pipelines, spanning the React interface and the Spring Boot admin endpoints behind it.",
+        technologies: ["React", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "SQL"],
+        sections: [
+            {
+                id: "areas",
+                title: "Areas",
+                items: [
+                    "Data ingestion and pipeline execution",
+                    "Dataset management and orchestration",
+                    "Bulk operations on many data clusters at once",
+                    "Resuming pipelines after a pause or failure",
+                    "SQL and PostgreSQL-backed data workflows",
+                    "Data consistency and operational visibility",
+                ],
+            },
+        ],
         metrics: [],
         metricsCaption: null,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "storefront-builder",
+        title: "Custom storefront builder",
+        kind: "Intellsys platform · Commerce",
+        summary:
+            "Storefronts assembled from capabilities instead of built one by one. A workspace switches on what its store needs, such as catalogue, collections, cart, coupons, wishlist, reviews, customer sign-in, store pages for retail locations, and CMS-managed content, and the storefront is composed from those pieces.",
+        contribution:
+            "Built reusable OTP-based customer authentication used across 50+ microsites, and added store owner and store manager roles with an invite flow.",
+        technologies: ["React", "TypeScript", "Node.js", "JWT", "REST APIs"],
+        sections: [
+            {
+                id: "how",
+                title: "How it works",
+                items: [
+                    "Each capability is a self-contained module with its own data, APIs, and access rules.",
+                    "Enabling a capability for a workspace adds its features to that workspace's storefront.",
+                    "Content is managed through a headless CMS, so pages change without a deploy.",
+                    "Customer sign-in uses one-time passwords and session tokens.",
+                ],
+            },
+        ],
+        metrics: [{ id: "microsites", value: "50+", label: "Microsites using the OTP authentication", preview: true }],
+        metricsCaption: resumeFiguresCaption,
+        featured: true,
+        group: "featured",
+    },
+    {
+        id: "frontend-observability",
+        title: "Frontend and service observability",
+        kind: "Observability",
+        summary:
+            "Product analytics on the frontend and tracing across backend services, so an error or a slow page can be followed from the browser to the service that caused it.",
+        contribution:
+            "Implemented frontend analytics with PostHog, instrumented 6 backend microservices with OpenTelemetry, and built 20+ OpenObserve dashboards for errors, system health, and P50/P95/P99 latency.",
+        technologies: ["OpenTelemetry", "OpenObserve", "PostHog"],
+        sections: [
+            {
+                id: "areas",
+                title: "Areas",
+                items: [
+                    "API error analysis, including 4xx and 5xx trends and service breakdowns.",
+                    "Latency analysis using percentiles such as P50, P95, and P99.",
+                    "Slow API identification and service-level views.",
+                    "Frontend route lifecycle instrumentation for navigation, beforeLoad, and loader timing.",
+                    "Correlating router events into a navigation trace.",
+                ],
+            },
+        ],
+        metrics: [
+            { id: "services", value: "6", label: "Backend microservices instrumented", preview: true },
+            { id: "dashboards", value: "20+", label: "OpenObserve dashboards", preview: true },
+            { id: "debugging", value: "50%", label: "Reduction in debugging time", preview: false },
+        ],
+        metricsCaption: resumeFiguresCaption,
         featured: true,
         group: "featured",
     },
@@ -175,6 +326,7 @@ export const projects: Array<Project> = [
         kind: "Application area",
         summary:
             "Business applications supporting sales and customer workflows. Presented as an application area, not as one named public product.",
+        contribution: null,
         technologies: [],
         sections: [
             {
@@ -192,8 +344,8 @@ export const projects: Array<Project> = [
         ],
         metrics: [],
         metricsCaption: null,
-        featured: true,
-        group: "featured",
+        featured: false,
+        group: "further",
     },
     {
         id: "frontend-performance-and-data-loading",
@@ -201,6 +353,7 @@ export const projects: Array<Project> = [
         kind: "Engineering investigation",
         summary:
             "An investigation into navigation and initial-loading cost as a React application grew. No measured before-and-after performance improvement is stated.",
+        contribution: null,
         technologies: ["React", "TanStack Router", "TanStack Query"],
         sections: [
             {
@@ -220,31 +373,7 @@ export const projects: Array<Project> = [
                     "Separating route-critical data from deferred or feature-specific data",
                     "Reducing duplicated fetching and coordinating shared business data",
                     "Frontend instrumentation to understand navigation and loading costs",
-                ],
-            },
-        ],
-        metrics: [],
-        metricsCaption: null,
-        featured: true,
-        group: "featured",
-    },
-    {
-        id: "frontend-observability",
-        title: "Frontend observability",
-        kind: "Observability initiative",
-        summary:
-            "An initiative using OpenTelemetry and OpenObserve to study API errors, latency, and frontend route lifecycle timing. Those tools are also current learning, so this is not presented as finished production ownership.",
-        technologies: ["OpenTelemetry", "OpenObserve"],
-        sections: [
-            {
-                id: "areas",
-                title: "Areas",
-                items: [
-                    "API error analysis, including 4xx and 5xx trends and service breakdowns.",
-                    "Latency analysis using percentiles such as P50, P95, and P99.",
-                    "Slow API identification and service-level views.",
-                    "Frontend route lifecycle instrumentation for navigation, beforeLoad, and loader timing.",
-                    "Correlating router events into a navigation trace.",
+                    "Deferred and chunked query loading, and resolving referenced objects in batches",
                 ],
             },
         ],
@@ -254,28 +383,32 @@ export const projects: Array<Project> = [
         group: "further",
     },
     {
-        id: "data-pipeline-and-dataset-platform",
-        title: "Data pipeline and dataset platform",
-        kind: "Area of work",
+        id: "postgresql-query-optimization",
+        title: "PostgreSQL query optimization",
+        kind: "Performance",
         summary:
-            "Work and exploration around ingestion, dataset management, and pipeline reliability. Improving failure prevention, ingestion reliability, and worker utilization are goals, not confirmed completed outcomes.",
-        technologies: ["SQL", "PostgreSQL"],
+            "Slow queries behind business-critical APIs and analytics workflows, brought down from seconds to milliseconds.",
+        contribution:
+            "Optimized 100+ PostgreSQL queries using EXPLAIN ANALYZE, indexing, CTEs, and query restructuring.",
+        technologies: ["PostgreSQL", "SQL"],
         sections: [
             {
-                id: "areas",
-                title: "Areas",
+                id: "approach",
+                title: "Approach",
                 items: [
-                    "Data ingestion and pipeline execution",
-                    "Dataset management and orchestration",
-                    "SQL and PostgreSQL-backed data workflows",
-                    "Failure handling and reliability",
-                    "Data consistency and operational visibility",
-                    "Worker utilization and ingestion efficiency",
+                    "Read the plan first: EXPLAIN ANALYZE to find the scans and joins that dominate the cost.",
+                    "Add or adjust indexes to match how the query filters and joins.",
+                    "Restructure with CTEs and window functions where a query repeated work.",
+                    "Use JSONB deliberately, with indexes where it is filtered.",
                 ],
             },
         ],
-        metrics: [],
-        metricsCaption: null,
+        metrics: [
+            { id: "queries", value: "100+", label: "Queries optimized", preview: true },
+            { id: "before", value: "10 s", label: "Average execution time before", preview: true },
+            { id: "after", value: "<200 ms", label: "Average execution time after", preview: true },
+        ],
+        metricsCaption: resumeFiguresCaption,
         featured: false,
         group: "further",
     },
@@ -284,6 +417,7 @@ export const projects: Array<Project> = [
         title: "Sleepyhug",
         kind: null,
         summary: "Dynamic components and pages for the Sleepyhug website, implemented with Liquid in a two-person team.",
+        contribution: null,
         technologies: ["Liquid"],
         sections: [
             {
@@ -309,22 +443,50 @@ export const projects: Array<Project> = [
     },
     {
         id: "slack-automated-ticketing",
-        title: "Slack automated ticketing",
-        kind: null,
-        summary: "A Slack shortcut for creating and managing technology-team tickets.",
-        technologies: ["Remix", "Slack APIs"],
+        title: "Ticketing application",
+        kind: "End-to-end product",
+        summary:
+            "A ticketing system for raising, tracking, and resolving requests, from a Slack shortcut through to a full application with notifications and image attachments.",
+        contribution:
+            "Designed the backend services using Hexagonal Architecture, developed the CRUD REST APIs, and integrated the Slack SDK for notifications and AWS S3 for image storage.",
+        technologies: ["Node.js", "REST APIs", "Slack APIs", "AWS S3", "Remix", "Hexagonal Architecture"],
         sections: [
             {
                 id: "work",
                 title: "Work",
                 items: [
-                    "Built a Slack shortcut using Slack APIs and Remix.",
-                    "Enabled ticket creation and management for the technology team.",
+                    "Built a Slack shortcut using Slack APIs and Remix, so tickets could be created without leaving Slack.",
+                    "Modelled the domain with ports and adapters, keeping business rules independent of Slack and storage.",
+                    "Added workspace access control and in-app notifications.",
                 ],
             },
         ],
-        metrics: [],
-        metricsCaption: null,
+        metrics: [{ id: "workspaces", value: "50+", label: "Workspaces using ticket management", preview: true }],
+        metricsCaption: resumeFiguresCaption,
+        featured: false,
+        group: "earlier",
+    },
+    {
+        id: "otp-authentication",
+        title: "Reusable OTP authentication",
+        kind: "Authentication",
+        summary: "One sign-in implementation shared by many customer-facing microsites, instead of each site building its own.",
+        contribution:
+            "Designed the OTP-based authentication using JWT, customer IDs, and REST APIs for OTP generation, verification, and sign-in.",
+        technologies: ["Node.js", "JWT", "REST APIs"],
+        sections: [
+            {
+                id: "work",
+                title: "Work",
+                items: [
+                    "APIs for generating, delivering, and verifying one-time passwords.",
+                    "Session tokens issued on successful verification.",
+                    "Ports and adapters, so the delivery provider can change without touching the sign-in rules.",
+                ],
+            },
+        ],
+        metrics: [{ id: "microsites", value: "50+", label: "Microsites using it", preview: true }],
+        metricsCaption: resumeFiguresCaption,
         featured: false,
         group: "earlier",
     },
@@ -333,6 +495,7 @@ export const projects: Array<Project> = [
         title: "Raw Website",
         kind: "Media planning tool",
         summary: "An interactive media-planning and client-onboarding tool, built with the data science team.",
+        contribution: null,
         technologies: ["Remix", "REST APIs"],
         sections: [
             {
@@ -356,6 +519,7 @@ export const projects: Array<Project> = [
         kind: null,
         summary:
             "UI components for client projects, with attention to reusable, maintainable frontend implementation and performance.",
+        contribution: null,
         technologies: [],
         sections: [
             {

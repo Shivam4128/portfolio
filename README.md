@@ -127,8 +127,7 @@ There is no custom server.
 
 These items are intentionally absent from the site:
 
-- Growth Jockey dates and resume titles. The confirmed joining date (August 2026) conflicts with the resume (January 2024 – July 2024, then July 2024 – Present). Gurugram is part of that same resume block and is also omitted.
-- Rising Star 2024, because the award year conflicts with the unconfirmed timeline.
+- (Resolved 2026-12-22) Growth Jockey dates, titles, Gurugram, and Rising Star 2024 are now published as the December 2026 resume states them. See `data.md` section 2.
 - The VOS / Intellsys go-live account, until year, client permission, issue counts, and wording are confirmed.
 - Internal or unapproved names that `data.md` says to keep private.
 - The phone number.

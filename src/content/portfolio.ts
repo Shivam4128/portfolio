@@ -5,10 +5,10 @@ export const profile = {
     email: "shivam4128@gmail.com",
     headline: "Building thoughtful web experiences and scalable frontend systems.",
     supportingLine:
-        "I work across React, TypeScript, application architecture, and data-heavy workflows — turning complex product requirements into maintainable software.",
+        "I build config-driven React platforms, data-dense dashboards, and the services, queries, and observability behind them.",
     shortIntroduction:
-        "I am a software engineer focused on building useful, scalable web applications and thoughtful frontend experiences. My work spans React and TypeScript applications, reusable frontend architecture, data-heavy business workflows, dashboards, integrations, and application observability.",
-    about: "I enjoy solving product and engineering problems where usability, maintainability, and business outcomes intersect. I have worked on customer-facing and internal business applications, sales enablement workflows, configurable UI systems, data-driven dashboards, and operational tooling.",
+        "I am a software engineer with two years of experience building and scaling enterprise web applications in React and TypeScript. I design reusable component architectures, data-intensive dashboards, complex business workflows, and role-based access control.",
+    about: "I own production applications serving 1,000+ users, and I work beyond the frontend when the problem needs it: Node.js services and REST APIs, PostgreSQL query optimization, and observability across the stack.",
 };
 
 export const profileLinks = {

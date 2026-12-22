@@ -60,6 +60,12 @@ export function ProjectDisclosure(props: {
                     </span>
                 </div>
                 <p className="mt-3 max-w-3xl leading-relaxed text-muted">{props.project.summary}</p>
+                {props.project.contribution !== null ? (
+                    <p className="mt-4 max-w-3xl border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink">
+                        <span className="font-mono text-[0.6875rem] tracking-[0.08em] text-accent uppercase">My part</span>
+                        <span className="mt-1 block">{props.project.contribution}</span>
+                    </p>
+                ) : null}
                 {props.isExpanded === false ? (
                     <p className="mt-4 text-sm font-semibold text-accent" aria-hidden="true">
                         {Demo !== undefined ? "Open the demo and details" : "Show details"}

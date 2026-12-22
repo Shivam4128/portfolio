@@ -5,12 +5,16 @@ export type SkillGroup = {
     skills: Array<string>;
 };
 
+/**
+ * Sources: the December 2026 resume, plus libraries used daily in the codebases I work in.
+ * A skill whose name matches a project's `technologies` entry links to that project.
+ */
 export const skillGroups: Array<SkillGroup> = [
     {
         id: "languages",
-        title: "Languages and web fundamentals",
+        title: "Languages",
         note: null,
-        skills: ["JavaScript", "TypeScript", "C++", "SQL", "HTML", "CSS"],
+        skills: ["TypeScript", "JavaScript", "SQL", "C++", "Lua", "HTML", "CSS"],
     },
     {
         id: "frontend",
@@ -18,47 +22,64 @@ export const skillGroups: Array<SkillGroup> = [
         note: null,
         skills: [
             "React",
+            "Next.js",
             "Remix",
             "TanStack Router",
             "TanStack Query",
+            "TanStack Table",
+            "Redux",
             "Tailwind CSS",
             "Mantine",
-            "Liquid",
+            "Storybook",
+            "Zod",
             "Three.js",
             "React Three Fiber",
             "Framer Motion",
-            "React Spring",
+            "Liquid",
         ],
     },
     {
-        id: "backend-and-data",
-        title: "Backend and data",
+        id: "backend",
+        title: "Backend",
         note: null,
-        skills: ["Node.js", "Express.js", "REST APIs", "PostgreSQL", "MySQL", "MongoDB"],
+        skills: ["Node.js", "Express.js", "REST APIs", "JWT", "Puppeteer", "MCP", "Slack APIs", "Hexagonal Architecture"],
+    },
+    {
+        id: "data",
+        title: "Databases and data",
+        note: null,
+        skills: ["PostgreSQL", "Redis", "MySQL", "MongoDB", "Query optimization", "Indexing", "CTEs and window functions", "JSONB"],
+    },
+    {
+        id: "observability",
+        title: "Observability and delivery",
+        note: null,
+        skills: ["OpenTelemetry", "OpenObserve", "PostHog", "Jenkins", "AWS S3"],
     },
     {
         id: "tools",
         title: "Tools and workflow",
         note: null,
-        skills: ["Git", "GitHub", "Postman", "DBeaver", "AWS S3", "Storybook"],
+        skills: ["Git", "GitHub", "Postman", "DBeaver", "Cursor", "Codex"],
     },
     {
         id: "foundations",
         title: "Engineering foundations",
         note: null,
         skills: [
-            "Object-oriented programming",
             "Data structures and algorithms",
-            "Database management systems",
-            "Operating systems",
             "System design",
             "Frontend architecture",
+            "RBAC",
+            "Object-oriented programming",
+            "Database management systems",
+            "Operating systems",
         ],
     },
     {
         id: "learning",
-        title: "Current learning and exploration",
-        note: "Not equivalent professional experience.",
-        skills: ["OpenTelemetry", "OpenObserve", "Java", "Spring Boot"],
+        title: "Currently deepening",
+        note: "Used on the job, still building depth.",
+        skills: ["Java", "Spring Boot"],
     },
 ];

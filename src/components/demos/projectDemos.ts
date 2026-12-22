@@ -12,6 +12,15 @@ export const projectDemos: Record<string, LazyExoticComponent<ComponentType> | u
     "config-driven-frontend-platform": lazy(function loadConfigDriven() {
         return import("./ConfigDrivenDemo.tsx");
     }),
+    "reporting-engine": lazy(function loadReportBuilder() {
+        return import("./ReportBuilderDemo.tsx");
+    }),
+    "storefront-builder": lazy(function loadStorefrontBuilder() {
+        return import("./StorefrontBuilderDemo.tsx");
+    }),
+    "data-pipeline-and-dataset-platform": lazy(function loadPipelineConsole() {
+        return import("./PipelineConsoleDemo.tsx");
+    }),
     "frontend-performance-and-data-loading": lazy(function loadDataLoading() {
         return import("./DataLoadingDemo.tsx");
     }),

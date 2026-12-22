@@ -52,8 +52,10 @@ export function ProjectCard(props: {
                         ↗
                     </span>
                 </div>
-                <p className="mt-3 leading-relaxed text-muted">{props.project.summary}</p>
-                {summaryItems.length > 0 ? (
+                <p className={hasVisual === true ? "mt-3 leading-relaxed text-muted" : "mt-3 line-clamp-4 leading-relaxed text-muted"}>{props.project.summary}</p>
+                {props.project.contribution !== null ? (
+                    <p className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed text-ink">{props.project.contribution}</p>
+                ) : summaryItems.length > 0 ? (
                     <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-line-strong">
                         {summaryItems.map(function renderSummaryItem(item, index) {
                             return <li key={`${props.project.id}-summary-${index}`}>{item}</li>;

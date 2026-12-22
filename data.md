@@ -34,6 +34,12 @@ Do not describe the user as an engineering manager, architect, or team lead unle
 
 ## 2. Experience and date verification
 
+### Update, 22 December 2026 — site now follows the December 2026 resume
+
+The owner asked for the site to be enriched from the December 2026 resume. `src/content/experience.ts` therefore publishes that resume's timeline (Associate Software Engineer, January 2024 – July 2024; Software Developer 1, July 2024 – Present; Gurugram), its figures, Rising Star 2024, and CGPA 7.32/10. The earlier "August 2026" note below is kept for the record; if it is the correct one, change `experience.ts`.
+
+Project entries for the Intellsys platform (reporting engine, analytics engine, data pipeline, storefront builder) describe the system in general terms and keep the owner's own contribution in a separate `contribution` field. Demos are miniatures with made-up data. No internal codenames, client names, URLs, or schemas.
+
 ### Important date conflict — do not silently resolve
 
 The user has most recently confirmed **August 2026** as the joining date. The uploaded resume, however, lists Growth Jockey experience beginning in **January 2024**, with:

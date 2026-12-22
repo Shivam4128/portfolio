@@ -18,7 +18,7 @@ export function FeaturedProjectsSection() {
                         id="selected-work-heading"
                         eyebrow="Selected work"
                         title="Product systems and frontend architecture"
-                        description="Ampere and the configuration-driven frontend platform come first. Usage figures are historical resume figures."
+                        description="Ampere first, then the platform work behind Intellsys. Figures are as stated on my resume."
                     />
                     {featuredProjects[0] !== undefined ? (
                         <div className="mt-10">
