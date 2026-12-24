@@ -8,9 +8,8 @@ export type ThemePreference = z.infer<typeof themePreferenceSchema>;
 
 export type ResolvedTheme = "light" | "dark";
 
-// The site is designed light-first (cream paper). Visitors can still choose Light or System; the choice is stored.
 // Keep this in step with the inline script in index.html.
-const defaultThemePreference: ThemePreference = "light";
+const defaultThemePreference: ThemePreference = "system";
 
 export const themeOptions: Array<{
     value: ThemePreference;
